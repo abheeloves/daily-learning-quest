@@ -656,6 +656,28 @@
         font-size: 1.08rem;
       }
     }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .topbar,
+      .review-actions,
+      .quiz-footer,
+      #confettiCanvas,
+      #soundToggleBtn {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+      .review-item {
+        break-inside: avoid;
+      }
+    }
   </style>
 </head>
 <body>
@@ -673,6 +695,7 @@
       <div class="stats-row">
         <div class="pill" title="Daily Streak">🔥 <span id="streakCount">0</span> day streak</div>
         <div class="pill" title="Total Stars Earned">⭐ <span id="starCount">0</span> stars</div>
+        <button id="soundToggleBtn" class="pill" type="button" style="cursor: pointer; font-family: inherit;" title="Toggle sound effects">🔔 Sound: On</button>
       </div>
     </header>
 
@@ -693,7 +716,7 @@
 
       <div class="controls-box">
         <div class="count-picker">
-          <label>Questions:</label>
+          <label for="customCountInput">Questions:</label>
           <button class="count-btn" data-count="20">20</button>
           <button class="count-btn active" data-count="22">22</button>
           <button class="count-btn" data-count="25">25</button>
@@ -708,6 +731,12 @@
         <button id="bonusPracticeBtn" class="btn btn-secondary" style="font-size: 0.9rem; padding: 10px 16px;">
           🎲 Generate Fresh All-Topics Mix
         </button>
+        <button id="reviewMissedBtn" class="btn btn-secondary hidden" style="font-size: 0.9rem; padding: 10px 16px;">
+          🎯 Review Missed (<span id="missedCountBadge">0</span>)
+        </button>
+        <button id="openHistoryBtn" class="btn btn-secondary" style="font-size: 0.9rem; padding: 10px 16px;">
+          📊 Progress &amp; History
+        </button>
         <button id="openSourcesBtn" class="btn btn-secondary" style="font-size: 0.9rem; padding: 10px 16px;">
           ➕ Add Sources &amp; Generate Questions
         </button>
@@ -721,18 +750,22 @@
           <span id="progressText">Question 1 of 22</span>
           <span id="liveScoreText">Score: 0 / 0</span>
         </div>
-        <div class="progress-track">
+        <div id="progressTrack" class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div id="progressFill" class="progress-fill"></div>
         </div>
       </div>
 
-      <div id="categoryBadge" class="category-badge">Topic</div>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+        <div id="categoryBadge" class="category-badge" style="margin-bottom: 0;">Topic</div>
+        <button id="readAloudBtn" class="btn btn-secondary btn-sm" type="button" title="Read question aloud (R)">🔊 Read Aloud</button>
+      </div>
       <div id="passageBox" class="passage-box hidden"></div>
-      <h2 id="questionText" class="question-text"></h2>
+      <h2 id="questionText" class="question-text" tabindex="-1"></h2>
       <div id="optionsList" class="options-list"></div>
-      <div id="feedbackBox" class="feedback-box hidden"></div>
+      <div id="feedbackBox" class="feedback-box hidden" aria-live="polite"></div>
 
       <div class="quiz-footer" style="justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+        <button id="quitQuizBtn" class="btn btn-secondary">← Quit</button>
         <button id="finishEarlyBtn" class="btn btn-secondary hidden">🏁 Finish &amp; See Results</button>
         <button id="nextBtn" class="btn btn-primary hidden" style="margin-left: auto;">Next Question →</button>
       </div>
@@ -793,11 +826,44 @@
       <div id="sourcesList" class="source-list"></div>
     </section>
 
+    <!-- PROGRESS & HISTORY SCREEN -->
+    <section id="historyScreen" class="card hidden">
+      <div class="sources-header">
+        <div>
+          <h2>📊 Progress &amp; History</h2>
+          <p class="hint-text" style="margin: 2px 0 0;">
+            Track Ayra's daily scores, topic mastery, and tricky questions over time.
+          </p>
+        </div>
+        <button id="closeHistoryBtn" class="btn btn-secondary btn-sm">← Back to Home</button>
+      </div>
+
+      <div id="historySummaryGrid" class="breakdown-grid"></div>
+
+      <h3 style="margin: 18px 0 10px; font-size: 1.05rem;">Topic Mastery</h3>
+      <div id="topicMasteryGrid" class="breakdown-grid"></div>
+
+      <h3 style="margin: 18px 0 10px; font-size: 1.05rem;">Recent Daily Quests</h3>
+      <div id="historyList" class="source-list"></div>
+
+      <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="exportBackupBtn" class="btn btn-secondary btn-sm" type="button">⬇️ Export Full Backup</button>
+          <label class="btn btn-secondary btn-sm" style="cursor: pointer; margin: 0;">
+            ⬆️ Restore Backup
+            <input id="importBackupInput" type="file" accept=".json" class="hidden" />
+          </label>
+          <button id="resetProgressBtn" class="btn btn-danger btn-sm" type="button">🗑️ Reset Progress</button>
+        </div>
+        <span id="historyStatusMsg" class="hint-text" style="margin: 0; font-weight: 700;"></span>
+      </div>
+    </section>
+
     <!-- RESULTS SCREEN -->
     <section id="resultsScreen" class="card hidden">
       <div id="resultBanner" class="result-banner">
         <div id="resultEmoji" class="result-emoji">🌟</div>
-        <h2 id="resultHeadline" style="margin: 0;"></h2>
+        <h2 id="resultHeadline" style="margin: 0;" tabindex="-1"></h2>
         <div id="resultScoreBig" class="score-big"></div>
         <div id="resultFraction" style="font-weight: 700; color: var(--muted);"></div>
         <p id="resultMessage" class="result-message"></p>
@@ -813,6 +879,7 @@
 
       <div class="review-actions">
         <button id="practiceMissedBtn" class="btn btn-primary hidden">Practice Missed Topics →</button>
+        <button id="printResultsBtn" class="btn btn-secondary" type="button">🖨️ Print Study Sheet</button>
         <button id="backHomeBtn" class="btn btn-secondary">Back to Home</button>
       </div>
     </section>
@@ -2041,6 +2108,343 @@
         ],
         answer: 1,
         explanation: "As air rises over a mountain, it cools down and water vapor condenses into rain or snow."
+      },
+      // --- UNIT 5 ROOTS: EXPRESS YOURSELF! (dict, scrib/script, graph/gram) ---
+      {
+        id: "r5_1",
+        category: "Roots & Vocabulary",
+        prompt: "What does the Latin root 'dict' mean?",
+        options: [
+          "to write or draw",
+          "to say or declare",
+          "to study or know",
+          "to hear or listen"
+        ],
+        answer: 1,
+        explanation: "The Latin root 'dict' means 'say, declare' (as in dictate, contradict, and edict)."
+      },
+      {
+        id: "r5_2",
+        category: "Roots & Vocabulary",
+        prompt: "What do the roots 'scrib/script' (Latin) and 'graph/gram' (Greek) have in common?",
+        options: [
+          "Both relate to water and the sea",
+          "Both relate to writing, drawing, or recording",
+          "Both relate to sound and music",
+          "Both relate to time and memory"
+        ],
+        answer: 1,
+        explanation: "'scrib/script' means 'write' and 'graph/gram' means 'write, draw, describe, record'."
+      },
+      {
+        id: "r5_3",
+        category: "Roots & Vocabulary",
+        prompt: "In 'The wedding invitation was written in beautiful _______', which word fits best?",
+        options: [
+          "calligraphy",
+          "edict",
+          "contradict",
+          "telegram"
+        ],
+        answer: 0,
+        explanation: "'Calligraphy' is the art of making beautiful, ornate handwriting."
+      },
+      {
+        id: "r5_4",
+        category: "Roots & Vocabulary",
+        prompt: "Choose a SYNONYM for 'graphic' (as in a graphic account).",
+        options: [
+          "confusing",
+          "distant",
+          "expected",
+          "clear"
+        ],
+        answer: 3,
+        explanation: "'Graphic' means shown or described in a very clear, detailed way."
+      },
+      {
+        id: "r5_5",
+        category: "Roots & Vocabulary",
+        prompt: "Choose an ANTONYM for 'edict'.",
+        options: [
+          "plea",
+          "demand",
+          "order",
+          "ruling"
+        ],
+        answer: 0,
+        explanation: "An 'edict' is an official order or command, so its opposite is a 'plea' (a humble request)."
+      },
+      {
+        id: "r5_6",
+        category: "Roots & Vocabulary",
+        prompt: "Complete the analogy: e-mail : _______ :: telegram : outdated",
+        options: [
+          "current",
+          "old-fashioned",
+          "communication",
+          "slow"
+        ],
+        answer: 0,
+        explanation: "A telegram is outdated today, whereas e-mail is current."
+      },
+      {
+        id: "r5_7",
+        category: "Roots & Vocabulary",
+        prompt: "Which of the following could you 'dictate'?",
+        options: [
+          "a painting",
+          "a weapon",
+          "a speech",
+          "a friend"
+        ],
+        answer: 2,
+        explanation: "To 'dictate' means to speak or read words aloud so someone else can write them down—like a speech."
+      },
+      {
+        id: "r5_8",
+        category: "Roots & Vocabulary",
+        prompt: "What is the difference between a 'transcript' and an 'inscription'?",
+        options: [
+          "A transcript is a written copy of spoken words; an inscription is words cut or written onto a surface.",
+          "A transcript is a doctor's medicine note; an inscription is a life story.",
+          "A transcript is sent by telegraph; an inscription is beautiful handwriting.",
+          "There is no difference; they mean the exact same thing."
+        ],
+        answer: 0,
+        explanation: "A 'transcript' is a written, printed, or typed copy of spoken words; an 'inscription' is words written on or cut into a surface (like a ring or headstone)."
+      },
+      // --- READING COMPREHENSION: ALL SUMMER IN A DAY, WALT DISNEY & EDWIN BINNEY ---
+      {
+        id: "rc_9",
+        category: "Reading Comprehension",
+        passage: "From \"All Summer in a Day\" by Ray Bradbury: \"A few cold drops fell on their noses and their cheeks and their mouths. The sun faded behind a stir of mist. A wind blew cool around them. They turned and started to walk back toward the underground house, their hands at their sides, their smiles vanishing away. A boom of thunder startled them and like leaves before a new hurricane, they tumbled upon each other and ran.\"",
+        prompt: "What does the phrase 'like leaves before a new hurricane' show about the children?",
+        options: [
+          "They are running in different directions.",
+          "They are gathering leaves in the wind.",
+          "They are laughing and playing.",
+          "They are waiting for each other."
+        ],
+        answer: 0,
+        explanation: "Just as leaves scatter wildly when a hurricane hits, the startled children tumbled and ran in different directions."
+      },
+      {
+        id: "rc_10",
+        category: "Reading Comprehension",
+        passage: "From \"All Summer in a Day\" by Ray Bradbury: \"A few cold drops fell on their noses and their cheeks and their mouths. The sun faded behind a stir of mist. A wind blew cool around them... A boom of thunder startled them... The sky darkened into midnight in a flash.\"",
+        prompt: "How does the setting change in this passage?",
+        options: [
+          "It becomes cool and stormy.",
+          "It becomes snowy and cold.",
+          "It becomes bright and windy.",
+          "It becomes warm and sunny."
+        ],
+        answer: 0,
+        explanation: "Cold raindrops, mist, cool wind, thunder, and a sky darkening into midnight show the setting turns cool and stormy."
+      },
+      {
+        id: "rc_11",
+        category: "Reading Comprehension",
+        passage: "From \"All Summer in a Day\" by Ray Bradbury: \"Then one of [the children] gave a little cry. 'Margot!' 'What?' 'She's still in the closet where we locked her.' ... They stood as if someone had driven them, like so many stakes, into the floor. They looked at each other and then looked away. Their faces were solemn and pale.\"",
+        prompt: "In this passage, what does the word 'solemn' mean?",
+        options: [
+          "sleepy",
+          "wet",
+          "serious",
+          "young"
+        ],
+        answer: 2,
+        explanation: "Realizing they left Margot locked in the closet made the children's faces serious and pale ('solemn')."
+      },
+      {
+        id: "rc_12",
+        category: "Reading Comprehension",
+        passage: "From \"All Summer in a Day\" by Ray Bradbury: \"'She's still in the closet where we locked her.' ... They could not meet each other's glances. Their faces were solemn and pale. They looked at their hands and feet, their faces down. One of the girls said, 'Well...?' No one moved.\"",
+        prompt: "Why do none of the children move, and how do they feel?",
+        options: [
+          "They are ashamed of their actions and afraid to face Margot.",
+          "They are worried about getting wet in the rain.",
+          "They think their game of hide-and-seek is still going.",
+          "They are excited to surprise Margot with a party."
+        ],
+        answer: 0,
+        explanation: "Because they cannot meet each other's eyes and look down at their hands and feet, we can tell they feel ashamed and afraid to face Margot."
+      },
+      {
+        id: "rc_13",
+        category: "Reading Comprehension",
+        passage: "From \"Excerpt from Walt Disney\" by Sarah Tieck: \"In 1928, Walt made a cartoon called Steamboat Willie. It stars Mickey Mouse. At this time, many movies and cartoons were silent. Steamboat Willie had sound that went with the pictures. Walt provided the voice of Mickey. In 1932, Walt won his first Academy Award for Flowers and Trees. This cartoon used a new color process.\"",
+        prompt: "How did Walt Disney improve cartoons according to the excerpt?",
+        options: [
+          "He added synchronized sound in Steamboat Willie and used a new color process in Flowers and Trees.",
+          "He only made silent black-and-white cartoons his whole life.",
+          "He stopped drawing pictures and wrote books instead.",
+          "He named Mickey Mouse after his brother Roy."
+        ],
+        answer: 0,
+        explanation: "Walt Disney constantly tried new technology—adding sound in Steamboat Willie and color in Flowers and Trees."
+      },
+      {
+        id: "rc_14",
+        category: "Reading Comprehension",
+        passage: "From \"Excerpt from Edwin Binney\" by Jennifer Blizin Gillis: \"In those days, children had to draw with lumps of colored clay or chalk. In 1903 Edwin's company invented colored wax crayons that were easier for children to use. Alice made up the word 'Crayola.' ... All the colors begin as powders that are heated. Then they are mixed with wax and poured into crayon molds.\"",
+        prompt: "According to the passage, how are Crayola crayons made?",
+        options: [
+          "Colored powders are heated, mixed with wax, and poured into molds.",
+          "Lumps of clay are painted and dried in the sun.",
+          "Dustless chalk is melted in water and frozen.",
+          "Paper is rolled tightly around wooden pencils."
+        ],
+        answer: 0,
+        explanation: "The passage explains that colors begin as heated powders, are mixed with wax, and then poured into crayon molds."
+      },
+      // --- CAPITALIZATION: ORGANIZATIONS, PRODUCTS, BUILDINGS & LANDFORMS (WEEKS 3-8) ---
+      {
+        id: "cap_15",
+        category: "Capitalization",
+        prompt: "Choose the correct capitalization for the organization or product name.",
+        options: [
+          "Dell computers",
+          "dell Computers",
+          "Dell Computers",
+          "dell computers"
+        ],
+        answer: 0,
+        explanation: "Capitalize the brand name ('Dell'), but keep the common noun ('computers') lowercase."
+      },
+      {
+        id: "cap_16",
+        category: "Capitalization",
+        prompt: "Choose the correct capitalization for the organization name.",
+        options: [
+          "American cancer society",
+          "american cancer society",
+          "American Cancer Society",
+          "American cancer Society"
+        ],
+        answer: 2,
+        explanation: "Capitalize all important words in the official name of an organization: 'American Cancer Society'."
+      },
+      {
+        id: "cap_17",
+        category: "Capitalization",
+        prompt: "Which sentence has NO capitalization or plural errors?",
+        options: [
+          "My sister belongs to girl scouts of America.",
+          "I want to join the 4h club.",
+          "Mother wanted to donate money to goodwill.",
+          "Our family helps with fundraising for Care for the Wild."
+        ],
+        answer: 3,
+        explanation: "'Care for the Wild' properly capitalizes the important words in an organization's name while keeping 'for' and 'the' lowercase."
+      },
+      {
+        id: "cap_18",
+        category: "Capitalization",
+        prompt: "Which sentence capitalizes the book title CORRECTLY?",
+        options: [
+          "Is mr. popper's Penguins your book?",
+          "Is The Summer of the Swans in your desk?",
+          "Have you read Island of the blue Dolphins?",
+          "the ballad of lucy whipple is missing from the shelf."
+        ],
+        answer: 1,
+        explanation: "In 'The Summer of the Swans', the first, last, and important words are capitalized while 'of' and 'the' stay lowercase."
+      },
+      // --- SUBJECTS & PREDICATES: FRAGMENTS & SENTENCE TYPES (WEEKS 4-8) ---
+      {
+        id: "sp_12",
+        category: "Subjects & Predicates",
+        prompt: "What is MISSING from this group of words: \"Are going to China next Tuesday.\"?",
+        options: [
+          "Missing a subject",
+          "Missing a predicate",
+          "Nothing is missing; it is a complete sentence",
+          "Missing an exclamation mark"
+        ],
+        answer: 0,
+        explanation: "'Are going to China next Tuesday.' tells what someone is doing (predicate), but doesn't say WHO is going—it is missing a subject."
+      },
+      {
+        id: "sp_13",
+        category: "Subjects & Predicates",
+        prompt: "What is MISSING from this group of words: \"A large swarm of bees.\"?",
+        options: [
+          "Missing a subject",
+          "Missing a predicate",
+          "Nothing is missing; it is a complete sentence",
+          "Missing a capital letter"
+        ],
+        answer: 1,
+        explanation: "'A large swarm of bees.' names a subject, but doesn't tell what it did or is—it is missing a predicate."
+      },
+      {
+        id: "sp_14",
+        category: "Subjects & Predicates",
+        prompt: "What kind of sentence is: \"Rob leaped over four puddles!\"?",
+        options: [
+          "Statement",
+          "Question",
+          "Exclamation",
+          "Fragment"
+        ],
+        answer: 2,
+        explanation: "It expresses strong feeling and ends with an exclamation point (!), making it an exclamation."
+      },
+      // --- DATES, LETTERS & EDITING: FRIENDLY LETTER PARTS & SPACING (WEEK 6) ---
+      {
+        id: "dl_17",
+        category: "Dates, Letters & Editing",
+        prompt: "What are the five parts of a friendly letter in order from top to bottom?",
+        options: [
+          "Heading, Greeting, Body, Closing, Signature",
+          "Title, Greeting, Summary, Closing, Address",
+          "Greeting, Heading, Body, Signature, Closing",
+          "Date, Subject, Predicate, Closing, Name"
+        ],
+        answer: 0,
+        explanation: "A friendly letter has five parts in order: Heading (date), Greeting, Body, Closing, and Signature."
+      },
+      {
+        id: "dl_18",
+        category: "Dates, Letters & Editing",
+        prompt: "What is the correct spacing on a friendly letter?",
+        options: [
+          "Leave one space after the heading, greeting, and each body paragraph. Do not leave a space between the closing and signature.",
+          "Leave one space after the heading, greeting, and each body paragraph. Leave a space between the closing and signature.",
+          "Do not leave any spaces anywhere in a friendly letter.",
+          "Leave three spaces between the closing and signature."
+        ],
+        answer: 0,
+        explanation: "Leave one blank line after the heading, greeting, and each body paragraph, and put the signature directly under the closing with no extra blank line."
+      },
+      // --- PLURALS & HOMOPHONES (WEEKS 7-8) ---
+      {
+        id: "pn_9",
+        category: "Plurals & Number Rules",
+        prompt: "Which sentence uses plural nouns CORRECTLY?",
+        options: [
+          "Wes and Tom were coachs for our team.",
+          "Molly made three wishes on her birthday.",
+          "Some beachs in Hawaii have black sand.",
+          "There are four churchs on Main Street."
+        ],
+        answer: 1,
+        explanation: "Nouns ending in -ch, -sh, -s, or -x form plurals by adding -es ('wishes', 'coaches', 'beaches', 'churches')."
+      },
+      {
+        id: "pn_10",
+        category: "Plurals & Number Rules",
+        prompt: "Which sentence uses 'their / there' and 'two / to' CORRECTLY?",
+        options: [
+          "Colin and Gus saved their money because these two want to see a movie.",
+          "Colin and Gus saved there money because these too want two see a movie.",
+          "Colin and Gus saved their money because these too want to see a movie.",
+          "Colin and Gus saved there money because these two want to see a movie."
+        ],
+        answer: 0,
+        explanation: "'Their' shows ownership, 'two' is the number 2, and 'to' is used before a verb ('to see')."
       }
     ];
 
@@ -2048,14 +2452,14 @@
     // PROCEDURAL QUESTION GENERATORS (UNLIMITED QUESTIONS ACROSS ALL TOPICS)
     // =========================================================================
     const TOPIC_META = {
-      "Roots & Vocabulary": { icon: "🌱", desc: "Units 1–3: hydr/aqu/mar, vis/aud/phon, mem/ology/sci" },
-      "Capitalization": { icon: "🏛️", desc: "Buildings, businesses, parks, landforms & book titles" },
-      "Subjects & Predicates": { icon: "✂️", desc: "Simple vs. compound subjects & sentence types" },
-      "Dates, Letters & Editing": { icon: "✉️", desc: "Commas in dates/cities, friendly letters & spelling" },
-      "Reading Comprehension": { icon: "📖", desc: "Helen Keller, Clara Barton & added reading sources" },
+      "Roots & Vocabulary": { icon: "🌱", desc: "Units 1–5: hydr/aqu/mar, vis/aud/phon, mem/ology/sci, dict/scrib/graph" },
+      "Capitalization": { icon: "🏛️", desc: "Buildings, businesses, organizations, parks, landforms & book titles" },
+      "Subjects & Predicates": { icon: "✂️", desc: "Simple vs. compound subjects, fragments & sentence types" },
+      "Dates, Letters & Editing": { icon: "✉️", desc: "Commas in dates/cities, friendly letters & spacing" },
+      "Reading Comprehension": { icon: "📖", desc: "All Summer in a Day, Walt Disney, Edwin Binney, Helen Keller & Clara Barton" },
       "Quotation Marks & Dialogue": { icon: "💬", desc: "Speaker tags, commas, capitals & end marks inside quotes" },
       "Verbs: Action, Linking & Helping": { icon: "⚡", desc: "Physical vs. mental action, linking verb test & verb phrases" },
-      "Plurals & Number Rules": { icon: "🔢", desc: "Nouns ending in -y, irregular plurals & writing numbers" },
+      "Plurals & Number Rules": { icon: "🔢", desc: "Nouns ending in -y/-ch/-sh, irregular plurals & writing numbers" },
       "Mood, Writing Craft & Main Idea": { icon: "🎨", desc: "Mood words, snapshots/thought shots & key details" }
     };
 
@@ -2081,7 +2485,17 @@
       { word: "geology", root: "ology (study)", def: "the scientific study of Earth's history recorded in rocks" },
       { word: "anthropology", root: "ology (study)", def: "the study of humankind, societies, and cultures" },
       { word: "conscience", root: "sci (to know)", def: "the inner sense that tells you right from wrong" },
-      { word: "conscientious", root: "sci (to know)", def: "very careful about doing your work properly and honestly" }
+      { word: "conscientious", root: "sci (to know)", def: "very careful about doing your work properly and honestly" },
+      { word: "dictate", root: "dict (say, declare)", def: "to speak or read something to a person who writes it down; to decree" },
+      { word: "contradict", root: "dict (say, declare)", def: "to say the opposite of something that someone else has said; to deny the truth" },
+      { word: "edict", root: "dict (say, declare)", def: "an official order given by a person with power or by a government" },
+      { word: "autobiography", root: "graph/gram (write, record)", def: "a person's life story written by that person" },
+      { word: "telegram", root: "graph/gram (write, record)", def: "a message sent by telegraph and then delivered in written or printed form" },
+      { word: "calligraphy", root: "graph/gram (write, record)", def: "the art of making beautiful handwriting" },
+      { word: "graphic", root: "graph/gram (write, describe)", def: "shown or described in a very clear way, especially unpleasant or shocking things" },
+      { word: "inscription", root: "scrib/script (write)", def: "words that are written on or cut into a surface" },
+      { word: "transcript", root: "scrib/script (write)", def: "a written, printed, or typed copy of words that have been spoken" },
+      { word: "prescription", root: "scrib/script (write)", def: "a written message from a doctor that officially tells a patient what medicine to take" }
     ];
 
     function pickRandom(arr, rand) {
@@ -2095,6 +2509,26 @@
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function shuffleQuestionOptions(q, rand = Math.random) {
+      if (!Array.isArray(q.options) || q.options.length <= 1) return { ...q };
+      const correctText = q.options[q.answer];
+      const shuffled = shuffleWithRand(q.options, rand);
+      return {
+        ...q,
+        options: shuffled,
+        answer: shuffled.indexOf(correctText)
+      };
     }
 
     function generateProceduralRoots(rand) {
@@ -2233,10 +2667,14 @@
             : `'${subj}' has only one noun in the subject, making it a simple subject.`
         };
       } else if (mode === 1) {
-        const wrong1 = pred.replace(/\.$/, "");
-        const wrong2 = subj.split(" ")[0];
-        const wrong3 = sentence.split(" ").slice(0, -1).join(" ");
-        const opts = shuffleWithRand([subj, wrong1, wrong2 === subj ? "the whole sentence" : wrong2, wrong3], rand);
+        const wrongPool = [
+          pred.replace(/\.$/, ""),
+          subj.split(" ")[0],
+          sentence.split(" ").slice(0, -1).join(" "),
+          "the whole sentence",
+          "only the verb"
+        ].filter((w, i, arr) => w && w !== subj && arr.indexOf(w) === i);
+        const opts = shuffleWithRand([subj, ...wrongPool.slice(0, 3)], rand);
         return {
           id: "gen_sp_" + Math.floor(rand() * 1e9),
           category: "Subjects & Predicates",
@@ -2247,7 +2685,14 @@
         };
       }
       const cleanPred = pred.replace(/\.$/, "");
-      const opts = shuffleWithRand([cleanPred, subj, subj.split(" ")[0], cleanPred.split(" ").slice(-2).join(" ")], rand);
+      const predWrongPool = [
+        subj,
+        subj.split(" ")[0],
+        cleanPred.split(" ").slice(-2).join(" "),
+        "only the first word",
+        "the subject noun"
+      ].filter((w, i, arr) => w && w !== cleanPred && arr.indexOf(w) === i);
+      const opts = shuffleWithRand([cleanPred, ...predWrongPool.slice(0, 3)], rand);
       return {
         id: "gen_sp_" + Math.floor(rand() * 1e9),
         category: "Subjects & Predicates",
@@ -2466,11 +2911,154 @@
       };
     }
 
+    function generateProceduralReading(rand) {
+      const passages = [
+        {
+          passage: "Before modern bridges were built, travelers crossing wide rivers often relied on wooden ferries. In 1883, engineers completed the Brooklyn Bridge, using strong steel cables instead of iron so the span could support heavy traffic and fierce winds.",
+          questions: [
+            {
+              prompt: "Why did engineers use steel cables instead of iron on the Brooklyn Bridge?",
+              correct: "Steel was stronger and could support heavy traffic and fierce winds.",
+              wrongs: [
+                "Steel was cheaper and floated on water like wooden ferries.",
+                "Iron was only used for building wooden ferries.",
+                "Steel cables were easier to paint bright colors."
+              ],
+              exp: "The passage states engineers used strong steel cables so the span could support heavy traffic and fierce winds."
+            },
+            {
+              prompt: "What is the main idea of this passage?",
+              correct: "The Brooklyn Bridge used stronger steel cables to replace older river crossings.",
+              wrongs: [
+                "Wooden ferries were faster than any bridge.",
+                "Bridges should never be built over wide rivers.",
+                "Fierce winds destroyed the Brooklyn Bridge in 1883."
+              ],
+              exp: "The paragraph explains how travelers moved from ferries to the Brooklyn Bridge built with strong steel cables."
+            }
+          ]
+        },
+        {
+          passage: "Honeybees communicate by performing a figure-eight 'waggle dance' inside the dark hive. The angle of the dance tells other bees which direction to fly relative to the sun, while the length of the waggle shows how far away the flowers are.",
+          questions: [
+            {
+              prompt: "According to the passage, what does the length of a honeybee's waggle show?",
+              correct: "How far away the flowers are",
+              wrongs: [
+                "What color the flowers are",
+                "How many bees live in the hive",
+                "When the sun will set"
+              ],
+              exp: "The passage directly states that 'the length of the waggle shows how far away the flowers are.'"
+            },
+            {
+              prompt: "In this passage, what does the word 'communicate' mean?",
+              correct: "Share information with others",
+              wrongs: [
+                "Fly in a straight line",
+                "Collect sweet nectar",
+                "Sleep inside a dark hive"
+              ],
+              exp: "Honeybees share directions and distance with hive mates through their dance."
+            }
+          ]
+        },
+        {
+          passage: "Sea otters have the thickest fur of any mammal, with up to one million hairs per square inch. Unlike whales or seals, otters do not have a thick layer of blubber, so they spend hours grooming their fur to trap warm air bubbles against their skin.",
+          questions: [
+            {
+              prompt: "Why do sea otters spend hours grooming their fur?",
+              correct: "To trap warm air bubbles that keep them warm without blubber",
+              wrongs: [
+                "To look shiny for whales and seals",
+                "To wash away thick layers of blubber",
+                "To make their fur thinner in summer"
+              ],
+              exp: "Because otters lack blubber, grooming traps warm air bubbles against their skin to keep them warm."
+            },
+            {
+              prompt: "How are sea otters different from whales and seals in this passage?",
+              correct: "Sea otters do not have a thick layer of blubber.",
+              wrongs: [
+                "Sea otters live on dry land all year.",
+                "Whales have thicker fur than sea otters.",
+                "Seals groom their fur for hours every day."
+              ],
+              exp: "The passage contrasts otters with whales and seals by noting otters lack a thick layer of blubber."
+            }
+          ]
+        },
+        {
+          passage: "When Maria Mitchell was twelve years old in 1831, she helped her father time a solar eclipse from their rooftop in Nantucket. Years later, she became the first American woman to discover a comet using a telescope, earning worldwide recognition.",
+          questions: [
+            {
+              prompt: "What detail shows Maria Mitchell was interested in astronomy as a child?",
+              correct: "She helped her father time a solar eclipse at age twelve.",
+              wrongs: [
+                "She built the largest observatory in Europe.",
+                "She discovered a comet when she was five.",
+                "She sailed around the world from Nantucket."
+              ],
+              exp: "Timing a solar eclipse with her father at age twelve shows her early interest in astronomy."
+            },
+            {
+              prompt: "In this passage, what does 'recognition' most likely mean?",
+              correct: "Praise and fame for an achievement",
+              wrongs: [
+                "A type of large telescope",
+                "A quiet rooftop in Nantucket",
+                "A mistake made during an eclipse"
+              ],
+              exp: "Discovering a comet as the first American woman to do so earned her worldwide praise and fame."
+            }
+          ]
+        },
+        {
+          passage: "Desert tortoises survive scorching summers by digging deep burrows underground where temperatures stay cool. They can store water in their bodies for months and emerge after rare desert rainstorms to drink from puddles.",
+          questions: [
+            {
+              prompt: "How do desert tortoises escape the scorching summer heat?",
+              correct: "They dig deep underground burrows where it stays cool.",
+              wrongs: [
+                "They migrate to snowy mountains every July.",
+                "They swim in deep desert rivers.",
+                "They sleep on top of sunny rocks."
+              ],
+              exp: "The passage explains that desert tortoises dig deep burrows underground where temperatures stay cool."
+            },
+            {
+              prompt: "What does the word 'emerge' mean in this passage?",
+              correct: "Come out into view",
+              wrongs: [
+                "Dig deeper underground",
+                "Freeze in the cold",
+                "Disappear forever"
+              ],
+              exp: "Tortoises stay underground and come out ('emerge') after rainstorms to drink."
+            }
+          ]
+        }
+      ];
+      const item = pickRandom(passages, rand);
+      const q = pickRandom(item.questions, rand);
+      const opts = shuffleWithRand([q.correct, ...q.wrongs], rand);
+      return {
+        id: "gen_rc_" + Math.floor(rand() * 1e9),
+        category: "Reading Comprehension",
+        passage: item.passage,
+        prompt: q.prompt,
+        options: opts,
+        answer: opts.indexOf(q.correct),
+        explanation: q.exp
+      };
+    }
+
     function generateQuestionForCategory(category, rand) {
       if (category === "Roots & Vocabulary") return generateProceduralRoots(rand);
       if (category === "Capitalization") return generateProceduralCapitalization(rand);
       if (category === "Subjects & Predicates") return generateProceduralSubjects(rand);
       if (category === "Dates, Letters & Editing") return generateProceduralDatesEditing(rand);
+      if (category === "Reading Comprehension") return generateProceduralReading(rand);
       if (category === "Quotation Marks & Dialogue") return generateProceduralQuotations(rand);
       if (category === "Verbs: Action, Linking & Helping") return generateProceduralVerbs(rand);
       if (category === "Plurals & Number Rules") return generateProceduralPluralsNumbers(rand);
@@ -2484,6 +3072,16 @@
       const pool = getAllQuestions().filter((q) => q.category === category);
       if (pool.length > 0) return { ...pickRandom(pool, rand), id: "gen_" + Math.floor(rand() * 1e9) };
       return generateProceduralRoots(rand);
+    }
+
+    function generateUniqueQuestionForCategory(category, rand, seenPrompts) {
+      let candidate = generateQuestionForCategory(category, rand);
+      for (let attempt = 0; attempt < 10; attempt++) {
+        if (!seenPrompts.has(candidate.prompt)) break;
+        candidate = generateQuestionForCategory(category, rand);
+      }
+      seenPrompts.add(candidate.prompt);
+      return shuffleQuestionOptions(candidate, rand);
     }
 
     // =========================================================================
@@ -2515,17 +3113,23 @@
       const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
 
       for (let i = 0; i < lines.length - 1; i++) {
+        if (generated.length >= limit) break;
         const qMatch = lines[i].match(/^Q[:.\)]\s*(.+)/i);
         const aMatch = lines[i + 1].match(/^A[:.\)]\s*(.+)/i);
         if (qMatch && aMatch) {
           const correctAns = aMatch[1].trim();
-          const otherAnswers = lines
-            .filter((_, idx) => idx !== i + 1 && /^A[:.\)]\s*/i.test(lines[idx]))
-            .map((l) => l.replace(/^A[:.\)]\s*/i, "").trim())
-            .filter((a) => a !== correctAns);
-          const fallbackDistractors = ["None of the above", "Not mentioned in the source", "Both A and B"];
+          const otherAnswers = Array.from(new Set(
+            lines
+              .filter((_, idx) => idx !== i + 1 && /^A[:.\)]\s*/i.test(lines[idx]))
+              .map((l) => l.replace(/^A[:.\)]\s*/i, "").trim())
+              .filter((a) => a && a !== correctAns)
+          ));
+          const fallbackDistractors = ["None of the above", "Not mentioned in the source", "Both A and B", "Cannot be determined"];
           const dists = shuffleWithRand(otherAnswers, rand).slice(0, 3);
-          while (dists.length < 3) dists.push(fallbackDistractors[dists.length]);
+          for (const fb of fallbackDistractors) {
+            if (dists.length >= 3) break;
+            if (fb !== correctAns && !dists.includes(fb)) dists.push(fb);
+          }
           const opts = shuffleWithRand([correctAns, ...dists], rand);
           generated.push({
             id: `qa_${Date.now()}_${generated.length}`,
@@ -2552,12 +3156,18 @@
         const fallbackDefs = [
           "A completely unrelated concept",
           "The opposite of this term",
-          "A type of punctuation mark"
+          "A type of punctuation mark",
+          "None of these definitions"
         ];
         for (const pair of vocabPairs) {
+          if (generated.length >= limit) break;
           const others = vocabPairs.filter((p) => p.term !== pair.term);
-          const defDists = shuffleWithRand(others.map((o) => o.def), rand).slice(0, 3);
-          while (defDists.length < 3) defDists.push(fallbackDefs[defDists.length]);
+          const uniqueDefs = Array.from(new Set(others.map((o) => o.def).filter((d) => d !== pair.def)));
+          const defDists = shuffleWithRand(uniqueDefs, rand).slice(0, 3);
+          for (const fb of fallbackDefs) {
+            if (defDists.length >= 3) break;
+            if (fb !== pair.def && !defDists.includes(fb)) defDists.push(fb);
+          }
           const defOpts = shuffleWithRand([pair.def, ...defDists], rand);
           generated.push({
             id: `voc_d_${Date.now()}_${generated.length}`,
@@ -2568,8 +3178,14 @@
             explanation: `${pair.term}: ${pair.def}`
           });
 
-          const termDists = shuffleWithRand(others.map((o) => o.term), rand).slice(0, 3);
-          while (termDists.length < 3) termDists.push(`Option ${termDists.length + 2}`);
+          if (generated.length >= limit) break;
+          const uniqueTerms = Array.from(new Set(others.map((o) => o.term).filter((t) => t !== pair.term)));
+          const termDists = shuffleWithRand(uniqueTerms, rand).slice(0, 3);
+          let fallbackIdx = 2;
+          while (termDists.length < 3) {
+            const fb = `Option ${fallbackIdx++}`;
+            if (fb !== pair.term && !termDists.includes(fb)) termDists.push(fb);
+          }
           const termOpts = shuffleWithRand([pair.term, ...termDists], rand);
           generated.push({
             id: `voc_t_${Date.now()}_${generated.length}`,
@@ -2645,6 +3261,9 @@
           const parsed = JSON.parse(raw);
           if (!parsed.customSources) parsed.customSources = [];
           if (!parsed.disabledTopics) parsed.disabledTopics = [];
+          if (!parsed.missedQuestions) parsed.missedQuestions = [];
+          if (!parsed.topicStats) parsed.topicStats = {};
+          if (typeof parsed.soundEnabled !== "boolean") parsed.soundEnabled = true;
           return parsed;
         }
       } catch (e) {}
@@ -2654,7 +3273,10 @@
         lastCompletedDate: null,
         history: {},
         customSources: [],
-        disabledTopics: []
+        disabledTopics: [],
+        missedQuestions: [],
+        topicStats: {},
+        soundEnabled: true
       };
     }
 
@@ -2734,13 +3356,16 @@
       }
 
       const picked = [];
+      const seenPrompts = new Set();
       let idx = 0;
       while (picked.length < count) {
         const cat = activeCats[idx % activeCats.length];
         if (byCat[cat] && byCat[cat].length > 0) {
-          picked.push(byCat[cat].pop());
+          const q = shuffleQuestionOptions(byCat[cat].pop(), rand);
+          seenPrompts.add(q.prompt);
+          picked.push(q);
         } else {
-          picked.push(generateQuestionForCategory(cat, rand));
+          picked.push(generateUniqueQuestionForCategory(cat, rand, seenPrompts));
         }
         idx++;
       }
@@ -2755,6 +3380,83 @@
     const quizScreen = document.getElementById("quizScreen");
     const resultsScreen = document.getElementById("resultsScreen");
     const sourcesScreen = document.getElementById("sourcesScreen");
+    const historyScreen = document.getElementById("historyScreen");
+
+    let audioCtx = null;
+    function playSound(isCorrect) {
+      if (!appState.soundEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const notes = isCorrect ? [523.25, 659.25, 783.99] : [311.13, 246.94];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = isCorrect ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          gain.gain.setValueAtTime(0.001, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.12, now + i * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.22);
+        });
+      } catch (e) {}
+    }
+
+    function stopSpeech() {
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+    }
+
+    function speakCurrentQuestion() {
+      if (!("speechSynthesis" in window)) return;
+      stopSpeech();
+      const q = currentSession[currentIndex];
+      if (!q) return;
+      const parts = [];
+      if (q.passage) parts.push(q.passage);
+      parts.push(q.prompt);
+      const utter = new SpeechSynthesisUtterance(parts.join(". "));
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function recordMissedQuestion(q) {
+      if (!appState.missedQuestions) appState.missedQuestions = [];
+      const existing = appState.missedQuestions.find((m) => m.prompt === q.prompt);
+      if (existing) {
+        existing.missedCount = (existing.missedCount || 1) + 1;
+        existing.lastMissed = getTodayKey();
+      } else {
+        appState.missedQuestions.unshift({
+          id: q.id,
+          category: q.category,
+          passage: q.passage || undefined,
+          prompt: q.prompt,
+          options: q.options,
+          answer: q.answer,
+          explanation: q.explanation,
+          missedCount: 1,
+          lastMissed: getTodayKey()
+        });
+        if (appState.missedQuestions.length > 60) {
+          appState.missedQuestions = appState.missedQuestions.slice(0, 60);
+        }
+      }
+    }
+
+    function clearMissedQuestion(q) {
+      if (!appState.missedQuestions || appState.missedQuestions.length === 0) return;
+      appState.missedQuestions = appState.missedQuestions.filter((m) => m.prompt !== q.prompt);
+    }
 
     function renderTopicGrid() {
       const grid = document.getElementById("topicGrid");
@@ -2771,8 +3473,8 @@
         chip.innerHTML = `
           <div class="icon">${meta ? meta.icon : "📝"}</div>
           <div>
-            <strong>${topic}</strong>
-            <span>${meta ? meta.desc : `${count} questions from your added source (unlimited mix ready)`}</span>
+            <strong>${escapeHtml(topic)}</strong>
+            <span>${meta ? escapeHtml(meta.desc) : `${count} questions from your added source (unlimited mix ready)`}</span>
           </div>
         `;
         grid.appendChild(chip);
@@ -2783,6 +3485,12 @@
       document.getElementById("todayLabel").textContent = getFormattedDate();
       document.getElementById("streakCount").textContent = appState.streak;
       document.getElementById("starCount").textContent = appState.stars;
+      document.getElementById("soundToggleBtn").textContent = appState.soundEnabled ? "🔔 Sound: On" : "🔕 Sound: Off";
+
+      const missedCount = (appState.missedQuestions || []).length;
+      const reviewMissedBtn = document.getElementById("reviewMissedBtn");
+      document.getElementById("missedCountBadge").textContent = missedCount;
+      reviewMissedBtn.classList.toggle("hidden", missedCount === 0);
 
       const todayKey = getTodayKey();
       const todayRec = appState.history[todayKey];
@@ -2838,7 +3546,9 @@
       welcomeScreen.classList.add("hidden");
       resultsScreen.classList.add("hidden");
       sourcesScreen.classList.add("hidden");
+      historyScreen.classList.add("hidden");
       quizScreen.classList.remove("hidden");
+      document.getElementById("quitQuizBtn").classList.toggle("hidden", isUnlimitedMode);
       document.getElementById("finishEarlyBtn").classList.toggle("hidden", !isUnlimitedMode);
       renderQuestion();
     }
@@ -2846,7 +3556,7 @@
     document.getElementById("startDailyBtn").addEventListener("click", () => {
       if (isUnlimitedMode) {
         const qs = buildBalancedSet(getActiveTopics().length * 2, "unlimited-" + Date.now());
-        startQuiz(qs, true, true);
+        startQuiz(qs, false, true);
       } else {
         const qs = buildBalancedSet(selectedCount, "daily-" + getTodayKey());
         startQuiz(qs, true, false);
@@ -2864,10 +3574,12 @@
     });
 
     function renderQuestion() {
+      stopSpeech();
       if (isUnlimitedMode && currentIndex >= currentSession.length) {
         const cat = endlessTopicOrder[endlessCursor % endlessTopicOrder.length];
         endlessCursor++;
-        currentSession.push(generateQuestionForCategory(cat, Math.random));
+        const seenPrompts = new Set(currentSession.map((item) => item.prompt));
+        currentSession.push(generateUniqueQuestionForCategory(cat, Math.random, seenPrompts));
       }
 
       const q = currentSession[currentIndex];
@@ -2876,9 +3588,9 @@
         ? `Question ${currentIndex + 1} (♾️ Unlimited • All Topics)`
         : `Question ${currentIndex + 1} of ${total}`;
       document.getElementById("liveScoreText").textContent = `Score: ${correctCount} / ${currentIndex}`;
-      document.getElementById("progressFill").style.width = isUnlimitedMode
-        ? "100%"
-        : `${(currentIndex / total) * 100}%`;
+      const progressPct = isUnlimitedMode ? 100 : Math.round((currentIndex / total) * 100);
+      document.getElementById("progressFill").style.width = `${progressPct}%`;
+      document.getElementById("progressTrack").setAttribute("aria-valuenow", String(progressPct));
 
       document.getElementById("categoryBadge").textContent = q.category;
 
@@ -2890,7 +3602,7 @@
         passageBox.classList.add("hidden");
       }
 
-      document.getElementById("questionText").innerHTML = q.prompt;
+      document.getElementById("questionText").textContent = q.prompt;
 
       const optionsList = document.getElementById("optionsList");
       optionsList.innerHTML = "";
@@ -2899,7 +3611,7 @@
       q.options.forEach((optText, idx) => {
         const btn = document.createElement("button");
         btn.className = "option-btn";
-        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+        btn.innerHTML = `<span class="option-letter">${letters[idx] || idx + 1}</span><span>${escapeHtml(optText)}</span>`;
         btn.addEventListener("click", () => handleAnswer(idx));
         optionsList.appendChild(btn);
       });
@@ -2913,6 +3625,7 @@
       nextBtn.textContent = (!isUnlimitedMode && currentIndex === total - 1)
         ? "See My Results →"
         : "Next Question →";
+      document.getElementById("questionText").focus();
     }
 
     function handleAnswer(chosenIdx) {
@@ -2924,10 +3637,14 @@
       if (isCorrect) {
         correctCount++;
         buttons[chosenIdx].classList.add("correct");
+        clearMissedQuestion(q);
       } else {
         buttons[chosenIdx].classList.add("wrong");
         buttons[q.answer].classList.add("correct");
+        recordMissedQuestion(q);
       }
+      playSound(isCorrect);
+      saveState();
 
       sessionAnswers.push({
         question: q,
@@ -2937,17 +3654,19 @@
 
       document.getElementById("liveScoreText").textContent = `Score: ${correctCount} / ${currentIndex + 1}`;
       if (!isUnlimitedMode) {
-        document.getElementById("progressFill").style.width = `${((currentIndex + 1) / currentSession.length) * 100}%`;
+        const pctNow = Math.round(((currentIndex + 1) / currentSession.length) * 100);
+        document.getElementById("progressFill").style.width = `${pctNow}%`;
+        document.getElementById("progressTrack").setAttribute("aria-valuenow", String(pctNow));
       }
 
       const fb = document.getElementById("feedbackBox");
       fb.classList.remove("hidden");
       if (isCorrect) {
         fb.className = "feedback-box correct";
-        fb.innerHTML = `<strong>Nice job, Ayra! 🎉</strong> ${q.explanation}`;
+        fb.innerHTML = `<strong>Nice job, Ayra! 🎉</strong> ${escapeHtml(q.explanation)}`;
       } else {
         fb.className = "feedback-box wrong";
-        fb.innerHTML = `<strong>Good try! 💡</strong> ${q.explanation}`;
+        fb.innerHTML = `<strong>Good try! 💡</strong> ${escapeHtml(q.explanation)}`;
       }
 
       document.getElementById("nextBtn").classList.remove("hidden");
@@ -2962,13 +3681,215 @@
       }
     });
 
+    document.getElementById("quitQuizBtn").addEventListener("click", () => {
+      if (sessionAnswers.length === 0 || confirm("Leave this quiz and return to Home? Your current progress won't be saved.")) {
+        stopSpeech();
+        quizScreen.classList.add("hidden");
+        welcomeScreen.classList.remove("hidden");
+        updateHeader();
+      }
+    });
+
     document.getElementById("finishEarlyBtn").addEventListener("click", () => {
+      stopSpeech();
       if (sessionAnswers.length === 0) {
         quizScreen.classList.add("hidden");
         welcomeScreen.classList.remove("hidden");
         return;
       }
       showResults();
+    });
+
+    document.getElementById("soundToggleBtn").addEventListener("click", () => {
+      appState.soundEnabled = !appState.soundEnabled;
+      saveState();
+      updateHeader();
+    });
+
+    document.getElementById("readAloudBtn").addEventListener("click", () => {
+      speakCurrentQuestion();
+    });
+
+    document.getElementById("reviewMissedBtn").addEventListener("click", () => {
+      const missed = (appState.missedQuestions || []).map((q) => shuffleQuestionOptions(q, Math.random));
+      if (missed.length === 0) return;
+      startQuiz(shuffleWithRand(missed, Math.random), false, false);
+    });
+
+    function renderHistoryScreen() {
+      const summaryGrid = document.getElementById("historySummaryGrid");
+      const masteryGrid = document.getElementById("topicMasteryGrid");
+      const historyList = document.getElementById("historyList");
+
+      const historyEntries = Object.entries(appState.history || {}).sort((a, b) => b[0].localeCompare(a[0]));
+      const avgPct = historyEntries.length
+        ? Math.round(historyEntries.reduce((sum, [, r]) => sum + (r.pct || 0), 0) / historyEntries.length)
+        : 0;
+
+      summaryGrid.innerHTML = `
+        <div class="breakdown-item"><div class="cat-name">Total Stars</div><div class="cat-score">⭐ ${appState.stars || 0}</div></div>
+        <div class="breakdown-item"><div class="cat-name">Current Streak</div><div class="cat-score">🔥 ${appState.streak || 0} days</div></div>
+        <div class="breakdown-item"><div class="cat-name">Daily Quests Done</div><div class="cat-score">📅 ${historyEntries.length}</div></div>
+        <div class="breakdown-item"><div class="cat-name">Average Daily Score</div><div class="cat-score">📈 ${avgPct}%</div></div>
+      `;
+
+      const topicStats = appState.topicStats || {};
+      const topicEntries = Object.entries(topicStats);
+      masteryGrid.innerHTML = "";
+      if (topicEntries.length === 0) {
+        masteryGrid.innerHTML = `<div class="hint-text">Complete a quiz to see per-topic mastery!</div>`;
+      } else {
+        topicEntries
+          .sort((a, b) => (a[1].right / a[1].total) - (b[1].right / b[1].total))
+          .forEach(([cat, s]) => {
+            const pct = Math.round((s.right / s.total) * 100);
+            const div = document.createElement("div");
+            div.className = "breakdown-item";
+            div.innerHTML = `<div class="cat-name">${escapeHtml(cat)}</div><div class="cat-score">${pct}% <span style="font-size:0.8rem;font-weight:600;color:var(--muted);">(${s.right}/${s.total})</span></div>`;
+            masteryGrid.appendChild(div);
+          });
+      }
+
+      historyList.innerHTML = "";
+      if (historyEntries.length === 0) {
+        historyList.innerHTML = `<div class="hint-text">No daily quests completed yet. Start Today's Quest to begin your log!</div>`;
+      } else {
+        historyEntries.slice(0, 30).forEach(([dateKey, rec]) => {
+          const card = document.createElement("div");
+          card.className = "source-card";
+          card.innerHTML = `
+            <div>
+              <strong>📅 ${escapeHtml(dateKey)}</strong>
+              <div class="hint-text" style="margin-top:2px;">${rec.correct} out of ${rec.total} correct</div>
+            </div>
+            <span class="tag-pill" style="background:${rec.pct > 90 ? "var(--success-soft)" : "var(--primary-soft)"};color:${rec.pct > 90 ? "var(--success)" : "var(--primary)"};">${rec.pct}%</span>
+          `;
+          historyList.appendChild(card);
+        });
+      }
+    }
+
+    document.getElementById("openHistoryBtn").addEventListener("click", () => {
+      welcomeScreen.classList.add("hidden");
+      historyScreen.classList.remove("hidden");
+      document.getElementById("historyStatusMsg").textContent = "";
+      renderHistoryScreen();
+      document.getElementById("closeHistoryBtn").focus();
+    });
+
+    document.getElementById("closeHistoryBtn").addEventListener("click", () => {
+      historyScreen.classList.add("hidden");
+      welcomeScreen.classList.remove("hidden");
+      updateHeader();
+      document.getElementById("startDailyBtn").focus();
+    });
+
+    document.getElementById("exportBackupBtn").addEventListener("click", () => {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ayra_english_quest_backup_${getTodayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      const statusMsg = document.getElementById("historyStatusMsg");
+      statusMsg.style.color = "var(--success)";
+      statusMsg.textContent = "✅ Full backup downloaded!";
+    });
+
+    document.getElementById("importBackupInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const statusMsg = document.getElementById("historyStatusMsg");
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || typeof parsed !== "object" || typeof parsed.stars !== "number" || typeof parsed.history !== "object") {
+            throw new Error("Invalid backup file format.");
+          }
+          appState = {
+            stars: parsed.stars || 0,
+            streak: parsed.streak || 0,
+            lastCompletedDate: parsed.lastCompletedDate || null,
+            history: parsed.history || {},
+            customSources: Array.isArray(parsed.customSources) ? parsed.customSources : [],
+            disabledTopics: Array.isArray(parsed.disabledTopics) ? parsed.disabledTopics : [],
+            missedQuestions: Array.isArray(parsed.missedQuestions) ? parsed.missedQuestions : [],
+            topicStats: parsed.topicStats && typeof parsed.topicStats === "object" ? parsed.topicStats : {},
+            soundEnabled: typeof parsed.soundEnabled === "boolean" ? parsed.soundEnabled : true
+          };
+          saveState();
+          updateHeader();
+          renderHistoryScreen();
+          statusMsg.style.color = "var(--success)";
+          statusMsg.textContent = `✅ Backup restored from "${file.name}"!`;
+        } catch (err) {
+          statusMsg.style.color = "var(--error)";
+          statusMsg.textContent = `Could not restore backup: ${err.message || "Invalid JSON."}`;
+        } finally {
+          e.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      if (!confirm("Reset stars, streak, daily history, topic mastery, and missed questions? Custom sources will be kept.")) {
+        return;
+      }
+      appState = {
+        ...appState,
+        stars: 0,
+        streak: 0,
+        lastCompletedDate: null,
+        history: {},
+        missedQuestions: [],
+        topicStats: {}
+      };
+      saveState();
+      updateHeader();
+      renderHistoryScreen();
+      const statusMsg = document.getElementById("historyStatusMsg");
+      statusMsg.style.color = "var(--warn)";
+      statusMsg.textContent = "Progress has been reset.";
+    });
+
+    document.getElementById("printResultsBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (quizScreen.classList.contains("hidden")) return;
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+      const key = e.key.toLowerCase();
+      const optionIdxMap = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+      if (key in optionIdxMap) {
+        const btns = document.querySelectorAll("#optionsList .option-btn");
+        const targetBtn = btns[optionIdxMap[key]];
+        if (targetBtn && !targetBtn.disabled) {
+          e.preventDefault();
+          targetBtn.click();
+        }
+        return;
+      }
+
+      if (key === "r") {
+        e.preventDefault();
+        speakCurrentQuestion();
+        return;
+      }
+
+      if (key === "enter" || key === " ") {
+        const nextBtn = document.getElementById("nextBtn");
+        if (!nextBtn.classList.contains("hidden")) {
+          e.preventDefault();
+          nextBtn.click();
+        }
+      }
     });
 
     // =========================================================================
@@ -3004,13 +3925,13 @@
         card.className = "source-card";
         card.innerHTML = `
           <div>
-            <strong>📝 ${src.name}</strong>
+            <strong>📝 ${escapeHtml(src.name)}</strong>
             <span class="tag-pill">${src.questions.length} generated questions</span>
-            <div class="hint-text" style="margin-top: 2px;">Added ${src.addedAt || "recently"}</div>
+            <div class="hint-text" style="margin-top: 2px;">Added ${escapeHtml(src.addedAt || "recently")}</div>
           </div>
           <div style="display: flex; align-items: center; gap: 10px;">
             <label style="font-weight: 700; font-size: 0.85rem; cursor: pointer;">
-              <input type="checkbox" ${isEnabled ? "checked" : ""} data-toggle-topic="${src.name}" /> Include
+              <input type="checkbox" ${isEnabled ? "checked" : ""} data-toggle-topic="${escapeHtml(src.name)}" /> Include
             </label>
             <button class="btn btn-danger btn-sm" data-delete-source="${idx}">Delete</button>
           </div>
@@ -3127,17 +4048,39 @@
     document.getElementById("importSourcesInput").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      const statusMsg = document.getElementById("sourceStatusMsg");
       const reader = new FileReader();
       reader.onload = () => {
         try {
           const imported = JSON.parse(reader.result);
-          if (Array.isArray(imported)) {
-            appState.customSources = (appState.customSources || []).concat(imported);
-            saveState();
-            renderSourcesList();
-            updateHeader();
+          if (!Array.isArray(imported)) {
+            throw new Error("Expected a JSON array of sources.");
           }
-        } catch (err) {}
+          const valid = imported.filter((s) => s && typeof s.name === "string" && Array.isArray(s.questions));
+          if (valid.length === 0) {
+            throw new Error("No valid sources found in JSON file.");
+          }
+          if (!appState.customSources) appState.customSources = [];
+          for (const src of valid) {
+            const existing = appState.customSources.find((s) => s.name.toLowerCase() === src.name.toLowerCase());
+            if (existing) {
+              existing.questions = existing.questions.concat(src.questions);
+              if (src.rawText) existing.rawText = (existing.rawText || "") + "\n" + src.rawText;
+            } else {
+              appState.customSources.push(src);
+            }
+          }
+          saveState();
+          renderSourcesList();
+          updateHeader();
+          statusMsg.style.color = "var(--success)";
+          statusMsg.textContent = `✅ Imported ${valid.length} source(s) from "${file.name}".`;
+        } catch (err) {
+          statusMsg.style.color = "var(--error)";
+          statusMsg.textContent = `Could not import JSON: ${err.message || "Invalid file format."}`;
+        } finally {
+          e.target.value = "";
+        }
       };
       reader.readAsText(file);
     });
@@ -3159,11 +4102,16 @@
       const pct = Math.round((correctCount / total) * 100);
       const isOver90 = pct > 90;
 
-      const earnedStars = isOver90 ? 5 : pct >= 75 ? 3 : 2;
-      appState.stars += earnedStars;
-
       const todayKey = getTodayKey();
-      if (isDailyMode) {
+      const alreadyCompletedDaily = Boolean(appState.history[todayKey]);
+      let earnedStars = 0;
+
+      if (total >= 5 && (!isDailyMode || !alreadyCompletedDaily)) {
+        earnedStars = isOver90 ? 5 : pct >= 75 ? 3 : 2;
+        appState.stars += earnedStars;
+      }
+
+      if (isDailyMode && !alreadyCompletedDaily) {
         if (appState.lastCompletedDate !== todayKey) {
           const yesterday = new Date();
           yesterday.setDate(yesterday.getDate() - 1);
@@ -3181,12 +4129,18 @@
       updateHeader();
 
       const catStats = {};
+      if (!appState.topicStats) appState.topicStats = {};
       for (const item of sessionAnswers) {
         const c = item.question.category;
         if (!catStats[c]) catStats[c] = { right: 0, total: 0 };
         catStats[c].total++;
         if (item.isCorrect) catStats[c].right++;
+
+        if (!appState.topicStats[c]) appState.topicStats[c] = { right: 0, total: 0 };
+        appState.topicStats[c].total++;
+        if (item.isCorrect) appState.topicStats[c].right++;
       }
+      saveState();
 
       const weakCats = Object.entries(catStats)
         .filter(([, s]) => s.right < s.total)
@@ -3201,7 +4155,12 @@
       const msg = document.getElementById("resultMessage");
 
       scoreBig.textContent = `${pct}%`;
-      fraction.textContent = `${correctCount} out of ${total} correct • +${earnedStars} ⭐ earned`;
+      const starNote = earnedStars > 0
+        ? `+${earnedStars} ⭐ earned`
+        : total < 5
+          ? "Answer 5+ questions to earn stars"
+          : "Daily Quest replay (stars already earned today)";
+      fraction.textContent = `${correctCount} out of ${total} correct • ${starNote}`;
 
       if (isOver90) {
         banner.className = "result-banner great";
@@ -3224,7 +4183,7 @@
       for (const [cat, s] of Object.entries(catStats)) {
         const div = document.createElement("div");
         div.className = "breakdown-item";
-        div.innerHTML = `<div class="cat-name">${cat}</div><div class="cat-score">${s.right} / ${s.total}</div>`;
+        div.innerHTML = `<div class="cat-name">${escapeHtml(cat)}</div><div class="cat-score">${s.right} / ${s.total}</div>`;
         breakdownGrid.appendChild(div);
       }
 
@@ -3240,10 +4199,10 @@
           const item = document.createElement("div");
           item.className = "review-item";
           item.innerHTML = `
-            <div class="q">${m.question.prompt}</div>
-            <div class="ans-row" style="color: var(--error);">Your answer: ${m.question.options[m.chosenIdx]}</div>
-            <div class="ans-row" style="color: var(--success); font-weight: 700;">Correct answer: ${m.question.options[m.question.answer]}</div>
-            <div class="ans-row" style="color: var(--muted); margin-top: 4px;">💡 ${m.question.explanation}</div>
+            <div class="q">${escapeHtml(m.question.prompt)}</div>
+            <div class="ans-row" style="color: var(--error);">Your answer: ${escapeHtml(m.question.options[m.chosenIdx])}</div>
+            <div class="ans-row" style="color: var(--success); font-weight: 700;">Correct answer: ${escapeHtml(m.question.options[m.question.answer])}</div>
+            <div class="ans-row" style="color: var(--muted); margin-top: 4px;">💡 ${escapeHtml(m.question.explanation)}</div>
           `;
           reviewList.appendChild(item);
         });
