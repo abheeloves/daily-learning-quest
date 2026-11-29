@@ -1161,6 +1161,9 @@
       <h3 style="margin: 18px 0 10px; font-size: 1.05rem;">Recent Rounds</h3>
       <div id="historyList" class="source-list"></div>
 
+      <h3 style="margin: 18px 0 10px; font-size: 1.05rem;">Tricky Questions History (Mistakes Log)</h3>
+      <div id="wrongHistoryList" class="source-list"></div>
+
       <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button id="exportBackupBtn" class="btn btn-secondary btn-sm" type="button">⬇️ Export Full Backup</button>
@@ -3385,6 +3388,9 @@
     }
 
 
+
+
+
     function generateQuestionForCategory(category, rand) {
       if (category === "Roots & Vocabulary") return generateProceduralRoots(rand);
       if (category === "Capitalization") return generateProceduralCapitalization(rand);
@@ -3583,6 +3589,12 @@
 
 
 
+
+
+
+
+
+
     // =========================================================================
     // SHARED QUEST ENGINE (AVATARS, STATE, QUIZ, SCRATCHPAD, HISTORY, SOURCES)
     // =========================================================================
@@ -3670,6 +3682,8 @@
         customSources: [],
         disabledTopics: [],
         missedQuestions: [],
+        wrongHistory: [],
+        lastQuizWeakTopics: [],
         topicStats: {},
         soundEnabled: true,
         avatar: {
@@ -3692,6 +3706,8 @@
         customSources: Array.isArray(parsed.customSources) ? parsed.customSources : [],
         disabledTopics: Array.isArray(parsed.disabledTopics) ? parsed.disabledTopics : [],
         missedQuestions: Array.isArray(parsed.missedQuestions) ? parsed.missedQuestions : [],
+        wrongHistory: Array.isArray(parsed.wrongHistory) ? parsed.wrongHistory : [],
+        lastQuizWeakTopics: Array.isArray(parsed.lastQuizWeakTopics) ? parsed.lastQuizWeakTopics : [],
         topicStats: parsed.topicStats && typeof parsed.topicStats === "object" ? parsed.topicStats : {},
         soundEnabled: typeof parsed.soundEnabled === "boolean" ? parsed.soundEnabled : true,
         avatar: {
@@ -4013,13 +4029,47 @@
 
       const picked = [];
       const seenPrompts = new Set();
+
+      // When starting a full-mix quiz, automatically include a few questions
+      // related to the incorrect ones from the last quiz so Ayra practices them!
+      if (!filterCategories && count >= 5) {
+        const missedPool = (appState.missedQuestions || []).filter((m) => activeCats.includes(m.category));
+        const weakTopics = (appState.lastQuizWeakTopics || []).filter((t) => activeCats.includes(t));
+        const fallbackWeakTopics = weakTopics.length > 0
+          ? weakTopics
+          : Array.from(new Set(missedPool.map((m) => m.category)));
+
+        if (missedPool.length > 0 || fallbackWeakTopics.length > 0) {
+          const boostTarget = Math.min(4, Math.max(2, Math.floor(count * 0.2)));
+          const shuffledMissed = shuffleWithRand(missedPool, rand).slice(0, Math.min(2, boostTarget));
+          for (const m of shuffledMissed) {
+            if (picked.length >= boostTarget) break;
+            const norm = shuffleQuestionOptions(normalizeQuestion(m), rand);
+            if (!seenPrompts.has(norm.prompt)) {
+              seenPrompts.add(norm.prompt);
+              picked.push({ ...norm, isBoostReview: true });
+            }
+          }
+          let wIdx = 0;
+          while (picked.length < boostTarget && fallbackWeakTopics.length > 0) {
+            const wCat = fallbackWeakTopics[wIdx % fallbackWeakTopics.length];
+            const q = generateUniqueQuestionForCategory(wCat, rand, seenPrompts);
+            picked.push({ ...q, isBoostReview: true });
+            wIdx++;
+          }
+        }
+      }
+
       let idx = 0;
       while (picked.length < count) {
         const cat = activeCats[idx % activeCats.length];
         if (byCat[cat] && byCat[cat].length > 0) {
-          const q = shuffleQuestionOptions(byCat[cat].pop(), rand);
-          seenPrompts.add(q.prompt);
-          picked.push(q);
+          const candidate = byCat[cat].pop();
+          if (!seenPrompts.has(candidate.prompt)) {
+            const q = shuffleQuestionOptions(candidate, rand);
+            seenPrompts.add(q.prompt);
+            picked.push(q);
+          }
         } else {
           picked.push(generateUniqueQuestionForCategory(cat, rand, seenPrompts));
         }
@@ -4083,12 +4133,52 @@
       window.speechSynthesis.speak(utter);
     }
 
-    function recordMissedQuestion(q) {
+    function getSimpleCategoryRule(category) {
+      const rules = {
+        "Roots & Vocabulary": "Think of the little word piece! Word parts are like puzzle pieces that tell you what a big word means.",
+        "Capitalization": "Special names (people, places, days, and book titles) always wear a BIG Capital Letter hat at the front!",
+        "Subjects & Predicates": "Every complete sentence needs two friends: WHO did it (the subject) and WHAT they did (the predicate).",
+        "Dates, Letters & Editing": "Commas are tiny breathing pauses! Put one between the day and year, and between a city and state.",
+        "Reading Comprehension": "Be a story detective! Look back at the story sentences—the clue is hiding right there.",
+        "Quotation Marks & Dialogue": "Quotation marks (“ ”) hug the exact words someone says out loud, just like a speech bubble!",
+        "Verbs: Action, Linking & Helping": "Action words tell what someone DOES (jump, think). Helping & linking words (is, was, can) connect the words together.",
+        "Plurals & Number Rules": "Plural means MORE than one! Watch out for sneaky endings like -y turning into -ies.",
+        "Mood, Writing Craft & Main Idea": "Ask yourself: How does this story feel, and what is the ONE biggest idea it is talking about?",
+        "Unit 2: Place Value": "Count the spots from right to left: Ones, Tens, Hundreds, Thousands! Each step left is 10 times bigger.",
+        "Unit 3: Add & Subtract": "Line up the numbers neatly on the right side, and go column by column—don't forget to carry or borrow!",
+        "Unit 4: Comparisons": "'Times as many' means multiply (×), while 'more than' means add (+)!",
+        "Unit 5: Factors & Primes": "Factors are two numbers that multiply together to make a number. Prime numbers only divide by 1 and themselves!",
+        "Unit 6: Multiplication": "Break big numbers into friendly tens and ones boxes, multiply each box, and then add them together!",
+        "Lesson 7.2 & Spiral": "Take it step by step: Area = length × width, a right angle is 90°, and count up to the next hour for time!"
+      };
+      return rules[category] || "Take your time, read every word carefully, and look for the biggest clue in the question!";
+    }
+
+    function buildSimpleMistakeGuide(q, chosenText, correctText) {
+      const detail = q.explanation || q.hint || "";
+      const simpleRule = getSimpleCategoryRule(q.category);
+      const whatHappened = chosenText
+        ? `You picked "${chosenText}", which was close—the right answer is "${correctText}".`
+        : `The right answer is "${correctText}".`;
+      const whySimple = detail
+        ? `${detail} (${simpleRule})`
+        : simpleRule;
+      const howToFix = `Next time: ${simpleRule}`;
+      return { whatHappened, whySimple, howToFix };
+    }
+
+    function recordMissedQuestion(q, chosenIdx) {
+      const chosenText = typeof chosenIdx === "number" && q.options[chosenIdx] ? q.options[chosenIdx] : "";
+      const correctText = q.options[q.answer] || "";
+      const guide = buildSimpleMistakeGuide(q, chosenText, correctText);
+
       if (!appState.missedQuestions) appState.missedQuestions = [];
       const existing = appState.missedQuestions.find((m) => m.prompt === q.prompt);
       if (existing) {
         existing.missedCount = (existing.missedCount || 1) + 1;
         existing.lastMissed = getTodayKey();
+        existing.chosenText = chosenText;
+        existing.correctText = correctText;
       } else {
         appState.missedQuestions.unshift({
           id: q.id,
@@ -4100,12 +4190,27 @@
           answer: q.answer,
           hint: q.hint || "",
           explanation: q.explanation,
+          chosenText,
+          correctText,
           missedCount: 1,
           lastMissed: getTodayKey()
         });
         if (appState.missedQuestions.length > 60) {
           appState.missedQuestions = appState.missedQuestions.slice(0, 60);
         }
+      }
+
+      if (!appState.wrongHistory) appState.wrongHistory = [];
+      appState.wrongHistory.unshift({
+        date: getTodayKey(),
+        category: q.category,
+        prompt: q.prompt,
+        chosenText,
+        correctText,
+        simpleTip: guide.whySimple
+      });
+      if (appState.wrongHistory.length > 60) {
+        appState.wrongHistory = appState.wrongHistory.slice(0, 60);
       }
     }
 
@@ -4269,12 +4374,14 @@
       const todayKey = getTodayKey();
       const todayRec = appState.history[todayKey];
       const banner = document.getElementById("dailyStatusBanner");
+      const hasBoost = (appState.lastQuizWeakTopics && appState.lastQuizWeakTopics.length > 0) || missedCount > 0;
+      const boostNote = hasBoost ? " 🎯 Next quiz includes extra practice on your tricky topics!" : "";
       if (todayRec) {
         banner.className = "daily-status-banner done";
-        banner.innerHTML = `<span>✅ <strong>Today's Quest Complete!</strong> You scored <strong>${todayRec.pct}%</strong> (${todayRec.correct}/${todayRec.total}).</span><span>Play Unlimited Mode or Bonus Mix anytime!</span>`;
+        banner.innerHTML = `<span>✅ <strong>Today's Quest Complete!</strong> You scored <strong>${todayRec.pct}%</strong> (${todayRec.correct}/${todayRec.total}).</span><span>${boostNote || "Play Unlimited Mode or Bonus Mix anytime!"}</span>`;
       } else {
         banner.className = "daily-status-banner ready";
-        banner.innerHTML = `<span>✨ <strong>Today's Quest is Ready!</strong> Choose any number of questions (or ♾️ Unlimited) across ${getActiveTopics().length} topics!</span>`;
+        banner.innerHTML = `<span>✨ <strong>Today's Quest is Ready!</strong> Choose any number of questions across ${getActiveTopics().length} topics!${boostNote}</span>`;
       }
 
       renderAvatarUI();
@@ -4506,7 +4613,7 @@
         combo = 0;
         buttons[chosenIdx].classList.add("wrong");
         if (buttons[q.answer]) buttons[q.answer].classList.add("correct");
-        recordMissedQuestion(q);
+        recordMissedQuestion(q, chosenIdx);
         setAvatarSpeech("Almost! Check the explanation below—you've got this! 💛", "wiggle");
       }
 
@@ -4676,6 +4783,32 @@
           historyList.appendChild(card);
         });
       }
+      const wrongList = document.getElementById("wrongHistoryList");
+      if (wrongList) {
+        const wrongs = appState.wrongHistory || [];
+        wrongList.innerHTML = "";
+        if (wrongs.length === 0) {
+          wrongList.innerHTML = `<div class="hint-text">No mistakes recorded yet—keep up the awesome work!</div>`;
+        } else {
+          wrongs.slice(0, 20).forEach((w) => {
+            const card = document.createElement("div");
+            card.className = "source-card";
+            card.innerHTML = `
+              <div style="width:100%;">
+                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                  <span class="tag-pill">${escapeHtml(w.category || "Topic")}</span>
+                  <span class="hint-text" style="margin:0;">${escapeHtml(w.date || "")}</span>
+                </div>
+                <strong>${escapeHtml(w.prompt)}</strong>
+                ${w.chosenText ? `<div class="hint-text" style="color:var(--error);margin-top:4px;">You picked: ${escapeHtml(w.chosenText)}</div>` : ""}
+                <div class="hint-text" style="color:var(--success);font-weight:700;">Right answer: ${escapeHtml(w.correctText || "")}</div>
+                <div class="hint-text" style="margin-top:4px;">🌟 ${escapeHtml(w.simpleTip || "")}</div>
+              </div>
+            `;
+            wrongList.appendChild(card);
+          });
+        }
+      }
     }
 
     document.getElementById("openHistoryBtn").addEventListener("click", () => {
@@ -4746,6 +4879,8 @@
         history: {},
         roundLog: [],
         missedQuestions: [],
+        wrongHistory: [],
+        lastQuizWeakTopics: [],
         topicStats: {}
       };
       saveState();
@@ -5062,6 +5197,10 @@
         .sort((a, b) => a[1].right / a[1].total - b[1].right / b[1].total)
         .map(([c]) => c);
 
+      appState.lastQuizWeakTopics = weakCats;
+      saveState();
+      updateHeader();
+
       const banner = document.getElementById("resultBanner");
       const emoji = document.getElementById("resultEmoji");
       const headline = document.getElementById("resultHeadline");
@@ -5112,17 +5251,36 @@
       if (missed.length > 0) {
         reviewSection.classList.remove("hidden");
         reviewList.innerHTML = "";
-        missed.forEach((m) => {
+        missed.forEach((m, idx) => {
+          const chosenText = m.question.options[m.chosenIdx] || "";
+          const correctText = m.question.options[m.question.answer] || "";
+          const guide = buildSimpleMistakeGuide(m.question, chosenText, correctText);
           const item = document.createElement("div");
           item.className = "review-item";
           item.innerHTML = `
-            <div class="q">${escapeHtml(m.question.prompt)}</div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+              <div class="q" style="flex:1;">${escapeHtml(m.question.prompt)}</div>
+              <button class="btn btn-secondary btn-sm" type="button" data-read-tip="${idx}">🔊 Read Tip</button>
+            </div>
             ${m.question.passage ? `<div class="passage-box" style="margin:8px 0;">${escapeHtml(m.question.passage)}</div>` : ""}
             ${m.question.svg ? `<div class="diagram-box" style="margin:8px 0;">${m.question.svg}</div>` : ""}
-            <div class="ans-row" style="color: var(--error);">Your answer: ${escapeHtml(m.question.options[m.chosenIdx])}</div>
-            <div class="ans-row" style="color: var(--success); font-weight: 700;">Correct answer: ${escapeHtml(m.question.options[m.question.answer])}</div>
-            <div class="ans-row" style="color: var(--muted); margin-top: 4px;">💡 ${escapeHtml(m.question.explanation || m.question.hint || "")}</div>
+            <div class="ans-row" style="color: var(--error);">❌ ${escapeHtml(guide.whatHappened)}</div>
+            <div class="ans-row" style="color: var(--success); font-weight: 700;">✅ Right answer: ${escapeHtml(correctText)}</div>
+            <div class="ans-row" style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;margin-top:8px;color:#78350f;">
+              <div><strong>🌟 Easy Explanation:</strong> ${escapeHtml(guide.whySimple)}</div>
+              <div style="margin-top:4px;"><strong>🛠️ How to fix it next time:</strong> ${escapeHtml(guide.howToFix)}</div>
+            </div>
           `;
+          const tipBtn = item.querySelector(`[data-read-tip="${idx}"]`);
+          if (tipBtn) {
+            tipBtn.addEventListener("click", () => {
+              if (!("speechSynthesis" in window)) return;
+              stopSpeech();
+              const utter = new SpeechSynthesisUtterance(`${guide.whatHappened} ${guide.whySimple} ${guide.howToFix}`);
+              utter.rate = 0.92;
+              window.speechSynthesis.speak(utter);
+            });
+          }
           reviewList.appendChild(item);
         });
         practiceMissedBtn.classList.remove("hidden");
