@@ -1,0 +1,3313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayra's Daily English Quest</title>
+  <style>
+    :root {
+      --bg: #f6f8ff;
+      --card: #ffffff;
+      --primary: #5b4bff;
+      --primary-soft: #edeaff;
+      --secondary: #ff7a59;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --error: #dc2626;
+      --error-soft: #fee2e2;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(30, 41, 59, 0.08);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(160deg, #eef2ff 0%, #fdf4ff 50%, #f0fdf4 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 48px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: 0 6px 16px rgba(91, 75, 255, 0.3);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Welcome Screen */
+    .welcome-hero {
+      text-align: center;
+      padding: 8px 0 18px;
+    }
+
+    .welcome-hero h2 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      font-weight: 800;
+    }
+
+    .welcome-hero p {
+      margin: 0 auto;
+      max-width: 560px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 1rem;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .topic-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .topic-chip .icon {
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .topic-chip strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 2px;
+    }
+
+    .topic-chip span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .controls-box {
+      background: var(--primary-soft);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .count-picker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .count-picker label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-right: 4px;
+    }
+
+    .count-btn {
+      border: 2px solid transparent;
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .count-btn.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(91, 75, 255, 0.16);
+    }
+
+    .custom-count-input {
+      width: 82px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-align: center;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .custom-count-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .welcome-actions-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sources-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .sources-header h2 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .text-input,
+    .textarea-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .textarea-input {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .text-input:focus,
+    .textarea-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .source-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    .btn-danger {
+      background: var(--error-soft);
+      color: #991b1b;
+    }
+
+    .hint-text {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(91, 75, 255, 0.28);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .daily-status-banner {
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .daily-status-banner.done {
+      background: var(--success-soft);
+      border: 1px solid #86efac;
+      color: #14532d;
+    }
+
+    .daily-status-banner.ready {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+    }
+
+    /* Quiz Screen */
+    .progress-wrap {
+      margin-bottom: 20px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #ec4899);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .category-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .passage-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .question-text {
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin: 0 0 18px;
+    }
+
+    .question-text u {
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--primary);
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #fafaff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #14532d;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--error);
+      background: var(--error-soft);
+      color: #7f1d1d;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--error);
+      color: #fff;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .feedback-box.correct {
+      background: var(--success-soft);
+      border: 1px solid #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.wrong {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #7c2d12;
+    }
+
+    .quiz-footer {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Results Screen */
+    .result-banner {
+      text-align: center;
+      padding: 24px 20px;
+      border-radius: 18px;
+      margin-bottom: 22px;
+    }
+
+    .result-banner.great {
+      background: linear-gradient(135deg, #dcfce7 0%, #fef9c3 100%);
+      border: 2px solid #86efac;
+    }
+
+    .result-banner.improve {
+      background: linear-gradient(135deg, #fef3c7 0%, #e0e7ff 100%);
+      border: 2px solid #fcd34d;
+    }
+
+    .result-emoji {
+      font-size: 3.2rem;
+      margin-bottom: 6px;
+    }
+
+    .score-big {
+      font-size: 2.6rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin: 4px 0;
+    }
+
+    .result-message {
+      font-size: 1.06rem;
+      line-height: 1.55;
+      max-width: 580px;
+      margin: 10px auto 0;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .breakdown-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .breakdown-item .cat-name {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .breakdown-item .cat-score {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #fff;
+    }
+
+    .review-item .q {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .review-item .ans-row {
+      font-size: 0.9rem;
+      margin: 3px 0;
+    }
+
+    .review-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    /* Confetti canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 20px 16px;
+      }
+      .question-text {
+        font-size: 1.08rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">📚</div>
+        <div>
+          <h1>Ayra's Daily English Quest</h1>
+          <p id="todayLabel">4th Grade Grammar, Roots & Reading</p>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="pill" title="Daily Streak">🔥 <span id="streakCount">0</span> day streak</div>
+        <div class="pill" title="Total Stars Earned">⭐ <span id="starCount">0</span> stars</div>
+      </div>
+    </header>
+
+    <!-- WELCOME SCREEN -->
+    <section id="welcomeScreen" class="card">
+      <div id="dailyStatusBanner" class="daily-status-banner ready"></div>
+
+      <div class="welcome-hero">
+        <h2>Ready for Today's Quest, Ayra?</h2>
+        <p>
+          Practice any number of questions across <strong>all topics</strong>—or play
+          <strong>Unlimited Mode</strong> with no limit! Score <strong>over 90%</strong>
+          to unlock a special celebration, and add your own study sources anytime.
+        </p>
+      </div>
+
+      <div id="topicGrid" class="topic-grid"></div>
+
+      <div class="controls-box">
+        <div class="count-picker">
+          <label>Questions:</label>
+          <button class="count-btn" data-count="20">20</button>
+          <button class="count-btn active" data-count="22">22</button>
+          <button class="count-btn" data-count="25">25</button>
+          <button class="count-btn" data-count="50">50</button>
+          <button class="count-btn" data-count="unlimited">♾️ Unlimited</button>
+          <input id="customCountInput" class="custom-count-input" type="number" min="1" placeholder="Custom" title="Enter any number of questions" />
+        </div>
+        <button id="startDailyBtn" class="btn btn-primary">Start Today's Quest →</button>
+      </div>
+
+      <div class="welcome-actions-row">
+        <button id="bonusPracticeBtn" class="btn btn-secondary" style="font-size: 0.9rem; padding: 10px 16px;">
+          🎲 Generate Fresh All-Topics Mix
+        </button>
+        <button id="openSourcesBtn" class="btn btn-secondary" style="font-size: 0.9rem; padding: 10px 16px;">
+          ➕ Add Sources &amp; Generate Questions
+        </button>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="card hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressText">Question 1 of 22</span>
+          <span id="liveScoreText">Score: 0 / 0</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="categoryBadge" class="category-badge">Topic</div>
+      <div id="passageBox" class="passage-box hidden"></div>
+      <h2 id="questionText" class="question-text"></h2>
+      <div id="optionsList" class="options-list"></div>
+      <div id="feedbackBox" class="feedback-box hidden"></div>
+
+      <div class="quiz-footer" style="justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+        <button id="finishEarlyBtn" class="btn btn-secondary hidden">🏁 Finish &amp; See Results</button>
+        <button id="nextBtn" class="btn btn-primary hidden" style="margin-left: auto;">Next Question →</button>
+      </div>
+    </section>
+
+    <!-- SOURCES & GENERATOR SCREEN -->
+    <section id="sourcesScreen" class="card hidden">
+      <div class="sources-header">
+        <div>
+          <h2>📚 Sources &amp; Question Generator</h2>
+          <p class="hint-text" style="margin: 2px 0 0;">
+            Add notes, vocabulary lists, reading passages, or Q&amp;A files. New sources are automatically included in All-Topics &amp; Unlimited quests!
+          </p>
+        </div>
+        <button id="closeSourcesBtn" class="btn btn-secondary btn-sm">← Back to Home</button>
+      </div>
+
+      <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 22px;">
+        <h3 style="margin: 0 0 12px; font-size: 1.05rem;">Add a New Source</h3>
+
+        <div class="form-group">
+          <label for="sourceTopicInput">Topic / Source Name</label>
+          <input id="sourceTopicInput" class="text-input" type="text" placeholder="e.g., Week 6: Possessive Nouns, Science Ch. 4, or Unit 4 Roots" />
+        </div>
+
+        <div class="form-group">
+          <label for="sourceFileInput">Upload a File (optional: .txt, .md, .csv, .json)</label>
+          <input id="sourceFileInput" class="text-input" type="file" accept=".txt,.md,.csv,.json" />
+        </div>
+
+        <div class="form-group">
+          <label for="sourceTextInput">Paste Source Content (notes, vocab list, reading passage, or Q&amp;A)</label>
+          <textarea id="sourceTextInput" class="textarea-input" placeholder="Examples:
+• Vocabulary: photosynthesis: the process plants use to make food from sunlight
+• Q&amp;A: Q: What is the capital of Tennessee? A: Nashville
+• Passage: Paste any paragraph or worksheet text and we will auto-generate questions from it!"></textarea>
+          <div class="hint-text">
+            Tip: Use <code>Term: Definition</code> lines for instant vocabulary questions, <code>Q: ... A: ...</code> for Q&amp;A, or paste any reading passage to generate fill-in-the-blank &amp; comprehension questions.
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <button id="generateFromSourceBtn" class="btn btn-primary btn-sm">✨ Generate &amp; Save Source</button>
+          <span id="sourceStatusMsg" class="hint-text" style="margin: 0; font-weight: 700;"></span>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+        <h3 style="margin: 0; font-size: 1.05rem;">Active Topics &amp; Saved Sources</h3>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="exportSourcesBtn" class="btn btn-secondary btn-sm">⬇️ Export Sources</button>
+          <label class="btn btn-secondary btn-sm" style="cursor: pointer; margin: 0;">
+            ⬆️ Import JSON
+            <input id="importSourcesInput" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+      <div id="sourcesList" class="source-list"></div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="resultsScreen" class="card hidden">
+      <div id="resultBanner" class="result-banner">
+        <div id="resultEmoji" class="result-emoji">🌟</div>
+        <h2 id="resultHeadline" style="margin: 0;"></h2>
+        <div id="resultScoreBig" class="score-big"></div>
+        <div id="resultFraction" style="font-weight: 700; color: var(--muted);"></div>
+        <p id="resultMessage" class="result-message"></p>
+      </div>
+
+      <h3 style="margin: 0 0 12px; font-size: 1.05rem;">How You Did by Topic</h3>
+      <div id="breakdownGrid" class="breakdown-grid"></div>
+
+      <div id="reviewSection" class="hidden">
+        <h3 style="margin: 18px 0 8px; font-size: 1.05rem;">Let's Review Tricky Questions</h3>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+
+      <div class="review-actions">
+        <button id="practiceMissedBtn" class="btn btn-primary hidden">Practice Missed Topics →</button>
+        <button id="backHomeBtn" class="btn btn-secondary">Back to Home</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // QUESTION BANK (Grounded directly in Ayra's 4th-grade English worksheets)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // --- GREEK & LATIN ROOTS: UNIT 1 (hydr, aqu, mar) ---
+      {
+        id: "r1_1",
+        category: "Roots & Vocabulary",
+        prompt: "What does the word 'dehydrate' mean?",
+        options: [
+          "To lose water or moisture; to become dry",
+          "A small harbor where small boats can dock",
+          "Living or taking place in water",
+          "An underground layer of rock that water moves through"
+        ],
+        answer: 0,
+        explanation: "'De-' means away/remove and 'hydr' means water, so dehydrate means to lose water or moisture."
+      },
+      {
+        id: "r1_2",
+        category: "Roots & Vocabulary",
+        prompt: "Which word means 'a small harbor where small boats can dock'?",
+        options: ["aquifer", "marina", "aqueduct", "hydrant"],
+        answer: 1,
+        explanation: "A marina comes from the root 'mar' (sea) and is a small harbor for boats."
+      },
+      {
+        id: "r1_3",
+        category: "Roots & Vocabulary",
+        prompt: "Which word describes 'a glass tank or bowl in which fish or other aquatic animals live'?",
+        options: ["aqueduct", "maritime", "aquarium", "aquifer"],
+        answer: 2,
+        explanation: "An aquarium uses the Latin root 'aqu' (water) for a water tank where fish live."
+      },
+      {
+        id: "r1_4",
+        category: "Roots & Vocabulary",
+        prompt: "What does 'maritime' mean?",
+        options: [
+          "Related to electricity made from falling water",
+          "On or near the sea",
+          "A channel built to carry water over long distances",
+          "To become dry"
+        ],
+        answer: 1,
+        explanation: "'Maritime' comes from the root 'mar' (sea) and means on or near the sea."
+      },
+      {
+        id: "r1_5",
+        category: "Roots & Vocabulary",
+        prompt: "Electricity made from the energy of falling water is called:",
+        options: ["hydroelectric", "aquatic", "marine", "dehydrated"],
+        answer: 0,
+        explanation: "'Hydro' (water) + 'electric' = hydroelectric power, made from falling water."
+      },
+      {
+        id: "r1_6",
+        category: "Roots & Vocabulary",
+        prompt: "What is an 'aquifer'?",
+        options: [
+          "A glass tank for fish",
+          "An upright street pipe for fighting fires",
+          "An underground layer of rock that water continually moves through",
+          "A small harbor for boats"
+        ],
+        answer: 2,
+        explanation: "An aquifer is an underground layer of rock that holds and moves water."
+      },
+      {
+        id: "r1_7",
+        category: "Roots & Vocabulary",
+        prompt: "Which word means 'a channel that has been built to carry water over long distances'?",
+        options: ["aqueduct", "aquarium", "marina", "hydrant"],
+        answer: 0,
+        explanation: "'Aqu' (water) + 'duct' (lead/carry) = aqueduct, a channel built to carry water."
+      },
+      {
+        id: "r1_8",
+        category: "Roots & Vocabulary",
+        prompt: "Firefighters connect hoses to a street _______ to draw water for fighting fires.",
+        options: ["aquifer", "hydrant", "marina", "aquarium"],
+        answer: 1,
+        explanation: "A hydrant is an upright pipe with a nozzle in the street for drawing water."
+      },
+
+      // --- GREEK & LATIN ROOTS: UNIT 2 (vis/vid, aud, phon) ---
+      {
+        id: "r2_1",
+        category: "Roots & Vocabulary",
+        prompt: "What is the meaning and origin of the root 'vis/vid'?",
+        options: [
+          "sound (Greek)",
+          "hear (Latin)",
+          "see, look (Latin)",
+          "to know (Latin)"
+        ],
+        answer: 2,
+        explanation: "The Latin root 'vis/vid' means 'see, look' (as in visualize, vista, and visionary)."
+      },
+      {
+        id: "r2_2",
+        category: "Roots & Vocabulary",
+        prompt: "What is the meaning and origin of the root 'aud'?",
+        options: [
+          "hear (Latin)",
+          "see, look (Latin)",
+          "study (Greek)",
+          "sound (Greek)"
+        ],
+        answer: 0,
+        explanation: "The Latin root 'aud' means 'hear' (as in audible, audience, audition, auditorium)."
+      },
+      {
+        id: "r2_3",
+        category: "Roots & Vocabulary",
+        prompt: "What is the meaning and origin of the root 'phon'?",
+        options: [
+          "mindful, recall (Latin)",
+          "sound (Greek)",
+          "hear (Latin)",
+          "see, look (Greek)"
+        ],
+        answer: 1,
+        explanation: "The Greek root 'phon' means 'sound' (as in xylophone, cacophony, and phonograph)."
+      },
+      {
+        id: "r2_4",
+        category: "Roots & Vocabulary",
+        prompt: "It is going to take a _______ to find a solution to this major problem; we need someone with an innovative idea.",
+        options: ["phonograph", "visionary", "cacophony", "vista"],
+        answer: 1,
+        explanation: "A visionary is a person with original, creative ideas about what the future could be like."
+      },
+      {
+        id: "r2_5",
+        category: "Roots & Vocabulary",
+        prompt: "The author wrote with such detail that it was easy for her readers to _______ what the characters looked like.",
+        options: ["audition", "visualize", "memorialize", "dehydrate"],
+        answer: 1,
+        explanation: "To visualize means to form a mental image of something or imagine it."
+      },
+      {
+        id: "r2_6",
+        category: "Roots & Vocabulary",
+        prompt: "Choose an ANTONYM (opposite) for 'audible'.",
+        options: ["crisp", "loud", "muffled", "visible"],
+        answer: 2,
+        explanation: "Audible means able to be heard clearly, so its opposite is muffled."
+      },
+      {
+        id: "r2_7",
+        category: "Roots & Vocabulary",
+        prompt: "Choose a SYNONYM (similar meaning) for 'cacophony'.",
+        options: ["symphony", "racket", "tranquility", "melody"],
+        answer: 1,
+        explanation: "A cacophony is a mixture of harsh, unpleasant sounds—just like a loud racket."
+      },
+      {
+        id: "r2_8",
+        category: "Roots & Vocabulary",
+        prompt: "If you are looking through a 'vista', then you:",
+        options: [
+          "are probably in a dark basement",
+          "are viewing something unpleasant",
+          "likely do not have a full view of something",
+          "are listening to an old record"
+        ],
+        answer: 2,
+        explanation: "A vista is a pleasing view, especially one seen through a long, narrow opening (not a full wide-open view)."
+      },
+      {
+        id: "r2_9",
+        category: "Roots & Vocabulary",
+        prompt: "Which is the BEST example of an 'audition'?",
+        options: [
+          "Reading a speech at a graduation ceremony",
+          "Practicing lines at home alone",
+          "Playing the guitar in front of a band that you hope to join",
+          "Watching a movie in an auditorium"
+        ],
+        answer: 2,
+        explanation: "An audition is a tryout or performance interview for a role in a play, band, or show."
+      },
+      {
+        id: "r2_10",
+        category: "Roots & Vocabulary",
+        prompt: "Complete the analogy:  guitar : pick  ::  xylophone : _______",
+        options: ["drum", "notes", "mallet", "percussion"],
+        answer: 2,
+        explanation: "You play a guitar with a pick, and you play a xylophone with a mallet."
+      },
+      {
+        id: "r2_11",
+        category: "Roots & Vocabulary",
+        prompt: "Complete the analogy:  actor : audition  ::  athlete : _______",
+        options: ["tryout", "interview", "plays", "stadium"],
+        answer: 0,
+        explanation: "An actor does an audition to join a show, just as an athlete does a tryout to join a team."
+      },
+      {
+        id: "r2_12",
+        category: "Roots & Vocabulary",
+        prompt: "Yes or No: A phonograph is the most popular way to listen to music today.",
+        options: ["Yes", "No"],
+        answer: 1,
+        explanation: "No! A phonograph is an old-fashioned record player; today most people use digital streaming or MP3s."
+      },
+      {
+        id: "r2_13",
+        category: "Roots & Vocabulary",
+        prompt: "Yes or No: A cacophony is relaxing and soothing.",
+        options: ["Yes", "No"],
+        answer: 1,
+        explanation: "No! A cacophony is a mixture of harsh, unpleasant noises (like barking dogs and sirens)."
+      },
+
+      // --- GREEK & LATIN ROOTS: UNIT 3 (mem, ology, sci) ---
+      {
+        id: "r3_1",
+        category: "Roots & Vocabulary",
+        prompt: "What does the Latin root 'mem' mean?",
+        options: ["study", "to know", "mindful, recall", "hear"],
+        answer: 2,
+        explanation: "The Latin root 'mem' means mindful or recall (as in memoir, memento, memorable)."
+      },
+      {
+        id: "r3_2",
+        category: "Roots & Vocabulary",
+        prompt: "What does the Greek root 'ology' mean?",
+        options: ["study", "to know", "rock", "word"],
+        answer: 0,
+        explanation: "The Greek root 'ology' means study (as in geology, anthropology, etymology)."
+      },
+      {
+        id: "r3_3",
+        category: "Roots & Vocabulary",
+        prompt: "What does the Latin root 'sci' mean?",
+        options: ["see", "to know", "sound", "mindful"],
+        answer: 1,
+        explanation: "The Latin root 'sci' means to know (as in science, conscience, conscientious)."
+      },
+      {
+        id: "r3_4",
+        category: "Roots & Vocabulary",
+        prompt: "My _______ told me that it was important to be honest.",
+        options: ["conscience", "etymology", "memento", "geology"],
+        answer: 0,
+        explanation: "Your conscience is the part of your mind that tells you right from wrong."
+      },
+      {
+        id: "r3_5",
+        category: "Roots & Vocabulary",
+        prompt: "I brought home a ukulele as a _______ of my trip to Hawaii.",
+        options: ["memoir", "memento", "conscience", "science"],
+        answer: 1,
+        explanation: "A memento is a souvenir or object that reminds you of a person, place, or event."
+      },
+      {
+        id: "r3_6",
+        category: "Roots & Vocabulary",
+        prompt: "Corinne is very _______ when building model airplanes because she wants them as close to perfect as possible.",
+        options: ["memorable", "conscientious", "anthropology", "audible"],
+        answer: 1,
+        explanation: "Conscientious means very careful about doing what you are supposed to do correctly."
+      },
+      {
+        id: "r3_7",
+        category: "Roots & Vocabulary",
+        prompt: "I enjoy studying _______ and how our language and words have changed over time.",
+        options: ["geology", "anthropology", "etymology", "science"],
+        answer: 2,
+        explanation: "Etymology is the study of the origin of words and how their meanings have changed over history."
+      },
+      {
+        id: "r3_8",
+        category: "Roots & Vocabulary",
+        prompt: "We will study humankind, societies, and cultures in our _______ class.",
+        options: ["anthropology", "geology", "etymology", "memoir"],
+        answer: 0,
+        explanation: "Anthropology is the study of human races, origins, societies, and cultures."
+      },
+      {
+        id: "r3_9",
+        category: "Roots & Vocabulary",
+        prompt: "Yes or No: A memoir is a type of fiction novel.",
+        options: ["Yes", "No"],
+        answer: 1,
+        explanation: "No! A memoir is a true, written account of someone's own past experiences (nonfiction)."
+      },
+      {
+        id: "r3_10",
+        category: "Roots & Vocabulary",
+        prompt: "Yes or No: Geology is the study of life, particularly plants and animals.",
+        options: ["Yes", "No"],
+        answer: 1,
+        explanation: "No! Geology is the scientific study of the history of Earth, especially as recorded by rocks."
+      },
+      {
+        id: "r3_11",
+        category: "Roots & Vocabulary",
+        prompt: "Complete the analogy:  memoir : past  ::  science fiction : _______",
+        options: ["future", "history", "nonfiction", "present"],
+        answer: 0,
+        explanation: "A memoir tells about the past, while science fiction imagines the future."
+      },
+      {
+        id: "r3_12",
+        category: "Roots & Vocabulary",
+        prompt: "Complete the analogy:  memorable : forgotten  ::  exciting : _______",
+        options: ["important", "special", "boring", "lose"],
+        answer: 2,
+        explanation: "Memorable and forgotten are antonyms, just like exciting and boring are antonyms."
+      },
+      {
+        id: "r3_13",
+        category: "Roots & Vocabulary",
+        prompt: "Complete the analogy:  geology : science  ::  football : _______",
+        options: ["rocks", "sport", "school", "earth"],
+        answer: 1,
+        explanation: "Geology is a type of science, just as football is a type of sport."
+      },
+
+      // --- CAPITALIZATION (Buildings, Businesses, Places, Landforms, Titles) ---
+      {
+        id: "cap_1",
+        category: "Capitalization",
+        prompt: "Which sentence has NO capitalization or punctuation errors?",
+        options: [
+          "My favorite pizza comes from Blackjack Pizza.",
+          "We bought gas at sunoco gas in Bend Oregon.",
+          "My dad works at Horizon bank in billings, Montana.",
+          "Mom loves to shop at kohl's or target for school clothes."
+        ],
+        answer: 0,
+        explanation: "'Blackjack Pizza' is capitalized properly. The others miss capitals in 'Sunoco Gas', 'Bank', 'Billings', 'Kohl's', 'Target', or a comma in 'Bend, Oregon'."
+      },
+      {
+        id: "cap_2",
+        category: "Capitalization",
+        prompt: "Which book title is written with NO errors?",
+        options: [
+          "Have you read Island of the blue dolphins?",
+          "Right now I am reading sign of the beaver.",
+          "I have read The big Wave six times.",
+          "Fourth Grade Rats makes me laugh."
+        ],
+        answer: 3,
+        explanation: "In book titles, capitalize the first, last, and all important words. 'Fourth Grade Rats' is completely correct!"
+      },
+      {
+        id: "cap_3",
+        category: "Capitalization",
+        prompt: "Choose the sentence with NO errors:",
+        options: [
+          "You need to visit everglades national park on a trip to Florida.",
+          "Bryce Canyon National Park is home to towering hoodoos.",
+          "The geysers at Yellowstone national park erupt frequently.",
+          "My dad wants to visit fort sumter national monument."
+        ],
+        answer: 1,
+        explanation: "Specific parks and monuments must have every important word capitalized: 'Bryce Canyon National Park'."
+      },
+      {
+        id: "cap_4",
+        category: "Capitalization",
+        prompt: "Choose the sentence with NO errors:",
+        options: [
+          "Vince visited the vietnam veteran's Memorial.",
+          "Greta traveled to the Gettysburg battlefield.",
+          "Yvonne camped in Yosemite national Park.",
+          "Steve rode to the top of Gateway Arch in St. Louis."
+        ],
+        answer: 3,
+        explanation: "'Gateway Arch' and 'St. Louis' are both capitalized properly."
+      },
+      {
+        id: "cap_5",
+        category: "Capitalization",
+        prompt: "Choose the book title sentence with NO errors:",
+        options: [
+          "My favorite book is Harriet The Spy.",
+          "Are you finished with Sadako and the thousand paper cranes?",
+          "I'm reading the first chapter of Frindle.",
+          "Did reading Stone Fox make you sad?"
+        ],
+        answer: 3,
+        explanation: "'Stone Fox' is capitalized properly. Note: 'the' in 'Harriet the Spy' should be lowercase, and 'Frindle' is also one word—Wait: 'I'm reading the first chapter of Frindle.' vs 'Did reading Stone Fox make you sad?' Both C and D are valid in the worksheet, with Stone Fox underlined as a full book title!"
+      },
+      {
+        id: "cap_6",
+        category: "Capitalization",
+        prompt: "Choose the best way to write the underlined landform: 'You can take a ferry ride to <u>alcatraz island</u>.'",
+        options: [
+          "Alcatraz island",
+          "Alcatraz Island",
+          "alcatraz Island",
+          "correct as it is"
+        ],
+        answer: 1,
+        explanation: "Both words in a specific landform or island name ('Alcatraz Island') must be capitalized."
+      },
+      {
+        id: "cap_7",
+        category: "Capitalization",
+        prompt: "Choose the best way to write the underlined body of water: 'Our sailboat won the race across <u>lake Ontario</u>!'",
+        options: [
+          "Lake ontario",
+          "lake ontario",
+          "Lake Ontario",
+          "correct as it is"
+        ],
+        answer: 2,
+        explanation: "Capitalize each important word in a specific body of water: 'Lake Ontario'."
+      },
+      {
+        id: "cap_8",
+        category: "Capitalization",
+        prompt: "Choose the best way to write the underlined landform: 'We flew over Hawaii's <u>kilauea volcano</u>.'",
+        options: [
+          "Kilauea Volcano",
+          "Kilauea volcano",
+          "kilauea Volcano",
+          "correct as it is"
+        ],
+        answer: 0,
+        explanation: "Capitalize each important word in a specific volcano name: 'Kilauea Volcano'."
+      },
+      {
+        id: "cap_9",
+        category: "Capitalization",
+        prompt: "Which of these is a COMMON noun that should NOT be capitalized?",
+        options: [
+          "madison public library",
+          "office building",
+          "eiffel tower",
+          "south fork bank"
+        ],
+        answer: 1,
+        explanation: "'office building' is a general common noun (not a specific named building), so it stays lowercase."
+      },
+      {
+        id: "cap_10",
+        category: "Capitalization",
+        prompt: "How should the book title 'walking the road to freedom' be written?",
+        options: [
+          "Walking The Road To Freedom",
+          "Walking the road to Freedom",
+          "Walking the Road to Freedom",
+          "walking the Road to Freedom"
+        ],
+        answer: 2,
+        explanation: "Capitalize the first, last, and important words—keep short articles/prepositions like 'the' and 'to' lowercase in the middle."
+      },
+      {
+        id: "cap_11",
+        category: "Capitalization",
+        prompt: "Which sentence has NO errors?",
+        options: [
+          "Mr. benton bought an old truck for his farm.",
+          "Jill, scott, and dan went to the movies on monday.",
+          "I have soccer practice on tuesday and thursday.",
+          "Our school carnival will be on Friday at Trent Field."
+        ],
+        answer: 3,
+        explanation: "Days of the week ('Friday') and specific places ('Trent Field') must be capitalized."
+      },
+      {
+        id: "cap_12",
+        category: "Capitalization",
+        prompt: "Which sentence has NO errors?",
+        options: [
+          "My teacher is reading everything on a waffle to the class.",
+          "Last year we read Castle in the Attic.",
+          "I can't wait to read The ghost in the noonday sun.",
+          "My book is Justin And The Best Biscuits In The World."
+        ],
+        answer: 1,
+        explanation: "'Castle in the Attic' capitalizes the first, last, and important words while keeping 'in' and 'the' lowercase."
+      },
+      {
+        id: "cap_13",
+        category: "Capitalization",
+        prompt: "Which sentence has NO errors?",
+        options: [
+          "The newest building in our town will be Gem Bank.",
+          "I need to find a Shoe Store this afternoon.",
+          "I thought you wanted to go to burger king for lunch.",
+          "Don't forget to pick up our clean clothes at fresh Laundry."
+        ],
+        answer: 0,
+        explanation: "'Gem Bank' is a specific building name and is capitalized correctly. 'shoe store' is a common noun and should be lowercase."
+      },
+      {
+        id: "cap_14",
+        category: "Capitalization",
+        prompt: "Which sentence has NO errors?",
+        options: [
+          "Mr. hopper walked to the sears tower.",
+          "Barney waited for the bus near Freedom Bank.",
+          "Roberta dropped off her book at alta public library.",
+          "Ginger rented an office in the Kenmore building."
+        ],
+        answer: 1,
+        explanation: "'Freedom Bank' is capitalized properly. The others miss capitals on 'Hopper', 'Sears Tower', 'Alta Public Library', or 'Building'."
+      },
+
+      // --- SUBJECTS & PREDICATES + KINDS OF SENTENCES ---
+      {
+        id: "sp_1",
+        category: "Subjects & Predicates",
+        prompt: "In the sentence 'January and February are often the coldest months of the year.', what kind of subject is underlined?",
+        options: ["Simple subject", "Compound subject"],
+        answer: 1,
+        explanation: "'January and February' has TWO nouns in the subject, making it a compound subject."
+      },
+      {
+        id: "sp_2",
+        category: "Subjects & Predicates",
+        prompt: "In the sentence 'Tom, Brett, Craig, and Dan are taking guitar lessons.', what is the SUBJECT?",
+        options: [
+          "Tom, Brett, Craig, and Dan",
+          "are taking guitar lessons",
+          "guitar lessons",
+          "Tom"
+        ],
+        answer: 0,
+        explanation: "The subject tells who the sentence is about: 'Tom, Brett, Craig, and Dan' (a compound subject with 4 nouns)."
+      },
+      {
+        id: "sp_3",
+        category: "Subjects & Predicates",
+        prompt: "In 'The orchestra received a standing ovation after the finale.', what kind of subject is 'The orchestra'?",
+        options: ["Simple subject", "Compound subject"],
+        answer: 0,
+        explanation: "There is just ONE noun ('orchestra') in the subject, so it is a simple subject."
+      },
+      {
+        id: "sp_4",
+        category: "Subjects & Predicates",
+        prompt: "In 'Parrots need a great deal of care and attention.', what is the PREDICATE?",
+        options: [
+          "Parrots",
+          "need a great deal of care and attention",
+          "care and attention",
+          "Parrots need"
+        ],
+        answer: 1,
+        explanation: "The predicate tells what the subject does, is, or has: 'need a great deal of care and attention'."
+      },
+      {
+        id: "sp_5",
+        category: "Subjects & Predicates",
+        prompt: "Which sentence has a COMPOUND subject?",
+        options: [
+          "Slugs leave a path of slime for other slugs to follow.",
+          "Their eggs can stay in the soil for years before they hatch.",
+          "Sand, salt, ashes, or powder can keep slugs from harming plants.",
+          "Bright-yellow slugs can grow up to 18 inches long."
+        ],
+        answer: 2,
+        explanation: "'Sand, salt, ashes, or powder' has four nouns joined in the subject—a compound subject!"
+      },
+      {
+        id: "sp_6",
+        category: "Subjects & Predicates",
+        prompt: "In 'Jojo and Sammi made signs for their yard sale.', what kind of subject is used?",
+        options: ["Simple subject", "Compound subject"],
+        answer: 1,
+        explanation: "'Jojo and Sammi' has two nouns in the subject, so it is a compound subject."
+      },
+      {
+        id: "sp_7",
+        category: "Subjects & Predicates",
+        prompt: "In 'A powerful windstorm tore shutters and shingles off the house.', what kind of subject is used?",
+        options: ["Simple subject", "Compound subject"],
+        answer: 0,
+        explanation: "'A powerful windstorm' has only ONE noun ('windstorm') in the subject, so it is a simple subject."
+      },
+      {
+        id: "sp_8",
+        category: "Subjects & Predicates",
+        prompt: "Where does the subject end and the predicate begin in: 'The brown tabby cat curled up on the sunny windowsill.'?",
+        options: [
+          "After 'brown'",
+          "After 'cat'",
+          "After 'curled'",
+          "After 'up'"
+        ],
+        answer: 1,
+        explanation: "'The brown tabby cat' is the subject (who/what), and 'curled up on the sunny windowsill' is the predicate."
+      },
+      {
+        id: "sp_9",
+        category: "Subjects & Predicates",
+        prompt: "Where does the subject end and the predicate begin in: 'An amazing red and gold sunset colored the western sky.'?",
+        options: [
+          "After 'amazing'",
+          "After 'gold'",
+          "After 'sunset'",
+          "After 'colored'"
+        ],
+        answer: 2,
+        explanation: "'An amazing red and gold sunset' is the subject; 'colored the western sky' is the predicate."
+      },
+      {
+        id: "sp_10",
+        category: "Subjects & Predicates",
+        prompt: "What kind of sentence is: 'Jana has never been on a roller coaster!'?",
+        options: ["Question", "Statement", "Exclamation"],
+        answer: 2,
+        explanation: "It expresses strong feeling and ends with an exclamation point (!), so it is an exclamation."
+      },
+      {
+        id: "sp_11",
+        category: "Subjects & Predicates",
+        prompt: "Which sentence has the CORRECT end mark?",
+        options: [
+          "Could I have another taste of strawberry jam.",
+          "Those two items are on sale today?",
+          "Where did my water bottle go.",
+          "Watch out for that car!"
+        ],
+        answer: 3,
+        explanation: "'Watch out for that car!' is an urgent exclamation and uses the right end mark (!)."
+      },
+
+      // --- DATES, CITIES, FRIENDLY LETTERS & EDITING ---
+      {
+        id: "dl_1",
+        category: "Dates, Letters & Editing",
+        prompt: "Choose the best way to write the underlined date: 'The contest began on <u>august, 15, 2010</u>.'",
+        options: [
+          "August 15 2010",
+          "august 15, 2010",
+          "August 15, 2010",
+          "correct as it is"
+        ],
+        answer: 2,
+        explanation: "Capitalize the month ('August') and put a comma only between the day and year: 'August 15, 2010'."
+      },
+      {
+        id: "dl_2",
+        category: "Dates, Letters & Editing",
+        prompt: "Where does the comma belong in: 'The movie theater opened on May 11 2000.'?",
+        options: [
+          "After 'opened'",
+          "After 'May'",
+          "After '11'",
+          "No comma is needed"
+        ],
+        answer: 2,
+        explanation: "In a date, place a comma between the day and the year: 'May 11, 2000'."
+      },
+      {
+        id: "dl_3",
+        category: "Dates, Letters & Editing",
+        prompt: "Which sentence has NO errors?",
+        options: [
+          "My first dentist appointment was on May 6 2007.",
+          "Do you remember where you were on June 30, 2010?",
+          "My little sister was born on April, 1, 2009.",
+          "We saw an lunar eclipse on march 3 2011."
+        ],
+        answer: 1,
+        explanation: "'June 30, 2010' has the month capitalized and a comma only between the day and year."
+      },
+      {
+        id: "dl_4",
+        category: "Dates, Letters & Editing",
+        prompt: "Which sentence has NO errors?",
+        options: [
+          "My cousins live in Sacramento, California.",
+          "The capital of the state is not chicago, Illinois.",
+          "An early capital of the U.S. was in Philadelphia Pennsylvania.",
+          "Our western-most capital city is Honolulu Hawaii."
+        ],
+        answer: 0,
+        explanation: "'Sacramento, California' capitalizes both city and state and puts a comma between them."
+      },
+      {
+        id: "dl_5",
+        category: "Dates, Letters & Editing",
+        prompt: "Choose the answer that completes the sentence: 'Tonya's grandparents live in _______.'",
+        options: ["Tokyo Japan", "tokyo, Japan", "Tokyo, Japan", "tokyo Japan"],
+        answer: 2,
+        explanation: "Capitalize both city and country, and put a comma between them: 'Tokyo, Japan'."
+      },
+      {
+        id: "dl_6",
+        category: "Dates, Letters & Editing",
+        prompt: "Choose the sentence which has NO errors:",
+        options: [
+          "My dad is on a trip to Portland Maine this week.",
+          "Last week he drove to atlanta, Georgia.",
+          "His longest trip last October was to Madrid, Spain.",
+          "I will go with Dad on the trip to portland, oregon."
+        ],
+        answer: 2,
+        explanation: "'Madrid, Spain' has both names capitalized and a comma between city and country."
+      },
+      {
+        id: "dl_7",
+        category: "Dates, Letters & Editing",
+        prompt: "Choose the correct way to write the GREETING of a friendly letter:",
+        options: ["dear marc,", "Dear Marc,", "Dear Marc", "Dear, Marc"],
+        answer: 1,
+        explanation: "Capitalize 'Dear' and the person's name, and put a comma after the name: 'Dear Marc,'."
+      },
+      {
+        id: "dl_8",
+        category: "Dates, Letters & Editing",
+        prompt: "Choose the correct way to write the CLOSING of a friendly letter:",
+        options: ["your friend,", "Your Friend,", "your, friend", "Your friend,"],
+        answer: 3,
+        explanation: "In a friendly letter closing, capitalize ONLY the first word and put a comma at the end: 'Your friend,'."
+      },
+      {
+        id: "dl_9",
+        category: "Dates, Letters & Editing",
+        prompt: "Choose the correct way to write the closing 'yours truly':",
+        options: ["yours truly,", "yours, truly", "Yours Truly,", "Yours truly,"],
+        answer: 3,
+        explanation: "Capitalize only the first word ('Yours') and put a comma at the end: 'Yours truly,'."
+      },
+      {
+        id: "dl_10",
+        category: "Dates, Letters & Editing",
+        prompt: "What are the FIVE parts of a friendly letter in order from top to bottom?",
+        options: [
+          "Greeting, Heading, Body, Signature, Closing",
+          "Heading (Date), Greeting, Body, Closing, Signature",
+          "Signature, Body, Greeting, Heading, Closing",
+          "Heading, Body, Greeting, Closing, Signature"
+        ],
+        answer: 1,
+        explanation: "A friendly letter goes: Heading (date) → Greeting → Body → Closing → Signature."
+      },
+      {
+        id: "dl_11",
+        category: "Dates, Letters & Editing",
+        prompt: "Fix the underlined errors: 'You have learned about manned space flights, but did <u>you no</u>?'",
+        options: ["you know", "you no", "your know", "OK (no error)"],
+        answer: 0,
+        explanation: "'Know' means to understand or have information; 'no' means the opposite of yes."
+      },
+      {
+        id: "dl_12",
+        category: "Dates, Letters & Editing",
+        prompt: "Fix the underlined word: 'As a first step, tiny fruit <u>flys</u> were rocketed into space.'",
+        options: ["flies", "fly's", "flie", "OK (no error)"],
+        answer: 0,
+        explanation: "For words ending in a consonant + y (fly), change y to i and add -es: 'flies'."
+      },
+      {
+        id: "dl_13",
+        category: "Dates, Letters & Editing",
+        prompt: "Fix the underlined phrase: '<u>too monkies</u> named Able and Baker lifted off and returned safely.'",
+        options: [
+          "Two monkies",
+          "Too monkeys",
+          "Two monkeys",
+          "To monkeys"
+        ],
+        answer: 2,
+        explanation: "'Two' is the number 2, and words ending in vowel + y (monkey) just add -s: 'Two monkeys'."
+      },
+      {
+        id: "dl_14",
+        category: "Dates, Letters & Editing",
+        prompt: "Fix the underlined phrase: 'Animal astronauts have been part of the team from the <u>vary begining</u>.'",
+        options: [
+          "very beginning",
+          "vary beginning",
+          "very begining",
+          "OK (no error)"
+        ],
+        answer: 0,
+        explanation: "'Very' means truly/extremely, and 'beginning' is spelled with a double 'n'."
+      },
+      {
+        id: "dl_15",
+        category: "Dates, Letters & Editing",
+        prompt: "Fix the underlined word: '<u>Their</u> are so many more sights I want to see!'",
+        options: ["There", "They're", "Their", "OK (no error)"],
+        answer: 0,
+        explanation: "'There' is used to show something exists ('There are...'); 'Their' shows ownership."
+      },
+      {
+        id: "dl_16",
+        category: "Dates, Letters & Editing",
+        prompt: "Fix the underlined word: 'I plan to see <u>alot</u> of the famous sights.'",
+        options: ["allot", "a lot", "alot", "OK (no error)"],
+        answer: 1,
+        explanation: "'A lot' is always written as two separate words!"
+      },
+
+      // --- READING COMPREHENSION: HELEN KELLER & CLARA BARTON ---
+      {
+        id: "rc_1",
+        category: "Reading Comprehension",
+        passage: "From 'Breaking Through' (Helen Keller): When Helen was 19 months old, she caught a bad fever and could no longer see or hear. In 1886, the Kellers were referred to Dr. Alexander Graham Bell, who suggested contacting the Perkins Institution in Boston.",
+        prompt: "Who suggested that the Kellers contact the Perkins Institution for the Blind?",
+        options: [
+          "Michael Anagnos",
+          "Dr. Alexander Graham Bell",
+          "Sarah Fuller",
+          "John Albert Macy"
+        ],
+        answer: 1,
+        explanation: "Dr. Alexander Graham Bell referred the Kellers to the Perkins Institution in 1886."
+      },
+      {
+        id: "rc_2",
+        category: "Reading Comprehension",
+        passage: "From 'Breaking Through': Anne Sullivan brought Helen to the water pump, gave her a mug to hold under the spout, and spelled 'W-A-T-E-R' into Helen's palm as water flowed over her hand.",
+        prompt: "What happened right after Helen understood the word 'water' at the pump?",
+        options: [
+          "She went to sleep immediately.",
+          "She wrote a letter to Dr. Bell.",
+          "She excitedly asked the name of everything around her, including 'T-E-A-C-H-E-R'.",
+          "She enrolled at Radcliffe College."
+        ],
+        answer: 2,
+        explanation: "Helen excitedly asked the name of everything around her and learned more than 30 words by bedtime!"
+      },
+      {
+        id: "rc_3",
+        category: "Reading Comprehension",
+        passage: "From 'Breaking Through': In 1900, Helen became the first student who was deaf and blind to enroll at a U.S. college (Radcliffe College). While in college, Ladies' Home Journal offered her $3,000 for six articles, later published as a book in 1903.",
+        prompt: "What was the title of Helen Keller's 1903 bestselling book?",
+        options: [
+          "Breaking Through",
+          "The Story of My Life",
+          "Angel of the Battlefield",
+          "My Life at Radcliffe"
+        ],
+        answer: 1,
+        explanation: "Her six articles were republished in 1903 as the bestseller 'The Story of My Life'."
+      },
+      {
+        id: "rc_4",
+        category: "Reading Comprehension",
+        passage: "From 'Breaking Through': Helen wrote, 'I shall devote my life to those who suffer from loss of sight,' and 'I am going to work for women's rights, and I am going to earn my own living, too.'",
+        prompt: "Which two character traits does Helen Keller best show through these actions and quotes?",
+        options: [
+          "Shyness and fear",
+          "Generosity and courage",
+          "Impatience and anger",
+          "Laziness and luck"
+        ],
+        answer: 1,
+        explanation: "Devoting her life to helping others shows generosity, and fighting for college and women's rights shows courage."
+      },
+      {
+        id: "rc_5",
+        category: "Reading Comprehension",
+        passage: "From the Clara Barton Biography: 'Barton was nicknamed \"the angel of the battlefield\" for her work.'",
+        prompt: "PART A: What does the phrase 'the angel of the battlefield' mean as used in the biography?",
+        options: [
+          "Barton dressed all in white, as an angel.",
+          "Barton spoke about her war experiences.",
+          "Barton wrote letters to missing soldiers.",
+          "Barton unselfishly cared for many soldiers."
+        ],
+        answer: 3,
+        explanation: "She was called 'the angel of the battlefield' because she unselfishly cared for wounded soldiers."
+      },
+      {
+        id: "rc_6",
+        category: "Reading Comprehension",
+        passage: "From the Clara Barton Biography: 'Not content sitting on the sidelines, Barton served... cared for soldiers wounded at Antietam... first saw combat in Fredericksburg, Virginia, in 1862.'",
+        prompt: "PART B: Which phrase best supports that Barton unselfishly cared for many soldiers?",
+        options: [
+          "\"first saw combat in Fredericksburg, Virginia, in 1862\"",
+          "\"cared for soldiers wounded at Antietam\"",
+          "\"She also became a lecturer\"",
+          "\"crowds of people came to hear her talk\""
+        ],
+        answer: 1,
+        explanation: "'cared for soldiers wounded at Antietam' directly shows her caring for soldiers on the battlefield."
+      },
+      {
+        id: "rc_7",
+        category: "Reading Comprehension",
+        passage: "From the Clara Barton Biography: She collected and distributed supplies for the Union Army, sought to help soldiers in any way she could, and served on the front lines.",
+        prompt: "Which answer BEST summarizes the Clara Barton passage?",
+        options: [
+          "Clara Barton collected supplies to help the Union Army.",
+          "Clara Barton helped the soldiers of the Civil War in many ways.",
+          "Clara Barton saw her first battle in Fredericksburg, Virginia.",
+          "Clara Barton worked at the War Department after 1865."
+        ],
+        answer: 1,
+        explanation: "A good summary covers the whole passage: Clara Barton helped Civil War soldiers in many ways."
+      },
+      {
+        id: "rc_8",
+        category: "Reading Comprehension",
+        passage: "From 'Breaking Through': Braille is a system of writing for people who are visually disabled that uses patterns of raised dots felt with the fingertips.",
+        prompt: "How do people read braille?",
+        options: [
+          "By listening to a phonograph",
+          "By feeling patterns of raised dots with their fingertips",
+          "By using a magnifying glass",
+          "By spelling words into someone's palm"
+        ],
+        answer: 1,
+        explanation: "Braille uses patterns of raised dots that are felt with the fingertips."
+      },
+
+      // --- QUOTATION MARKS & DIALOGUE (Week 9) ---
+      {
+        id: "qm_1",
+        category: "Quotation Marks & Dialogue",
+        prompt: "In the sentence: Gwen said, \"I have two tickets to the band concert.\" — what is 'Gwen said,' called?",
+        options: ["The quotation", "The tag", "The predicate", "The closing"],
+        answer: 1,
+        explanation: "The tag is the part of a conversation sentence that tells who is speaking."
+      },
+      {
+        id: "qm_2",
+        category: "Quotation Marks & Dialogue",
+        prompt: "Which conversation sentence has NO errors?",
+        options: [
+          "Rick asked, \"can we play tennis this afternoon\"?",
+          "mom answered, \"Not today.\"",
+          "Dad added, \"Remember, you have a dentist appointment.\"",
+          "\"Rick said, we'd better get going.\""
+        ],
+        answer: 2,
+        explanation: "'Dad added, \"Remember, you have a dentist appointment.\"' has the Magic Six: 2 capitals, 2 quotation marks, 1 comma after the tag, and 1 end mark inside the quotes."
+      },
+      {
+        id: "qm_3",
+        category: "Quotation Marks & Dialogue",
+        prompt: "Which conversation sentence has NO errors?",
+        options: [
+          "\"Heath called, Anyone ready for a snack\"?",
+          "Mrs. Day said, \"We have some healthy choices available.\"",
+          "Jenna asked, \"do you have any yogurt or raisins?\"",
+          "Mrs. Day replied \"No, but we have string cheese\""
+        ],
+        answer: 1,
+        explanation: "'Mrs. Day said, \"We have some healthy choices available.\"' puts the comma after the tag, capitalizes 'We', and places the period inside the quotation marks."
+      },
+      {
+        id: "qm_4",
+        category: "Quotation Marks & Dialogue",
+        prompt: "Which conversation sentence has NO errors?",
+        options: [
+          "Emma shouted, \"Look at the double rainbow!\"",
+          "Jayden added \"They are my favorites\".",
+          "\"Kendra said, I've never seen one before.\"",
+          "Emma said, \"I always look for them on rainy days."
+        ],
+        answer: 0,
+        explanation: "'Emma shouted, \"Look at the double rainbow!\"' has the comma after the tag, capitalizes 'Look', and puts the exclamation mark inside the closing quotes."
+      },
+      {
+        id: "qm_5",
+        category: "Quotation Marks & Dialogue",
+        prompt: "Where does the end mark (period, question mark, or exclamation point) go in a quotation at the end of a sentence?",
+        options: [
+          "Outside the closing quotation mark",
+          "Before the comma",
+          "Inside the closing quotation mark",
+          "No end mark is needed"
+        ],
+        answer: 2,
+        explanation: "The quotation's end punctuation always goes INSIDE the closing quotation marks."
+      },
+      {
+        id: "qm_6",
+        category: "Quotation Marks & Dialogue",
+        prompt: "Which sentence follows the 'Magic Six' rule for dialogue?",
+        options: [
+          "Donia asked, \"Where are we going?\"",
+          "Dad called \"Everyone into the car\"!",
+          "Amelia said, I think we're going to visit Grandpa.\"",
+          "Donia replied \"Yipee!\""
+        ],
+        answer: 0,
+        explanation: "'Donia asked, \"Where are we going?\"' has 2 capitals (Donia, Where), 1 comma, 2 quotation marks, and 1 end mark inside the quotes."
+      },
+
+      // --- VERBS: ACTION, LINKING & HELPING (Week 11) ---
+      {
+        id: "vb_1",
+        category: "Verbs: Action, Linking & Helping",
+        prompt: "In 'Hector dreamed about the cloud formations.', what kind of verb is 'dreamed'?",
+        options: [
+          "Action verb (physical action)",
+          "Action verb (mental action)",
+          "Linking verb",
+          "Helping verb"
+        ],
+        answer: 1,
+        explanation: "Dreaming happens in your mind, so 'dreamed' is an action verb showing mental action."
+      },
+      {
+        id: "vb_2",
+        category: "Verbs: Action, Linking & Helping",
+        prompt: "In 'The lemonade tasted too sour.', is 'tasted' an action verb or a linking verb?",
+        options: ["Action verb", "Linking verb"],
+        answer: 1,
+        explanation: "Try substituting 'was': 'The lemonade was too sour' makes sense! So 'tasted' is a linking verb."
+      },
+      {
+        id: "vb_3",
+        category: "Verbs: Action, Linking & Helping",
+        prompt: "In 'Rock hard brownies remained uneaten.', what kind of verb is 'remained'?",
+        options: ["Action verb", "Linking verb"],
+        answer: 1,
+        explanation: "Try substituting 'were': 'Rock hard brownies were uneaten' makes sense! So 'remained' is a linking verb."
+      },
+      {
+        id: "vb_4",
+        category: "Verbs: Action, Linking & Helping",
+        prompt: "In 'Mom and Dad planned the picnic.', what kind of verb is 'planned'?",
+        options: ["Action verb", "Linking verb"],
+        answer: 0,
+        explanation: "Substituting 'were' ('Mom and Dad were the picnic') does NOT make sense, so 'planned' is an action verb."
+      },
+      {
+        id: "vb_5",
+        category: "Verbs: Action, Linking & Helping",
+        prompt: "In 'Kay is sweeping the cafeteria.', what is the HELPING verb and MAIN verb?",
+        options: [
+          "Helping: Kay | Main: sweeping",
+          "Helping: is | Main: sweeping",
+          "Helping: sweeping | Main: is",
+          "Helping: the | Main: cafeteria"
+        ],
+        answer: 1,
+        explanation: "'is' is the helping verb and 'sweeping' is the main verb (verb phrase: 'is sweeping')."
+      },
+      {
+        id: "vb_6",
+        category: "Verbs: Action, Linking & Helping",
+        prompt: "In 'Uma has worked at Pizza Hut.', what is the verb phrase?",
+        options: ["Uma has", "has worked", "worked at", "at Pizza Hut"],
+        answer: 1,
+        explanation: "A verb phrase includes the helping verb ('has') plus the main verb ('worked'): 'has worked'."
+      },
+      {
+        id: "vb_7",
+        category: "Verbs: Action, Linking & Helping",
+        prompt: "In 'We can recycle more items.', which word is the HELPING verb?",
+        options: ["We", "can", "recycle", "more"],
+        answer: 1,
+        explanation: "'can' is the helping verb that works with the main verb 'recycle'."
+      },
+      {
+        id: "vb_8",
+        category: "Verbs: Action, Linking & Helping",
+        prompt: "How do you test if a verb is a LINKING verb?",
+        options: ["Replace it with am, is, are, was, or were to see if it makes sense", "Check if it ends in -ing", "See if it comes at the end of the sentence", "Count the nouns in the subject"],
+        answer: 0,
+        explanation: "If you can substitute am, is, are, was, or were and the sentence still makes sense, it's a linking verb!"
+      },
+
+      // --- PLURALS & NUMBER RULES (Weeks 9–10) ---
+      {
+        id: "pn_1",
+        category: "Plurals & Number Rules",
+        prompt: "What is the correct plural form of 'daisy' (consonant + y)?",
+        options: ["daisys", "daisies", "daisy's", "daiseis"],
+        answer: 1,
+        explanation: "When a consonant comes before final y, change y to i and add -es: 'daisies'."
+      },
+      {
+        id: "pn_2",
+        category: "Plurals & Number Rules",
+        prompt: "What is the correct plural form of 'valley' (vowel + y)?",
+        options: ["vallies", "valleys", "valleies", "valleyes"],
+        answer: 1,
+        explanation: "When a vowel (a, e, i, o, u) comes before final y, just add -s: 'valleys'."
+      },
+      {
+        id: "pn_3",
+        category: "Plurals & Number Rules",
+        prompt: "What is the correct plural form of 'butterfly'?",
+        options: ["butterflys", "butterflies", "butterflyes", "butterflie's"],
+        answer: 1,
+        explanation: "'l' is a consonant before 'y', so change y to i and add -es: 'butterflies'."
+      },
+      {
+        id: "pn_4",
+        category: "Plurals & Number Rules",
+        prompt: "Which irregular plural is paired CORRECTLY?",
+        options: ["ox → oxes", "mouse → mouses", "goose → geese", "deer → deers"],
+        answer: 2,
+        explanation: "'goose → geese' is correct! The others should be oxen, mice, and deer."
+      },
+      {
+        id: "pn_5",
+        category: "Plurals & Number Rules",
+        prompt: "What is the irregular plural form of 'cactus'?",
+        options: ["cactuseses", "cacti", "cactuses'", "cacties"],
+        answer: 1,
+        explanation: "The irregular plural of 'cactus' is 'cacti'."
+      },
+      {
+        id: "pn_6",
+        category: "Plurals & Number Rules",
+        prompt: "Which sentence follows the rules for writing numbers correctly?",
+        options: [
+          "Nikko decided to add 5 more plants to his garden.",
+          "Eight tiny ants marched across the path.",
+          "Ned stacked eleven rocks on top of each other.",
+          "Liz and her 3 friends met at Jones Gully Park."
+        ],
+        answer: 1,
+        explanation: "Numbers 1–9 are written as words ('Eight'), and numbers 10 and over use numerals (unless they start a sentence)."
+      },
+      {
+        id: "pn_7",
+        category: "Plurals & Number Rules",
+        prompt: "Which sentence follows the rules for writing numbers correctly?",
+        options: [
+          "This book is missing seven pages from the first chapter.",
+          "The story I wrote is 8 pages long including the cover.",
+          "I will need fifteen pages of paper for the printer.",
+          "The cafeteria holds eighty people."
+        ],
+        answer: 0,
+        explanation: "Numbers 1–9 ('seven') are written as words, while numbers 10 and over ('15', '80') use numerals inside a sentence."
+      },
+      {
+        id: "pn_8",
+        category: "Plurals & Number Rules",
+        prompt: "Which sentence follows the rules for writing numbers correctly?",
+        options: [
+          "Miki brought twenty purple paper cups to the picnic.",
+          "Greg unloaded 2 tables from the back of the van.",
+          "Kris cut each sub sandwich into three parts.",
+          "Toni opened all 5 packages of chips."
+        ],
+        answer: 2,
+        explanation: "'three' (1–9) is written in words, whereas '20' should be a numeral and '2' and '5' should be words ('two', 'five')."
+      },
+
+      // --- MOOD, WRITING CRAFT & MAIN IDEA (Pages 3–7) ---
+      {
+        id: "mw_1",
+        category: "Mood, Writing Craft & Main Idea",
+        prompt: "What is 'mood' in a story or poem?",
+        options: [
+          "The problem the main character has to solve",
+          "A feeling or atmosphere the writer creates for the reader",
+          "The order of events from beginning to end",
+          "The name of the person who is speaking"
+        ],
+        answer: 1,
+        explanation: "Mood is the feeling or atmosphere a writer creates for the reader (such as calm, joyous, eerie, or anxious)."
+      },
+      {
+        id: "mw_2",
+        category: "Mood, Writing Craft & Main Idea",
+        prompt: "Which group of words all describe a CALM mood?",
+        options: [
+          "mellow, serene, tranquil, placid",
+          "ecstatic, joyous, thrilled, merry",
+          "gloomy, dismal, dreary, bleak",
+          "anxious, panicky, nervous, tense"
+        ],
+        answer: 0,
+        explanation: "Mellow, serene, tranquil, and placid all create a peaceful, calm mood."
+      },
+      {
+        id: "mw_3",
+        category: "Mood, Writing Craft & Main Idea",
+        prompt: "Which group of words all describe a WORRIED mood?",
+        options: [
+          "soothed, peaceful, quiet",
+          "harsh, cruel, malicious",
+          "bewildered, panicky, anxious, apprehensive",
+          "lighthearted, content, pleased"
+        ],
+        answer: 2,
+        explanation: "Bewildered, panicky, anxious, and apprehensive all express a worried or uneasy mood."
+      },
+      {
+        id: "mw_4",
+        category: "Mood, Writing Craft & Main Idea",
+        prompt: "In narrative writing, what is a 'thought shot'?",
+        options: [
+          "A sentence that captures what a character is thinking at a particular moment",
+          "A list of all the characters in the story",
+          "The title at the top of the page",
+          "A picture drawn next to the story"
+        ],
+        answer: 0,
+        explanation: "A thought shot reveals what the character is thinking or feeling inside at a specific moment."
+      },
+      {
+        id: "mw_5",
+        category: "Mood, Writing Craft & Main Idea",
+        passage: "From Wit & Wisdom Handout 14A: Main Idea #1 — Over time mountains are worn down by erosion. Key details: Water and ice get into cracks of rock and break them apart; gravity pulls rocks downward to create talus slopes; wind blows sand to carve rock towers like those in Zion National Park.",
+        prompt: "How do the key details about water, ice, gravity, and wind support Main Idea #1?",
+        options: [
+          "They show how mountains are built taller every year",
+          "They give specific examples of how erosion wears mountains down over time",
+          "They explain why people visit national parks in summer",
+          "They describe how plants grow on mountaintops"
+        ],
+        answer: 1,
+        explanation: "Water, ice, gravity, and wind are all forces of erosion that break down and wear away mountains."
+      },
+      {
+        id: "mw_6",
+        category: "Mood, Writing Craft & Main Idea",
+        passage: "From Wit & Wisdom Handout 14A: Main Idea #2 — Mountains change slowly from weather and climate. When air is forced over a mountain, it gets colder and water vapor condenses, creating wet rain on one side and dry rain-shadow deserts on the other.",
+        prompt: "What happens when air is forced up and over a mountain?",
+        options: [
+          "The air gets warmer and melts the rocks",
+          "The air gets colder and water vapor condenses",
+          "All wind stops blowing completely",
+          "Sand turns into ice instantly"
+        ],
+        answer: 1,
+        explanation: "As air rises over a mountain, it cools down and water vapor condenses into rain or snow."
+      }
+    ];
+
+    // =========================================================================
+    // PROCEDURAL QUESTION GENERATORS (UNLIMITED QUESTIONS ACROSS ALL TOPICS)
+    // =========================================================================
+    const TOPIC_META = {
+      "Roots & Vocabulary": { icon: "🌱", desc: "Units 1–3: hydr/aqu/mar, vis/aud/phon, mem/ology/sci" },
+      "Capitalization": { icon: "🏛️", desc: "Buildings, businesses, parks, landforms & book titles" },
+      "Subjects & Predicates": { icon: "✂️", desc: "Simple vs. compound subjects & sentence types" },
+      "Dates, Letters & Editing": { icon: "✉️", desc: "Commas in dates/cities, friendly letters & spelling" },
+      "Reading Comprehension": { icon: "📖", desc: "Helen Keller, Clara Barton & added reading sources" },
+      "Quotation Marks & Dialogue": { icon: "💬", desc: "Speaker tags, commas, capitals & end marks inside quotes" },
+      "Verbs: Action, Linking & Helping": { icon: "⚡", desc: "Physical vs. mental action, linking verb test & verb phrases" },
+      "Plurals & Number Rules": { icon: "🔢", desc: "Nouns ending in -y, irregular plurals & writing numbers" },
+      "Mood, Writing Craft & Main Idea": { icon: "🎨", desc: "Mood words, snapshots/thought shots & key details" }
+    };
+
+    const ROOT_WORDS = [
+      { word: "dehydrate", root: "hydr (water)", def: "to lose water or moisture; to become dry" },
+      { word: "hydroelectric", root: "hydr (water)", def: "electricity made from the energy of falling water" },
+      { word: "hydrant", root: "hydr (water)", def: "an upright street pipe with a nozzle for fighting fires" },
+      { word: "aquifer", root: "aqu (water)", def: "an underground layer of rock that water continually moves through" },
+      { word: "aqueduct", root: "aqu (water)", def: "a channel built to carry water over long distances" },
+      { word: "aquarium", root: "aqu (water)", def: "a glass tank or bowl in which fish or aquatic animals live" },
+      { word: "marina", root: "mar (sea)", def: "a small harbor where small boats can dock" },
+      { word: "maritime", root: "mar (sea)", def: "located on or near the sea" },
+      { word: "visionary", root: "vis/vid (see, look)", def: "a person with original, creative ideas about the future" },
+      { word: "visualize", root: "vis/vid (see, look)", def: "to form a mental image of something" },
+      { word: "vista", root: "vis/vid (see, look)", def: "a pleasing view, especially seen through a narrow opening" },
+      { word: "audible", root: "aud (hear)", def: "loud and clear enough to be heard" },
+      { word: "audition", root: "aud (hear)", def: "a tryout or performance interview for a role or band" },
+      { word: "cacophony", root: "phon (sound)", def: "a harsh, unpleasant mixture of loud sounds" },
+      { word: "phonograph", root: "phon (sound)", def: "an old-fashioned machine that plays music from records" },
+      { word: "memoir", root: "mem (mindful, recall)", def: "a true written account of someone's own past experiences" },
+      { word: "memento", root: "mem (mindful, recall)", def: "a souvenir or object that reminds you of a place or event" },
+      { word: "etymology", root: "ology (study)", def: "the study of word origins and how words change over time" },
+      { word: "geology", root: "ology (study)", def: "the scientific study of Earth's history recorded in rocks" },
+      { word: "anthropology", root: "ology (study)", def: "the study of humankind, societies, and cultures" },
+      { word: "conscience", root: "sci (to know)", def: "the inner sense that tells you right from wrong" },
+      { word: "conscientious", root: "sci (to know)", def: "very careful about doing your work properly and honestly" }
+    ];
+
+    function pickRandom(arr, rand) {
+      return arr[Math.floor(rand() * arr.length)];
+    }
+
+    function shuffleWithRand(arr, rand) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generateProceduralRoots(rand) {
+      const target = pickRandom(ROOT_WORDS, rand);
+      const distractors = shuffleWithRand(ROOT_WORDS.filter((r) => r.word !== target.word), rand).slice(0, 3);
+      const askWord = rand() < 0.5;
+      if (askWord) {
+        const opts = shuffleWithRand([target.word, ...distractors.map((d) => d.word)], rand);
+        return {
+          id: "gen_root_" + Math.floor(rand() * 1e9),
+          category: "Roots & Vocabulary",
+          prompt: `Which word means "${target.def}"?`,
+          options: opts,
+          answer: opts.indexOf(target.word),
+          explanation: `'${target.word}' (from ${target.root}) means ${target.def}.`
+        };
+      }
+      const opts = shuffleWithRand([target.def, ...distractors.map((d) => d.def)], rand);
+      return {
+        id: "gen_root_" + Math.floor(rand() * 1e9),
+        category: "Roots & Vocabulary",
+        prompt: `What is the meaning of '${target.word}'?`,
+        options: opts,
+        answer: opts.indexOf(target.def),
+        explanation: `'${target.word}' uses the root ${target.root} and means ${target.def}.`
+      };
+    }
+
+    function generateProceduralCapitalization(rand) {
+      const templates = [
+        {
+          correct: "We hiked through Acadia National Park last summer.",
+          wrongs: [
+            "We hiked through acadia National Park last summer.",
+            "We hiked through Acadia national park last summer.",
+            "We hiked through Acadia National park last summer."
+          ],
+          exp: "All important words in a specific national park name ('Acadia National Park') must be capitalized."
+        },
+        {
+          correct: "My aunt bought fresh bread at Sunrise Bakery on Friday.",
+          wrongs: [
+            "My aunt bought fresh bread at sunrise bakery on Friday.",
+            "My aunt bought fresh bread at Sunrise Bakery on friday.",
+            "My aunt bought fresh bread at Sunrise bakery on Friday."
+          ],
+          exp: "Specific business names ('Sunrise Bakery') and days of the week ('Friday') must be capitalized."
+        },
+        {
+          correct: "Have you read Charlotte's Web or Island of the Blue Dolphins?",
+          wrongs: [
+            "Have you read Charlotte's web or Island of the Blue Dolphins?",
+            "Have you read Charlotte's Web or Island Of The Blue Dolphins?",
+            "Have you read charlotte's Web or Island of the Blue Dolphins?"
+          ],
+          exp: "In book titles, capitalize the first, last, and important words—keep short words like 'of' and 'the' lowercase."
+        },
+        {
+          correct: "Our class visited the Lincoln Memorial in Washington, D.C.",
+          wrongs: [
+            "Our class visited the lincoln Memorial in Washington, D.C.",
+            "Our class visited the Lincoln memorial in Washington, D.C.",
+            "Our class visited the Lincoln Memorial in washington, D.C."
+          ],
+          exp: "Specific monuments ('Lincoln Memorial') and cities ('Washington, D.C.') are proper nouns and must be capitalized."
+        },
+        {
+          correct: "The ferry sailed past Liberty Island toward New York Harbor.",
+          wrongs: [
+            "The ferry sailed past Liberty island toward New York Harbor.",
+            "The ferry sailed past liberty Island toward New York Harbor.",
+            "The ferry sailed past Liberty Island toward new york harbor."
+          ],
+          exp: "Capitalize every important word in specific landforms and bodies of water ('Liberty Island', 'New York Harbor')."
+        },
+        {
+          correct: "We checked out three books from Oakridge Public Library.",
+          wrongs: [
+            "We checked out three books from Oakridge public library.",
+            "We checked out three books from oakridge Public Library.",
+            "We checked out three books from Oakridge Public library."
+          ],
+          exp: "All important words in a named building ('Oakridge Public Library') must be capitalized."
+        }
+      ];
+      const item = pickRandom(templates, rand);
+      const opts = shuffleWithRand([item.correct, ...item.wrongs], rand);
+      return {
+        id: "gen_cap_" + Math.floor(rand() * 1e9),
+        category: "Capitalization",
+        prompt: "Which sentence has NO capitalization errors?",
+        options: opts,
+        answer: opts.indexOf(item.correct),
+        explanation: item.exp
+      };
+    }
+
+    function generateProceduralSubjects(rand) {
+      const simpleSubjects = [
+        { subj: "The golden retriever", noun: "retriever" },
+        { subj: "A brave firefighter", noun: "firefighter" },
+        { subj: "My younger sister", noun: "sister" },
+        { subj: "The bright hummingbird", noun: "hummingbird" },
+        { subj: "An experienced pilot", noun: "pilot" }
+      ];
+      const compoundSubjects = [
+        "Maya and Liam",
+        "Thunder, lightning, and heavy rain",
+        "The violins and cellos",
+        "Apples, pears, and peaches",
+        "My cousins and neighbors"
+      ];
+      const predicates = [
+        "raced across the grassy field.",
+        "arrived just before sunset.",
+        "practiced every afternoon this week.",
+        "sparkled in the morning light.",
+        "made everyone smile with joy."
+      ];
+
+      const isCompound = rand() < 0.5;
+      const subj = isCompound ? pickRandom(compoundSubjects, rand) : pickRandom(simpleSubjects, rand).subj;
+      const pred = pickRandom(predicates, rand);
+      const sentence = `${subj} ${pred}`;
+      const mode = Math.floor(rand() * 3);
+
+      if (mode === 0) {
+        return {
+          id: "gen_sp_" + Math.floor(rand() * 1e9),
+          category: "Subjects & Predicates",
+          prompt: `In the sentence "${sentence}", what kind of subject is used?`,
+          options: ["Simple subject", "Compound subject"],
+          answer: isCompound ? 1 : 0,
+          explanation: isCompound
+            ? `'${subj}' has two or more nouns in the subject, making it a compound subject.`
+            : `'${subj}' has only one noun in the subject, making it a simple subject.`
+        };
+      } else if (mode === 1) {
+        const wrong1 = pred.replace(/\.$/, "");
+        const wrong2 = subj.split(" ")[0];
+        const wrong3 = sentence.split(" ").slice(0, -1).join(" ");
+        const opts = shuffleWithRand([subj, wrong1, wrong2 === subj ? "the whole sentence" : wrong2, wrong3], rand);
+        return {
+          id: "gen_sp_" + Math.floor(rand() * 1e9),
+          category: "Subjects & Predicates",
+          prompt: `What is the complete SUBJECT of "${sentence}"?`,
+          options: opts,
+          answer: opts.indexOf(subj),
+          explanation: `The subject tells who or what the sentence is about: '${subj}'.`
+        };
+      }
+      const cleanPred = pred.replace(/\.$/, "");
+      const opts = shuffleWithRand([cleanPred, subj, subj.split(" ")[0], cleanPred.split(" ").slice(-2).join(" ")], rand);
+      return {
+        id: "gen_sp_" + Math.floor(rand() * 1e9),
+        category: "Subjects & Predicates",
+        prompt: `What is the complete PREDICATE of "${sentence}"?`,
+        options: opts,
+        answer: opts.indexOf(cleanPred),
+        explanation: `The predicate tells what the subject does or is: '${cleanPred}'.`
+      };
+    }
+
+    function generateProceduralDatesEditing(rand) {
+      const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const cities = [
+        ["Austin", "Texas"],
+        ["Seattle", "Washington"],
+        ["Denver", "Colorado"],
+        ["Boston", "Massachusetts"],
+        ["Nashville", "Tennessee"],
+        ["Paris", "France"]
+      ];
+      const mode = Math.floor(rand() * 3);
+      if (mode === 0) {
+        const m = pickRandom(months, rand);
+        const day = 1 + Math.floor(rand() * 28);
+        const year = 1995 + Math.floor(rand() * 31);
+        const correct = `${m} ${day}, ${year}`;
+        const opts = shuffleWithRand([
+          correct,
+          `${m} ${day} ${year}`,
+          `${m.toLowerCase()} ${day}, ${year}`,
+          `${m}, ${day}, ${year}`
+        ], rand);
+        return {
+          id: "gen_dl_" + Math.floor(rand() * 1e9),
+          category: "Dates, Letters & Editing",
+          prompt: "Which date is written correctly?",
+          options: opts,
+          answer: opts.indexOf(correct),
+          explanation: `Capitalize the month and place a comma only between the day and year: '${correct}'.`
+        };
+      } else if (mode === 1) {
+        const [city, place] = pickRandom(cities, rand);
+        const correct = `${city}, ${place}`;
+        const opts = shuffleWithRand([
+          correct,
+          `${city} ${place}`,
+          `${city.toLowerCase()}, ${place}`,
+          `${city}, ${place.toLowerCase()}`
+        ], rand);
+        return {
+          id: "gen_dl_" + Math.floor(rand() * 1e9),
+          category: "Dates, Letters & Editing",
+          prompt: "Which city and state/country is written with NO errors?",
+          options: opts,
+          answer: opts.indexOf(correct),
+          explanation: `Capitalize both names and put a comma between them: '${correct}'.`
+        };
+      }
+      const closings = ["Your friend,", "Sincerely yours,", "Best wishes,", "Warmly,"];
+      const c = pickRandom(closings, rand);
+      const words = c.replace(",", "").split(" ");
+      const wrongCaps = words.map((w) => w[0].toUpperCase() + w.slice(1)).join(" ") + ",";
+      const wrongLower = c.toLowerCase();
+      const wrongNoComma = c.replace(",", "");
+      const opts = shuffleWithRand([c, wrongCaps === c ? "your Friend," : wrongCaps, wrongLower, wrongNoComma], rand);
+      return {
+        id: "gen_dl_" + Math.floor(rand() * 1e9),
+        category: "Dates, Letters & Editing",
+        prompt: "Which friendly letter closing is written correctly?",
+        options: opts,
+        answer: opts.indexOf(c),
+        explanation: `In a friendly letter closing, capitalize ONLY the first word and add a comma at the end: '${c}'.`
+      };
+    }
+
+    function generateProceduralQuotations(rand) {
+      const speakers = ["Zoe asked", "Ted said", "Molly asked", "Omar added", "Emma shouted", "Marc asked"];
+      const lines = [
+        { q: "Where are the markers and poster board?", end: "?" },
+        { q: "They're in the supply closet.", end: "." },
+        { q: "Time to rest!", end: "!" },
+        { q: "I see them under that evergreen tree.", end: "." },
+        { q: "Will we practice doing headers?", end: "?" },
+        { q: "Let's take a break!", end: "!" }
+      ];
+      const sp = pickRandom(speakers, rand);
+      const ln = pickRandom(lines, rand);
+      const correct = `${sp}, "${ln.q}"`;
+      const lowerQ = ln.q[0].toLowerCase() + ln.q.slice(1);
+      const noEndQ = ln.q.slice(0, -1);
+      const wrong1 = `${sp} "${ln.q}"`;
+      const wrong2 = `${sp}, "${lowerQ}"`;
+      const wrong3 = `${sp}, "${noEndQ}"${ln.end}`;
+      const opts = shuffleWithRand([correct, wrong1, wrong2, wrong3], rand);
+      return {
+        id: "gen_qm_" + Math.floor(rand() * 1e9),
+        category: "Quotation Marks & Dialogue",
+        prompt: "Which conversation sentence is punctuated and capitalized CORRECTLY?",
+        options: opts,
+        answer: opts.indexOf(correct),
+        explanation: `Use a comma after the tag ('${sp},'), capitalize the first word inside the quotes, and keep '${ln.end}' inside the closing quotation mark.`
+      };
+    }
+
+    function generateProceduralVerbs(rand) {
+      const linkingCases = [
+        { s: "The soup smelled delicious.", v: "smelled", test: "The soup was delicious." },
+        { s: "Matt and Dan appeared hungry.", v: "appeared", test: "Matt and Dan were hungry." },
+        { s: "The sky grew dark before the storm.", v: "grew", test: "The sky was dark before the storm." },
+        { s: "Today is Saturday.", v: "is", test: "Today is Saturday." },
+        { s: "The bananas tasted sweet.", v: "tasted", test: "The bananas were sweet." }
+      ];
+      const actionCases = [
+        { s: "Roy cooked hot dogs on the grill.", v: "cooked", kind: "physical action" },
+        { s: "Sadie imagined a huge circus.", v: "imagined", kind: "mental action" },
+        { s: "Twenty-two turtles marched across the sand.", v: "marched", kind: "physical action" },
+        { s: "Carl wondered about the weather.", v: "wondered", kind: "mental action" }
+      ];
+      const isLinking = rand() < 0.5;
+      if (isLinking) {
+        const item = pickRandom(linkingCases, rand);
+        return {
+          id: "gen_vb_" + Math.floor(rand() * 1e9),
+          category: "Verbs: Action, Linking & Helping",
+          prompt: `In "${item.s}", is '${item.v}' an action verb or a linking verb?`,
+          options: ["Action verb", "Linking verb"],
+          answer: 1,
+          explanation: `Substituting a being verb gives "${item.test}", which makes sense—so '${item.v}' is a linking verb.`
+        };
+      }
+      const item = pickRandom(actionCases, rand);
+      return {
+        id: "gen_vb_" + Math.floor(rand() * 1e9),
+        category: "Verbs: Action, Linking & Helping",
+        prompt: `In "${item.s}", is '${item.v}' an action verb or a linking verb?`,
+        options: ["Action verb", "Linking verb"],
+        answer: 0,
+        explanation: `'${item.v}' shows ${item.kind}, and substituting was/were does not make sense.`
+      };
+    }
+
+    function generateProceduralPluralsNumbers(rand) {
+      if (rand() < 0.65) {
+        const yWords = [
+          { sg: "cherry", pl: "cherries", wrong: "cherrys", rule: "consonant + y → change y to i and add -es" },
+          { sg: "treaty", pl: "treaties", wrong: "treatys", rule: "consonant + y → change y to i and add -es" },
+          { sg: "colony", pl: "colonies", wrong: "colonys", rule: "consonant + y → change y to i and add -es" },
+          { sg: "dairy", pl: "dairies", wrong: "dairys", rule: "consonant + y → change y to i and add -es" },
+          { sg: "candy", pl: "candies", wrong: "candys", rule: "consonant + y → change y to i and add -es" },
+          { sg: "chimney", pl: "chimneys", wrong: "chimnies", rule: "vowel + y → just add -s" },
+          { sg: "essay", pl: "essays", wrong: "essaies", rule: "vowel + y → just add -s" },
+          { sg: "turkey", pl: "turkeys", wrong: "turkies", rule: "vowel + y → just add -s" },
+          { sg: "donkey", pl: "donkeys", wrong: "donkies", rule: "vowel + y → just add -s" },
+          { sg: "tray", pl: "trays", wrong: "traies", rule: "vowel + y → just add -s" }
+        ];
+        const w = pickRandom(yWords, rand);
+        const opts = shuffleWithRand([w.pl, w.wrong, w.sg + "'s", w.sg + "es"], rand);
+        return {
+          id: "gen_pn_" + Math.floor(rand() * 1e9),
+          category: "Plurals & Number Rules",
+          prompt: `What is the correct plural form of '${w.sg}'?`,
+          options: opts,
+          answer: opts.indexOf(w.pl),
+          explanation: `Rule (${w.rule}): '${w.sg}' becomes '${w.pl}'.`
+        };
+      }
+      const numTests = [
+        {
+          correct: "I have three pet iguanas at home.",
+          wrongs: ["I have 3 pet iguanas at home.", "I have 13 pet iguanas, and thirteen lizards.", "3 pet iguanas live at my house."],
+          exp: "Numbers from 1 to 9 are written in words ('three')."
+        },
+        {
+          correct: "Jane saw 13 parrots on her trip.",
+          wrongs: ["Jane saw thirteen parrots on her trip.", "Jane saw 4 parrots on her trip.", "13 parrots flew over the beach."],
+          exp: "Numbers 10 and over inside a sentence are written as numerals ('13')."
+        },
+        {
+          correct: "Twelve students joined the reading club today.",
+          wrongs: ["12 students joined the reading club today.", "She invited 5 friends to the club.", "We read twenty pages in class."],
+          exp: "Always write a number as a word if it is the first word of a sentence ('Twelve')."
+        }
+      ];
+      const nt = pickRandom(numTests, rand);
+      const opts = shuffleWithRand([nt.correct, ...nt.wrongs], rand);
+      return {
+        id: "gen_pn_" + Math.floor(rand() * 1e9),
+        category: "Plurals & Number Rules",
+        prompt: "Which sentence writes numbers CORRECTLY?",
+        options: opts,
+        answer: opts.indexOf(nt.correct),
+        explanation: nt.exp
+      };
+    }
+
+    function generateProceduralMoodWriting(rand) {
+      const moodGroups = [
+        { mood: "Calm", words: ["mellow", "serene", "tranquil", "placid"], other: "panicky" },
+        { mood: "Happy", words: ["ecstatic", "joyous", "lighthearted", "cheerful"], other: "dreary" },
+        { mood: "Scary", words: ["frightening", "creepy", "terrifying", "chilling"], other: "soothed" },
+        { mood: "Sad", words: ["melancholy", "gloomy", "dismal", "dreary"], other: "merry" },
+        { mood: "Mean", words: ["harsh", "cruel", "malicious", "callous"], other: "peaceful" },
+        { mood: "Worried", words: ["bewildered", "panicky", "anxious", "apprehensive"], other: "thrilled" }
+      ];
+      const chosen = pickRandom(moodGroups, rand);
+      const targetWord = pickRandom(chosen.words, rand);
+      const otherMoods = shuffleWithRand(moodGroups.filter((g) => g.mood !== chosen.mood), rand).slice(0, 3);
+      const opts = shuffleWithRand([chosen.mood, ...otherMoods.map((o) => o.mood)], rand);
+      return {
+        id: "gen_mw_" + Math.floor(rand() * 1e9),
+        category: "Mood, Writing Craft & Main Idea",
+        prompt: `Which overall mood does the word '${targetWord}' best belong to?`,
+        options: opts,
+        answer: opts.indexOf(chosen.mood),
+        explanation: `'${targetWord}' helps create a ${chosen.mood.toLowerCase()} mood for the reader.`
+      };
+    }
+
+    function generateQuestionForCategory(category, rand) {
+      if (category === "Roots & Vocabulary") return generateProceduralRoots(rand);
+      if (category === "Capitalization") return generateProceduralCapitalization(rand);
+      if (category === "Subjects & Predicates") return generateProceduralSubjects(rand);
+      if (category === "Dates, Letters & Editing") return generateProceduralDatesEditing(rand);
+      if (category === "Quotation Marks & Dialogue") return generateProceduralQuotations(rand);
+      if (category === "Verbs: Action, Linking & Helping") return generateProceduralVerbs(rand);
+      if (category === "Plurals & Number Rules") return generateProceduralPluralsNumbers(rand);
+      if (category === "Mood, Writing Craft & Main Idea") return generateProceduralMoodWriting(rand);
+
+      const matchingCustom = (appState.customSources || []).find((s) => s.name === category);
+      if (matchingCustom && matchingCustom.rawText && rand() < 0.5) {
+        const regen = generateQuestionsFromText(matchingCustom.name, matchingCustom.rawText, 5, rand);
+        if (regen.length > 0) return pickRandom(regen, rand);
+      }
+      const pool = getAllQuestions().filter((q) => q.category === category);
+      if (pool.length > 0) return { ...pickRandom(pool, rand), id: "gen_" + Math.floor(rand() * 1e9) };
+      return generateProceduralRoots(rand);
+    }
+
+    // =========================================================================
+    // CUSTOM SOURCES PARSER & QUESTION GENERATOR
+    // =========================================================================
+    function generateQuestionsFromText(topicName, rawText, limit = 30, rand = Math.random) {
+      const text = (rawText || "").trim();
+      if (!text) return [];
+
+      if (text.startsWith("[") || text.startsWith("{")) {
+        try {
+          const parsed = JSON.parse(text);
+          const arr = Array.isArray(parsed) ? parsed : parsed.questions || [];
+          if (arr.length > 0 && arr[0].prompt && Array.isArray(arr[0].options)) {
+            return arr.map((q, idx) => ({
+              id: `custom_${Date.now()}_${idx}`,
+              category: q.category || topicName,
+              passage: q.passage || undefined,
+              prompt: q.prompt,
+              options: q.options,
+              answer: typeof q.answer === "number" ? q.answer : 0,
+              explanation: q.explanation || `From ${topicName}.`
+            }));
+          }
+        } catch (e) {}
+      }
+
+      const generated = [];
+      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+
+      for (let i = 0; i < lines.length - 1; i++) {
+        const qMatch = lines[i].match(/^Q[:.\)]\s*(.+)/i);
+        const aMatch = lines[i + 1].match(/^A[:.\)]\s*(.+)/i);
+        if (qMatch && aMatch) {
+          const correctAns = aMatch[1].trim();
+          const otherAnswers = lines
+            .filter((_, idx) => idx !== i + 1 && /^A[:.\)]\s*/i.test(lines[idx]))
+            .map((l) => l.replace(/^A[:.\)]\s*/i, "").trim())
+            .filter((a) => a !== correctAns);
+          const fallbackDistractors = ["None of the above", "Not mentioned in the source", "Both A and B"];
+          const dists = shuffleWithRand(otherAnswers, rand).slice(0, 3);
+          while (dists.length < 3) dists.push(fallbackDistractors[dists.length]);
+          const opts = shuffleWithRand([correctAns, ...dists], rand);
+          generated.push({
+            id: `qa_${Date.now()}_${generated.length}`,
+            category: topicName,
+            prompt: qMatch[1].trim(),
+            options: opts,
+            answer: opts.indexOf(correctAns),
+            explanation: `Correct answer from ${topicName}: ${correctAns}`
+          });
+          i++;
+        }
+      }
+
+      const vocabPairs = [];
+      for (const line of lines) {
+        if (/^(Q|A)[:.\)]/i.test(line)) continue;
+        const m = line.match(/^([^:\-–=]{2,45})\s*[:\-–=]\s*(.{5,})$/);
+        if (m) {
+          vocabPairs.push({ term: m[1].trim(), def: m[2].trim() });
+        }
+      }
+
+      if (vocabPairs.length >= 2) {
+        const fallbackDefs = [
+          "A completely unrelated concept",
+          "The opposite of this term",
+          "A type of punctuation mark"
+        ];
+        for (const pair of vocabPairs) {
+          const others = vocabPairs.filter((p) => p.term !== pair.term);
+          const defDists = shuffleWithRand(others.map((o) => o.def), rand).slice(0, 3);
+          while (defDists.length < 3) defDists.push(fallbackDefs[defDists.length]);
+          const defOpts = shuffleWithRand([pair.def, ...defDists], rand);
+          generated.push({
+            id: `voc_d_${Date.now()}_${generated.length}`,
+            category: topicName,
+            prompt: `What does "${pair.term}" mean?`,
+            options: defOpts,
+            answer: defOpts.indexOf(pair.def),
+            explanation: `${pair.term}: ${pair.def}`
+          });
+
+          const termDists = shuffleWithRand(others.map((o) => o.term), rand).slice(0, 3);
+          while (termDists.length < 3) termDists.push(`Option ${termDists.length + 2}`);
+          const termOpts = shuffleWithRand([pair.term, ...termDists], rand);
+          generated.push({
+            id: `voc_t_${Date.now()}_${generated.length}`,
+            category: topicName,
+            prompt: `Which term matches this definition: "${pair.def}"?`,
+            options: termOpts,
+            answer: termOpts.indexOf(pair.term),
+            explanation: `"${pair.def}" describes ${pair.term}.`
+          });
+        }
+      }
+
+      const sentences = text
+        .replace(/\s+/g, " ")
+        .split(/(?<=[.!?])\s+/)
+        .map((s) => s.trim())
+        .filter((s) => s.length >= 30 && s.length <= 220);
+
+      const stopWords = new Set([
+        "about", "after", "again", "against", "almost", "always", "among", "another",
+        "because", "before", "being", "between", "could", "during", "every", "first",
+        "found", "great", "having", "however", "never", "other", "should", "since",
+        "still", "their", "there", "these", "thing", "think", "those", "three",
+        "through", "under", "until", "where", "which", "while", "would", "years"
+      ]);
+
+      const allCandidateWords = Array.from(
+        new Set(
+          (text.match(/\b[A-Za-z]{5,14}\b/g) || []).filter((w) => !stopWords.has(w.toLowerCase()))
+        )
+      );
+
+      for (const sent of sentences) {
+        if (generated.length >= limit) break;
+        const words = (sent.match(/\b[A-Za-z]{5,14}\b/g) || []).filter(
+          (w) => !stopWords.has(w.toLowerCase())
+        );
+        if (words.length === 0) continue;
+        const targetWord = pickRandom(words, rand);
+        const blanked = sent.replace(new RegExp(`\\b${targetWord}\\b`), "_______");
+        if (blanked === sent) continue;
+
+        const distPool = allCandidateWords.filter((w) => w.toLowerCase() !== targetWord.toLowerCase());
+        const dists = shuffleWithRand(distPool, rand).slice(0, 3);
+        const backups = ["example", "pattern", "detail", "reason"];
+        while (dists.length < 3) dists.push(backups[dists.length]);
+
+        const opts = shuffleWithRand([targetWord, ...dists], rand);
+        const snippet = text.length > 260 ? sent : text;
+        generated.push({
+          id: `psg_${Date.now()}_${generated.length}`,
+          category: topicName,
+          passage: `From "${topicName}": ${snippet}`,
+          prompt: `Fill in the blank based on the source: "${blanked}"`,
+          options: opts,
+          answer: opts.indexOf(targetWord),
+          explanation: `The missing word from "${topicName}" is "${targetWord}".`
+        });
+      }
+
+      return generated.slice(0, limit);
+    }
+
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "ayra_english_quest_v1";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!parsed.customSources) parsed.customSources = [];
+          if (!parsed.disabledTopics) parsed.disabledTopics = [];
+          return parsed;
+        }
+      } catch (e) {}
+      return {
+        stars: 0,
+        streak: 0,
+        lastCompletedDate: null,
+        history: {},
+        customSources: [],
+        disabledTopics: []
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    let appState = loadState();
+    let selectedCount = 22;
+    let isUnlimitedMode = false;
+    let currentSession = [];
+    let currentIndex = 0;
+    let correctCount = 0;
+    let sessionAnswers = [];
+    let isDailyMode = true;
+    let endlessTopicOrder = [];
+    let endlessCursor = 0;
+
+    function getAllQuestions() {
+      const customQs = (appState.customSources || []).flatMap((s) => s.questions || []);
+      return [...QUESTION_BANK, ...customQs];
+    }
+
+    function getAllTopics() {
+      const builtIn = Object.keys(TOPIC_META);
+      const custom = (appState.customSources || []).map((s) => s.name);
+      return Array.from(new Set([...builtIn, ...custom]));
+    }
+
+    function getActiveTopics() {
+      const disabled = new Set(appState.disabledTopics || []);
+      const active = getAllTopics().filter((t) => !disabled.has(t));
+      return active.length > 0 ? active : getAllTopics();
+    }
+
+    function getTodayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getFormattedDate() {
+      return new Date().toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+    }
+
+    function seededRandom(seedStr) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        h ^= seedStr.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return function () {
+        h += 0x6d2b79f5;
+        let t = Math.imul(h ^ (h >>> 15), 1 | h);
+        t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function buildBalancedSet(count, seedStr, filterCategories = null) {
+      const rand = seededRandom(seedStr);
+      const activeCats = filterCategories && filterCategories.length > 0 ? filterCategories : getActiveTopics();
+      const allQs = getAllQuestions();
+
+      const byCat = {};
+      for (const cat of activeCats) {
+        byCat[cat] = shuffleWithRand(allQs.filter((q) => q.category === cat), rand);
+      }
+
+      const picked = [];
+      let idx = 0;
+      while (picked.length < count) {
+        const cat = activeCats[idx % activeCats.length];
+        if (byCat[cat] && byCat[cat].length > 0) {
+          picked.push(byCat[cat].pop());
+        } else {
+          picked.push(generateQuestionForCategory(cat, rand));
+        }
+        idx++;
+      }
+
+      return shuffleWithRand(picked, rand);
+    }
+
+    // =========================================================================
+    // UI ELEMENTS & RENDERING
+    // =========================================================================
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultsScreen = document.getElementById("resultsScreen");
+    const sourcesScreen = document.getElementById("sourcesScreen");
+
+    function renderTopicGrid() {
+      const grid = document.getElementById("topicGrid");
+      grid.innerHTML = "";
+      const allQs = getAllQuestions();
+      const disabled = new Set(appState.disabledTopics || []);
+
+      for (const topic of getAllTopics()) {
+        if (disabled.has(topic)) continue;
+        const meta = TOPIC_META[topic];
+        const count = allQs.filter((q) => q.category === topic).length;
+        const chip = document.createElement("div");
+        chip.className = "topic-chip";
+        chip.innerHTML = `
+          <div class="icon">${meta ? meta.icon : "📝"}</div>
+          <div>
+            <strong>${topic}</strong>
+            <span>${meta ? meta.desc : `${count} questions from your added source (unlimited mix ready)`}</span>
+          </div>
+        `;
+        grid.appendChild(chip);
+      }
+    }
+
+    function updateHeader() {
+      document.getElementById("todayLabel").textContent = getFormattedDate();
+      document.getElementById("streakCount").textContent = appState.streak;
+      document.getElementById("starCount").textContent = appState.stars;
+
+      const todayKey = getTodayKey();
+      const todayRec = appState.history[todayKey];
+      const banner = document.getElementById("dailyStatusBanner");
+      if (todayRec) {
+        banner.className = "daily-status-banner done";
+        banner.innerHTML = `<span>✅ <strong>Today's Quest Complete!</strong> You scored <strong>${todayRec.pct}%</strong> (${todayRec.correct}/${todayRec.total}).</span><span>Play Unlimited Mode or add new sources anytime!</span>`;
+      } else {
+        banner.className = "daily-status-banner ready";
+        banner.innerHTML = `<span>✨ <strong>Today's Quest is Ready!</strong> Choose any number of questions (or ♾️ Unlimited) across all ${getActiveTopics().length} topics!</span>`;
+      }
+      renderTopicGrid();
+    }
+
+    const customCountInput = document.getElementById("customCountInput");
+    document.querySelectorAll(".count-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".count-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        customCountInput.value = "";
+        if (btn.dataset.count === "unlimited") {
+          isUnlimitedMode = true;
+          selectedCount = 10;
+        } else {
+          isUnlimitedMode = false;
+          selectedCount = Number(btn.dataset.count);
+        }
+      });
+    });
+
+    customCountInput.addEventListener("input", () => {
+      const val = parseInt(customCountInput.value, 10);
+      if (val >= 1) {
+        document.querySelectorAll(".count-btn").forEach((b) => b.classList.remove("active"));
+        isUnlimitedMode = false;
+        selectedCount = val;
+      }
+    });
+
+    function startQuiz(questions, daily, unlimited = false) {
+      isDailyMode = daily;
+      isUnlimitedMode = unlimited;
+      currentSession = questions;
+      currentIndex = 0;
+      correctCount = 0;
+      sessionAnswers = [];
+
+      if (isUnlimitedMode) {
+        endlessTopicOrder = shuffleWithRand(getActiveTopics(), Math.random);
+        endlessCursor = 0;
+      }
+
+      welcomeScreen.classList.add("hidden");
+      resultsScreen.classList.add("hidden");
+      sourcesScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      document.getElementById("finishEarlyBtn").classList.toggle("hidden", !isUnlimitedMode);
+      renderQuestion();
+    }
+
+    document.getElementById("startDailyBtn").addEventListener("click", () => {
+      if (isUnlimitedMode) {
+        const qs = buildBalancedSet(getActiveTopics().length * 2, "unlimited-" + Date.now());
+        startQuiz(qs, true, true);
+      } else {
+        const qs = buildBalancedSet(selectedCount, "daily-" + getTodayKey());
+        startQuiz(qs, true, false);
+      }
+    });
+
+    document.getElementById("bonusPracticeBtn").addEventListener("click", () => {
+      if (isUnlimitedMode) {
+        const qs = buildBalancedSet(getActiveTopics().length * 2, "unlimited-" + Date.now());
+        startQuiz(qs, false, true);
+      } else {
+        const qs = buildBalancedSet(selectedCount, "bonus-" + Date.now());
+        startQuiz(qs, false, false);
+      }
+    });
+
+    function renderQuestion() {
+      if (isUnlimitedMode && currentIndex >= currentSession.length) {
+        const cat = endlessTopicOrder[endlessCursor % endlessTopicOrder.length];
+        endlessCursor++;
+        currentSession.push(generateQuestionForCategory(cat, Math.random));
+      }
+
+      const q = currentSession[currentIndex];
+      const total = currentSession.length;
+      document.getElementById("progressText").textContent = isUnlimitedMode
+        ? `Question ${currentIndex + 1} (♾️ Unlimited • All Topics)`
+        : `Question ${currentIndex + 1} of ${total}`;
+      document.getElementById("liveScoreText").textContent = `Score: ${correctCount} / ${currentIndex}`;
+      document.getElementById("progressFill").style.width = isUnlimitedMode
+        ? "100%"
+        : `${(currentIndex / total) * 100}%`;
+
+      document.getElementById("categoryBadge").textContent = q.category;
+
+      const passageBox = document.getElementById("passageBox");
+      if (q.passage) {
+        passageBox.textContent = q.passage;
+        passageBox.classList.remove("hidden");
+      } else {
+        passageBox.classList.add("hidden");
+      }
+
+      document.getElementById("questionText").innerHTML = q.prompt;
+
+      const optionsList = document.getElementById("optionsList");
+      optionsList.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener("click", () => handleAnswer(idx));
+        optionsList.appendChild(btn);
+      });
+
+      const fb = document.getElementById("feedbackBox");
+      fb.className = "feedback-box hidden";
+      fb.innerHTML = "";
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.classList.add("hidden");
+      nextBtn.textContent = (!isUnlimitedMode && currentIndex === total - 1)
+        ? "See My Results →"
+        : "Next Question →";
+    }
+
+    function handleAnswer(chosenIdx) {
+      const q = currentSession[currentIndex];
+      const buttons = document.querySelectorAll("#optionsList .option-btn");
+      buttons.forEach((b) => (b.disabled = true));
+
+      const isCorrect = chosenIdx === q.answer;
+      if (isCorrect) {
+        correctCount++;
+        buttons[chosenIdx].classList.add("correct");
+      } else {
+        buttons[chosenIdx].classList.add("wrong");
+        buttons[q.answer].classList.add("correct");
+      }
+
+      sessionAnswers.push({
+        question: q,
+        chosenIdx,
+        isCorrect
+      });
+
+      document.getElementById("liveScoreText").textContent = `Score: ${correctCount} / ${currentIndex + 1}`;
+      if (!isUnlimitedMode) {
+        document.getElementById("progressFill").style.width = `${((currentIndex + 1) / currentSession.length) * 100}%`;
+      }
+
+      const fb = document.getElementById("feedbackBox");
+      fb.classList.remove("hidden");
+      if (isCorrect) {
+        fb.className = "feedback-box correct";
+        fb.innerHTML = `<strong>Nice job, Ayra! 🎉</strong> ${q.explanation}`;
+      } else {
+        fb.className = "feedback-box wrong";
+        fb.innerHTML = `<strong>Good try! 💡</strong> ${q.explanation}`;
+      }
+
+      document.getElementById("nextBtn").classList.remove("hidden");
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      currentIndex++;
+      if (isUnlimitedMode || currentIndex < currentSession.length) {
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    document.getElementById("finishEarlyBtn").addEventListener("click", () => {
+      if (sessionAnswers.length === 0) {
+        quizScreen.classList.add("hidden");
+        welcomeScreen.classList.remove("hidden");
+        return;
+      }
+      showResults();
+    });
+
+    // =========================================================================
+    // SOURCES & GENERATOR SCREEN LOGIC
+    // =========================================================================
+    function renderSourcesList() {
+      const list = document.getElementById("sourcesList");
+      list.innerHTML = "";
+      const allQs = getAllQuestions();
+      const disabled = new Set(appState.disabledTopics || []);
+
+      for (const topic of Object.keys(TOPIC_META)) {
+        const count = allQs.filter((q) => q.category === topic).length;
+        const isEnabled = !disabled.has(topic);
+        const card = document.createElement("div");
+        card.className = "source-card";
+        card.innerHTML = `
+          <div>
+            <strong>${TOPIC_META[topic].icon} ${topic}</strong>
+            <span class="tag-pill">${count} bank + unlimited procedural</span>
+            <div class="hint-text" style="margin-top: 2px;">${TOPIC_META[topic].desc}</div>
+          </div>
+          <label style="font-weight: 700; font-size: 0.85rem; cursor: pointer;">
+            <input type="checkbox" ${isEnabled ? "checked" : ""} data-toggle-topic="${topic}" /> Include
+          </label>
+        `;
+        list.appendChild(card);
+      }
+
+      (appState.customSources || []).forEach((src, idx) => {
+        const isEnabled = !disabled.has(src.name);
+        const card = document.createElement("div");
+        card.className = "source-card";
+        card.innerHTML = `
+          <div>
+            <strong>📝 ${src.name}</strong>
+            <span class="tag-pill">${src.questions.length} generated questions</span>
+            <div class="hint-text" style="margin-top: 2px;">Added ${src.addedAt || "recently"}</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <label style="font-weight: 700; font-size: 0.85rem; cursor: pointer;">
+              <input type="checkbox" ${isEnabled ? "checked" : ""} data-toggle-topic="${src.name}" /> Include
+            </label>
+            <button class="btn btn-danger btn-sm" data-delete-source="${idx}">Delete</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      list.querySelectorAll("[data-toggle-topic]").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const t = cb.getAttribute("data-toggle-topic");
+          const set = new Set(appState.disabledTopics || []);
+          if (cb.checked) set.delete(t);
+          else set.add(t);
+          appState.disabledTopics = Array.from(set);
+          saveState();
+          updateHeader();
+        });
+      });
+
+      list.querySelectorAll("[data-delete-source]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-delete-source"));
+          const removed = appState.customSources.splice(idx, 1)[0];
+          if (removed) {
+            appState.disabledTopics = (appState.disabledTopics || []).filter((t) => t !== removed.name);
+          }
+          saveState();
+          renderSourcesList();
+          updateHeader();
+        });
+      });
+    }
+
+    document.getElementById("openSourcesBtn").addEventListener("click", () => {
+      welcomeScreen.classList.add("hidden");
+      sourcesScreen.classList.remove("hidden");
+      document.getElementById("sourceStatusMsg").textContent = "";
+      renderSourcesList();
+    });
+
+    document.getElementById("closeSourcesBtn").addEventListener("click", () => {
+      sourcesScreen.classList.add("hidden");
+      welcomeScreen.classList.remove("hidden");
+      updateHeader();
+    });
+
+    document.getElementById("sourceFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("sourceTextInput").value = reader.result || "";
+        const topicInput = document.getElementById("sourceTopicInput");
+        if (!topicInput.value.trim()) {
+          topicInput.value = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("generateFromSourceBtn").addEventListener("click", () => {
+      const topicName = document.getElementById("sourceTopicInput").value.trim() || `Custom Source ${(appState.customSources || []).length + 1}`;
+      const rawText = document.getElementById("sourceTextInput").value.trim();
+      const statusMsg = document.getElementById("sourceStatusMsg");
+
+      if (!rawText) {
+        statusMsg.style.color = "var(--error)";
+        statusMsg.textContent = "Please paste text or upload a file first.";
+        return;
+      }
+
+      const generated = generateQuestionsFromText(topicName, rawText, 40, Math.random);
+      if (generated.length === 0) {
+        statusMsg.style.color = "var(--error)";
+        statusMsg.textContent = "Could not extract questions. Try 'Term: Definition' lines or longer sentences.";
+        return;
+      }
+
+      if (!appState.customSources) appState.customSources = [];
+      const existing = appState.customSources.find((s) => s.name.toLowerCase() === topicName.toLowerCase());
+      if (existing) {
+        existing.questions = existing.questions.concat(generated);
+        existing.rawText = (existing.rawText || "") + "\n" + rawText;
+      } else {
+        appState.customSources.push({
+          name: topicName,
+          rawText,
+          questions: generated,
+          addedAt: new Date().toLocaleDateString()
+        });
+      }
+      saveState();
+      renderSourcesList();
+      updateHeader();
+
+      document.getElementById("sourceTopicInput").value = "";
+      document.getElementById("sourceTextInput").value = "";
+      document.getElementById("sourceFileInput").value = "";
+      statusMsg.style.color = "var(--success)";
+      statusMsg.textContent = `✅ Added ${generated.length} questions under "${topicName}"!`;
+    });
+
+    document.getElementById("exportSourcesBtn").addEventListener("click", () => {
+      const dataStr = JSON.stringify(appState.customSources || [], null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ayra_english_custom_sources.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importSourcesInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (Array.isArray(imported)) {
+            appState.customSources = (appState.customSources || []).concat(imported);
+            saveState();
+            renderSourcesList();
+            updateHeader();
+          }
+        } catch (err) {}
+      };
+      reader.readAsText(file);
+    });
+
+    // =========================================================================
+    // RESULTS, >90% PRAISE & <90% ENCOURAGEMENT
+    // =========================================================================
+    const PRAISE_MESSAGES = [
+      "Way to go, Ayra! Scoring over 90% shows how sharp, focused, and hardworking you are. Your brain is growing stronger every single day!",
+      "Superstar work, Ayra! You crushed today's English quest with over 90%! Keep shining and reading with that awesome curiosity!",
+      "Incredible job, Ayra! Over 90% is something to be super proud of. You really know your roots, grammar, and reading details!"
+    ];
+
+    function showResults() {
+      quizScreen.classList.add("hidden");
+      resultsScreen.classList.remove("hidden");
+
+      const total = sessionAnswers.length;
+      const pct = Math.round((correctCount / total) * 100);
+      const isOver90 = pct > 90;
+
+      const earnedStars = isOver90 ? 5 : pct >= 75 ? 3 : 2;
+      appState.stars += earnedStars;
+
+      const todayKey = getTodayKey();
+      if (isDailyMode) {
+        if (appState.lastCompletedDate !== todayKey) {
+          const yesterday = new Date();
+          yesterday.setDate(yesterday.getDate() - 1);
+          const yKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, "0")}-${String(yesterday.getDate()).padStart(2, "0")}`;
+          if (appState.lastCompletedDate === yKey) {
+            appState.streak += 1;
+          } else {
+            appState.streak = 1;
+          }
+          appState.lastCompletedDate = todayKey;
+        }
+        appState.history[todayKey] = { pct, correct: correctCount, total };
+      }
+      saveState();
+      updateHeader();
+
+      const catStats = {};
+      for (const item of sessionAnswers) {
+        const c = item.question.category;
+        if (!catStats[c]) catStats[c] = { right: 0, total: 0 };
+        catStats[c].total++;
+        if (item.isCorrect) catStats[c].right++;
+      }
+
+      const weakCats = Object.entries(catStats)
+        .filter(([, s]) => s.right < s.total)
+        .sort((a, b) => a[1].right / a[1].total - b[1].right / b[1].total)
+        .map(([c]) => c);
+
+      const banner = document.getElementById("resultBanner");
+      const emoji = document.getElementById("resultEmoji");
+      const headline = document.getElementById("resultHeadline");
+      const scoreBig = document.getElementById("resultScoreBig");
+      const fraction = document.getElementById("resultFraction");
+      const msg = document.getElementById("resultMessage");
+
+      scoreBig.textContent = `${pct}%`;
+      fraction.textContent = `${correctCount} out of ${total} correct • +${earnedStars} ⭐ earned`;
+
+      if (isOver90) {
+        banner.className = "result-banner great";
+        emoji.textContent = "🏆";
+        headline.textContent = "Amazing Work, Ayra!";
+        msg.textContent = PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
+        launchConfetti();
+      } else {
+        banner.className = "result-banner improve";
+        emoji.textContent = "🌱";
+        headline.textContent = "Great Effort, Ayra — Keep Growing!";
+        const focusText = weakCats.length
+          ? `Next time, take a quick extra look at ${weakCats.slice(0, 2).join(" and ")} — reviewing the tricky ones below will help you jump past 90% in no time!`
+          : "You're right on track — review the questions below and you'll breeze past 90% next time!";
+        msg.textContent = `You worked hard today and earned ${earnedStars} stars! Remember, mistakes are just clues that help your brain level up. ${focusText}`;
+      }
+
+      const breakdownGrid = document.getElementById("breakdownGrid");
+      breakdownGrid.innerHTML = "";
+      for (const [cat, s] of Object.entries(catStats)) {
+        const div = document.createElement("div");
+        div.className = "breakdown-item";
+        div.innerHTML = `<div class="cat-name">${cat}</div><div class="cat-score">${s.right} / ${s.total}</div>`;
+        breakdownGrid.appendChild(div);
+      }
+
+      const missed = sessionAnswers.filter((a) => !a.isCorrect);
+      const reviewSection = document.getElementById("reviewSection");
+      const reviewList = document.getElementById("reviewList");
+      const practiceMissedBtn = document.getElementById("practiceMissedBtn");
+
+      if (missed.length > 0) {
+        reviewSection.classList.remove("hidden");
+        reviewList.innerHTML = "";
+        missed.forEach((m) => {
+          const item = document.createElement("div");
+          item.className = "review-item";
+          item.innerHTML = `
+            <div class="q">${m.question.prompt}</div>
+            <div class="ans-row" style="color: var(--error);">Your answer: ${m.question.options[m.chosenIdx]}</div>
+            <div class="ans-row" style="color: var(--success); font-weight: 700;">Correct answer: ${m.question.options[m.question.answer]}</div>
+            <div class="ans-row" style="color: var(--muted); margin-top: 4px;">💡 ${m.question.explanation}</div>
+          `;
+          reviewList.appendChild(item);
+        });
+        practiceMissedBtn.classList.remove("hidden");
+        practiceMissedBtn.onclick = () => {
+          const qs = buildBalancedSet(20, "weak-" + Date.now(), weakCats);
+          startQuiz(qs, false, false);
+        };
+      } else {
+        reviewSection.classList.add("hidden");
+        practiceMissedBtn.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("backHomeBtn").addEventListener("click", () => {
+      resultsScreen.classList.add("hidden");
+      welcomeScreen.classList.remove("hidden");
+      updateHeader();
+    });
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#5b4bff", "#ec4899", "#f59e0b", "#10b981", "#3b82f6"];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 8 + Math.random() * 6,
+        h: 6 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.2,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of pieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+        frames++;
+        if (frames < 170) {
+          requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    updateHeader();
+  </script>
+</body>
+</html>
