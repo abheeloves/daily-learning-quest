@@ -24,9 +24,7 @@
       --radius: 20px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -50,7 +48,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .brand {
@@ -63,12 +61,12 @@
       width: 48px;
       height: 48px;
       border-radius: 16px;
-      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
       color: #fff;
       display: grid;
       place-items: center;
       font-size: 24px;
-      box-shadow: 0 6px 16px rgba(91, 75, 255, 0.3);
+      box-shadow: 0 6px 16px rgba(91, 75, 255, 0.25);
     }
 
     .brand h1 {
@@ -86,8 +84,9 @@
 
     .stats-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .pill {
@@ -101,8 +100,238 @@
       align-items: center;
       gap: 6px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      color: var(--text);
     }
 
+    /* Avatar Companion Strip & Studio */
+    .avatar-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .avatar-badge {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 3px solid var(--primary);
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.16);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      user-select: none;
+    }
+
+    .avatar-badge:hover { transform: scale(1.06); }
+    .avatar-badge.bounce { animation: avatarBounce 0.45s ease; }
+    .avatar-badge.wiggle { animation: avatarWiggle 0.4s ease; }
+
+    @keyframes avatarBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-7px) scale(1.08); }
+      70% { transform: translateY(2px) scale(0.98); }
+    }
+
+    @keyframes avatarWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-7deg); }
+      75% { transform: rotate(7deg); }
+    }
+
+    .avatar-face {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-face svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .avatar-accessory {
+      position: absolute;
+      top: -10px;
+      right: -4px;
+      font-size: 1.25rem;
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.15));
+      pointer-events: none;
+    }
+
+    .avatar-info { flex: 1; min-width: 0; }
+
+    .avatar-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .avatar-name {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #0f172a;
+    }
+
+    .level-pill {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .speech-bubble {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.86rem;
+      color: #334155;
+      line-height: 1.35;
+    }
+
+    .customize-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .customize-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .avatar-studio {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .avatar-studio h3 {
+      margin: 0 0 12px 0;
+      font-size: 1.05rem;
+      color: #1e293b;
+    }
+
+    .studio-section { margin-bottom: 14px; }
+
+    .studio-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .name-input {
+      width: 100%;
+      max-width: 240px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      gap: 8px;
+    }
+
+    .avatar-choice {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 4px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.75rem;
+      color: #334155;
+      transition: 0.15s;
+    }
+
+    .avatar-choice span.emoji {
+      font-size: 1.65rem;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .avatar-choice span.emoji svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .avatar-choice.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+      font-weight: 700;
+    }
+
+    .avatar-choice.locked {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: #f1f5f9;
+    }
+
+    .color-dots {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .color-dot.selected {
+      border-color: #0f172a;
+      transform: scale(1.12);
+    }
+
+    /* Main Card & Screens */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -111,62 +340,78 @@
       padding: 28px;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
-    /* Welcome Screen */
     .welcome-hero {
       text-align: center;
-      padding: 8px 0 18px;
+      padding: 6px 0 16px;
     }
 
     .welcome-hero h2 {
       margin: 0 0 8px;
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 800;
     }
 
     .welcome-hero p {
       margin: 0 auto;
-      max-width: 560px;
+      max-width: 580px;
       color: var(--muted);
       line-height: 1.55;
-      font-size: 1rem;
+      font-size: 0.98rem;
+    }
+
+    .topic-filter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 18px 0 10px;
+    }
+
+    .topic-filter-header span {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
     }
 
     .topic-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin: 22px 0;
+      gap: 10px;
+      margin: 0 0 20px;
     }
 
     .topic-chip {
       background: #f8fafc;
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 14px;
       padding: 12px 14px;
       display: flex;
       align-items: flex-start;
       gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
+      transition: all 0.15s ease;
     }
 
-    .topic-chip .icon {
-      font-size: 1.3rem;
-      line-height: 1;
+    .topic-chip:hover {
+      border-color: var(--primary);
+      background: #fafaff;
     }
 
-    .topic-chip strong {
-      display: block;
-      font-size: 0.92rem;
-      margin-bottom: 2px;
+    .topic-chip.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
     }
 
-    .topic-chip span {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .topic-chip .icon { font-size: 1.3rem; line-height: 1; }
+    .topic-chip strong { display: block; font-size: 0.92rem; margin-bottom: 2px; }
+    .topic-chip span { font-size: 0.8rem; color: var(--muted); }
 
     .controls-box {
       background: var(--primary-soft);
@@ -177,7 +422,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .count-picker {
@@ -244,24 +489,12 @@
       margin-bottom: 18px;
     }
 
-    .sources-header h2 {
-      margin: 0;
-      font-size: 1.4rem;
-    }
+    .sources-header h2 { margin: 0; font-size: 1.4rem; }
 
-    .form-group {
-      margin-bottom: 14px;
-    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
 
-    .form-group label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-    }
-
-    .text-input,
-    .textarea-input {
+    .text-input, .textarea-input {
       width: 100%;
       padding: 11px 14px;
       border-radius: 12px;
@@ -272,17 +505,8 @@
       background: #fff;
     }
 
-    .textarea-input {
-      min-height: 130px;
-      resize: vertical;
-      line-height: 1.5;
-    }
-
-    .text-input:focus,
-    .textarea-input:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
+    .textarea-input { min-height: 130px; resize: vertical; line-height: 1.5; }
+    .text-input:focus, .textarea-input:focus { outline: none; border-color: var(--primary); }
 
     .source-card {
       background: #f8fafc;
@@ -296,11 +520,7 @@
       flex-wrap: wrap;
     }
 
-    .source-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 12px;
-    }
+    .source-list { display: grid; gap: 10px; margin-top: 12px; }
 
     .tag-pill {
       display: inline-block;
@@ -310,24 +530,6 @@
       font-weight: 700;
       background: var(--primary-soft);
       color: var(--primary);
-    }
-
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.84rem;
-      border-radius: 10px;
-    }
-
-    .btn-danger {
-      background: var(--error-soft);
-      color: #991b1b;
-    }
-
-    .hint-text {
-      font-size: 0.83rem;
-      color: var(--muted);
-      margin-top: 5px;
-      line-height: 1.45;
     }
 
     .btn {
@@ -344,23 +546,23 @@
       gap: 8px;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
+    .btn:active { transform: scale(0.98); }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--primary), #7c3aed);
       color: #fff;
-      box-shadow: 0 8px 20px rgba(91, 75, 255, 0.28);
+      box-shadow: 0 8px 20px rgba(91, 75, 255, 0.25);
     }
 
-    .btn-secondary {
-      background: #f1f5f9;
-      color: var(--text);
-    }
+    .btn-secondary { background: #f1f5f9; color: var(--text); }
+    .btn-sm { padding: 7px 12px; font-size: 0.84rem; border-radius: 10px; }
+    .btn-danger { background: var(--error-soft); color: #991b1b; }
 
-    .btn-block {
-      width: 100%;
+    .hint-text {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.45;
     }
 
     .daily-status-banner {
@@ -388,14 +590,14 @@
     }
 
     /* Quiz Screen */
-    .progress-wrap {
-      margin-bottom: 20px;
-    }
+    .progress-wrap { margin-bottom: 18px; }
 
     .progress-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--muted);
@@ -428,7 +630,6 @@
       color: var(--primary);
       font-size: 0.8rem;
       font-weight: 800;
-      margin-bottom: 14px;
     }
 
     .passage-box {
@@ -442,23 +643,119 @@
       color: #334155;
     }
 
+    .diagram-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .diagram-box svg { max-width: 100%; height: auto; display: block; }
+
     .question-text {
       font-size: 1.22rem;
       font-weight: 700;
       line-height: 1.45;
-      margin: 0 0 18px;
+      margin: 0 0 14px;
     }
 
-    .question-text u {
-      text-decoration-thickness: 2px;
-      text-underline-offset: 4px;
-      text-decoration-color: var(--primary);
+    .quiz-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
-    .options-list {
-      display: grid;
-      gap: 10px;
+    .hint-btn {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
     }
+
+    .scratch-btn {
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .scratch-btn.active {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #16a34a;
+    }
+
+    .hint-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .scratchpad-wrap {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 14px;
+    }
+
+    .scratchpad-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      color: #475569;
+    }
+
+    .pen-controls { display: flex; align-items: center; gap: 6px; }
+
+    .pen-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      cursor: pointer;
+    }
+
+    .pen-dot.selected { border-color: #0f172a; transform: scale(1.12); }
+
+    #scratchpad-canvas {
+      width: 100%;
+      height: 210px;
+      border: 1px solid #dbeafe;
+      border-radius: 8px;
+      cursor: crosshair;
+      touch-action: none;
+      display: block;
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, #eff6ff 1px, transparent 1px),
+        linear-gradient(to bottom, #eff6ff 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    .options-list { display: grid; gap: 10px; }
 
     .option-btn {
       width: 100%;
@@ -482,9 +779,7 @@
       background: #fafaff;
     }
 
-    .option-btn:disabled {
-      cursor: default;
-    }
+    .option-btn:disabled { cursor: default; }
 
     .option-letter {
       width: 30px;
@@ -505,10 +800,7 @@
       color: #14532d;
     }
 
-    .option-btn.correct .option-letter {
-      background: var(--success);
-      color: #fff;
-    }
+    .option-btn.correct .option-letter { background: var(--success); color: #fff; }
 
     .option-btn.wrong {
       border-color: var(--error);
@@ -516,10 +808,7 @@
       color: #7f1d1d;
     }
 
-    .option-btn.wrong .option-letter {
-      background: var(--error);
-      color: #fff;
-    }
+    .option-btn.wrong .option-letter { background: var(--error); color: #fff; }
 
     .feedback-box {
       margin-top: 18px;
@@ -544,7 +833,9 @@
     .quiz-footer {
       margin-top: 20px;
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     /* Results Screen */
@@ -565,10 +856,7 @@
       border: 2px solid #fcd34d;
     }
 
-    .result-emoji {
-      font-size: 3.2rem;
-      margin-bottom: 6px;
-    }
+    .result-emoji { font-size: 3.2rem; margin-bottom: 6px; }
 
     .score-big {
       font-size: 2.6rem;
@@ -598,23 +886,10 @@
       padding: 12px;
     }
 
-    .breakdown-item .cat-name {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
+    .breakdown-item .cat-name { font-size: 0.82rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .breakdown-item .cat-score { font-size: 1.15rem; font-weight: 800; }
 
-    .breakdown-item .cat-score {
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
-    .review-list {
-      display: grid;
-      gap: 12px;
-      margin-top: 14px;
-    }
+    .review-list { display: grid; gap: 12px; margin-top: 14px; }
 
     .review-item {
       border: 1px solid var(--border);
@@ -623,15 +898,8 @@
       background: #fff;
     }
 
-    .review-item .q {
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .review-item .ans-row {
-      font-size: 0.9rem;
-      margin: 3px 0;
-    }
+    .review-item .q { font-weight: 700; margin-bottom: 6px; }
+    .review-item .ans-row { font-size: 0.9rem; margin: 3px 0; }
 
     .review-actions {
       display: flex;
@@ -640,7 +908,6 @@
       margin-top: 22px;
     }
 
-    /* Confetti canvas */
     #confettiCanvas {
       position: fixed;
       inset: 0;
@@ -649,34 +916,17 @@
     }
 
     @media (max-width: 600px) {
-      .card {
-        padding: 20px 16px;
-      }
-      .question-text {
-        font-size: 1.08rem;
-      }
+      .card { padding: 20px 16px; }
+      .question-text { font-size: 1.08rem; }
     }
 
     @media print {
-      body {
-        background: #fff;
-        padding: 0;
-      }
-      .topbar,
-      .review-actions,
-      .quiz-footer,
-      #confettiCanvas,
-      #soundToggleBtn {
+      body { background: #fff; padding: 0; }
+      .topbar, .avatar-strip, .avatar-studio, .review-actions, .quiz-footer, #confettiCanvas, #soundToggleBtn {
         display: none !important;
       }
-      .card {
-        box-shadow: none;
-        border: none;
-        padding: 0;
-      }
-      .review-item {
-        break-inside: avoid;
-      }
+      .card { box-shadow: none; border: none; padding: 0; }
+      .review-item { break-inside: avoid; }
     }
   </style>
 </head>
@@ -689,7 +939,7 @@
         <div class="brand-badge">📚</div>
         <div>
           <h1>Ayra's Daily English Quest</h1>
-          <p id="todayLabel">4th Grade Grammar, Roots & Reading</p>
+          <p id="todayLabel">4th Grade Grammar, Roots &amp; Reading</p>
         </div>
       </div>
       <div class="stats-row">
@@ -699,26 +949,67 @@
       </div>
     </header>
 
+    <!-- AVATAR COMPANION STRIP -->
+    <div class="avatar-strip">
+      <div class="avatar-badge" id="avatarBadge" title="Click to customize your avatar">
+        <span class="avatar-face" id="avatarFace"></span>
+        <span class="avatar-accessory" id="avatarAccessory"></span>
+      </div>
+      <div class="avatar-info">
+        <div class="avatar-top">
+          <span class="avatar-name" id="avatarName">Ayra • Hana</span>
+          <span class="level-pill" id="levelPill">⭐ Level 1 • 0 Stars</span>
+        </div>
+        <div class="speech-bubble" id="avatarSpeech">Ready for today's Quest! Let's earn some stars!</div>
+      </div>
+      <button id="toggleAvatarBtn" class="customize-btn" type="button">🎨 Avatars</button>
+    </div>
+
+    <!-- AVATAR STUDIO DRAWER -->
+    <div class="avatar-studio hidden" id="avatarStudio">
+      <h3>✨ Avatar Studio</h3>
+      <div class="studio-section">
+        <label class="studio-label" for="playerNameInput">Player Name</label>
+        <input type="text" id="playerNameInput" class="name-input" maxlength="20" placeholder="Ayra" />
+      </div>
+      <div class="studio-section">
+        <span class="studio-label">Choose Your Character</span>
+        <div class="avatar-grid" id="avatarGrid"></div>
+      </div>
+      <div class="studio-section">
+        <span class="studio-label">Unlockable Gear (Earn Stars by Answering Questions!)</span>
+        <div class="avatar-grid" id="accessoryGrid"></div>
+      </div>
+      <div class="studio-section">
+        <span class="studio-label">Badge &amp; Theme Color</span>
+        <div class="color-dots" id="colorDots"></div>
+      </div>
+      <button id="closeAvatarStudioBtn" class="btn btn-secondary btn-sm" type="button">Done</button>
+    </div>
+
     <!-- WELCOME SCREEN -->
     <section id="welcomeScreen" class="card">
       <div id="dailyStatusBanner" class="daily-status-banner ready"></div>
 
       <div class="welcome-hero">
-        <h2>Ready for Today's Quest, Ayra?</h2>
+        <h2>Ready for Today's Quest, <span id="heroPlayerName">Ayra</span>?</h2>
         <p>
-          Practice any number of questions across <strong>all topics</strong>—or play
-          <strong>Unlimited Mode</strong> with no limit! Score <strong>over 90%</strong>
-          to unlock a special celebration, and add your own study sources anytime.
+          Practice any number of questions across <strong>all topics</strong> (or click a topic below to drill it!)—or play
+          <strong>Unlimited Mode</strong>. Score <strong>over 90%</strong> to unlock confetti &amp; bonus stars!
         </p>
       </div>
 
+      <div class="topic-filter-header">
+        <span id="topicFilterLabel">Showing: All Active Topics (click any topic to focus)</span>
+        <button id="selectAllTopicsBtn" class="btn btn-secondary btn-sm hidden" type="button">🌟 Back to All Topics</button>
+      </div>
       <div id="topicGrid" class="topic-grid"></div>
 
       <div class="controls-box">
         <div class="count-picker">
           <label for="customCountInput">Questions:</label>
           <button class="count-btn" data-count="20">20</button>
-          <button class="count-btn active" data-count="22">22</button>
+          <button class="count-btn" data-count="22">22</button>
           <button class="count-btn" data-count="25">25</button>
           <button class="count-btn" data-count="50">50</button>
           <button class="count-btn" data-count="unlimited">♾️ Unlimited</button>
@@ -729,7 +1020,7 @@
 
       <div class="welcome-actions-row">
         <button id="bonusPracticeBtn" class="btn btn-secondary" style="font-size: 0.9rem; padding: 10px 16px;">
-          🎲 Generate Fresh All-Topics Mix
+          🎲 Generate Fresh Mix
         </button>
         <button id="reviewMissedBtn" class="btn btn-secondary hidden" style="font-size: 0.9rem; padding: 10px 16px;">
           🎯 Review Missed (<span id="missedCountBadge">0</span>)
@@ -747,7 +1038,8 @@
     <section id="quizScreen" class="card hidden">
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span id="progressText">Question 1 of 22</span>
+          <span id="progressText">Question 1 of 20</span>
+          <span id="comboIndicator" style="color: var(--warn);"></span>
           <span id="liveScoreText">Score: 0 / 0</span>
         </div>
         <div id="progressTrack" class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -756,15 +1048,39 @@
       </div>
 
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
-        <div id="categoryBadge" class="category-badge" style="margin-bottom: 0;">Topic</div>
+        <div id="categoryBadge" class="category-badge">Topic</div>
         <button id="readAloudBtn" class="btn btn-secondary btn-sm" type="button" title="Read question aloud (R)">🔊 Read Aloud</button>
       </div>
+
       <div id="passageBox" class="passage-box hidden"></div>
+      <div id="diagramBox" class="diagram-box hidden"></div>
       <h2 id="questionText" class="question-text" tabindex="-1"></h2>
+
+      <div class="quiz-tools" id="quizTools">
+        <button id="hintBtn" class="hint-btn hidden" type="button">💡 Need a Hint?</button>
+        <button id="scratchBtn" class="scratch-btn hidden" type="button">✏️ Show Work / Scratchpad</button>
+      </div>
+
+      <div id="hintBox" class="hint-box hidden"></div>
+
+      <div id="scratchpadWrap" class="scratchpad-wrap hidden">
+        <div class="scratchpad-toolbar">
+          <div class="pen-controls">
+            <span>Pen:</span>
+            <button class="pen-dot selected" style="background:#2563eb" data-pen="#2563eb" title="Blue" type="button"></button>
+            <button class="pen-dot" style="background:#0f172a" data-pen="#0f172a" title="Dark" type="button"></button>
+            <button class="pen-dot" style="background:#dc2626" data-pen="#dc2626" title="Red" type="button"></button>
+            <button class="btn btn-secondary btn-sm" id="eraserBtn" type="button">🧽 Eraser</button>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="clearScratchBtn" type="button">🗑️ Clear</button>
+        </div>
+        <canvas id="scratchpad-canvas"></canvas>
+      </div>
+
       <div id="optionsList" class="options-list"></div>
       <div id="feedbackBox" class="feedback-box hidden" aria-live="polite"></div>
 
-      <div class="quiz-footer" style="justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+      <div class="quiz-footer">
         <button id="quitQuizBtn" class="btn btn-secondary">← Quit</button>
         <button id="finishEarlyBtn" class="btn btn-secondary hidden">🏁 Finish &amp; See Results</button>
         <button id="nextBtn" class="btn btn-primary hidden" style="margin-left: auto;">Next Question →</button>
@@ -777,7 +1093,7 @@
         <div>
           <h2>📚 Sources &amp; Question Generator</h2>
           <p class="hint-text" style="margin: 2px 0 0;">
-            Add notes, vocabulary lists, reading passages, or Q&amp;A files. New sources are automatically included in All-Topics &amp; Unlimited quests!
+            Add notes, vocabulary lists, math problems, or Q&amp;A files. New sources are automatically included in quests!
           </p>
         </div>
         <button id="closeSourcesBtn" class="btn btn-secondary btn-sm">← Back to Home</button>
@@ -788,7 +1104,7 @@
 
         <div class="form-group">
           <label for="sourceTopicInput">Topic / Source Name</label>
-          <input id="sourceTopicInput" class="text-input" type="text" placeholder="e.g., Week 6: Possessive Nouns, Science Ch. 4, or Unit 4 Roots" />
+          <input id="sourceTopicInput" class="text-input" type="text" placeholder="e.g., Week 6 Notes, Chapter 4 Review, or Practice Set" />
         </div>
 
         <div class="form-group">
@@ -797,14 +1113,13 @@
         </div>
 
         <div class="form-group">
-          <label for="sourceTextInput">Paste Source Content (notes, vocab list, reading passage, or Q&amp;A)</label>
+          <label for="sourceTextInput">Paste Source Content</label>
           <textarea id="sourceTextInput" class="textarea-input" placeholder="Examples:
-• Vocabulary: photosynthesis: the process plants use to make food from sunlight
-• Q&amp;A: Q: What is the capital of Tennessee? A: Nashville
-• Passage: Paste any paragraph or worksheet text and we will auto-generate questions from it!"></textarea>
-          <div class="hint-text">
-            Tip: Use <code>Term: Definition</code> lines for instant vocabulary questions, <code>Q: ... A: ...</code> for Q&amp;A, or paste any reading passage to generate fill-in-the-blank &amp; comprehension questions.
-          </div>
+• Q: ... / A: ...
+• Vocabulary: Term: Definition
+• Math expressions: 450 + 320
+• Reading passages or JSON question arrays"></textarea>
+          <div class="hint-text">Tip: Use <code>Term: Definition</code> lines for vocabulary, <code>Q: ... A: ...</code> for Q&amp;A, or paste any reading passage to auto-generate questions.</div>
         </div>
 
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
@@ -832,7 +1147,7 @@
         <div>
           <h2>📊 Progress &amp; History</h2>
           <p class="hint-text" style="margin: 2px 0 0;">
-            Track Ayra's daily scores, topic mastery, and tricky questions over time.
+            Track daily scores, topic mastery, and recent rounds over time.
           </p>
         </div>
         <button id="closeHistoryBtn" class="btn btn-secondary btn-sm">← Back to Home</button>
@@ -843,7 +1158,7 @@
       <h3 style="margin: 18px 0 10px; font-size: 1.05rem;">Topic Mastery</h3>
       <div id="topicMasteryGrid" class="breakdown-grid"></div>
 
-      <h3 style="margin: 18px 0 10px; font-size: 1.05rem;">Recent Daily Quests</h3>
+      <h3 style="margin: 18px 0 10px; font-size: 1.05rem;">Recent Rounds</h3>
       <div id="historyList" class="source-list"></div>
 
       <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
@@ -884,11 +1199,27 @@
       </div>
     </section>
   </div>
-
   <script>
-    // =========================================================================
-    // QUESTION BANK (Grounded directly in Ayra's 4th-grade English worksheets)
-    // =========================================================================
+    const SUBJECT_CONFIG = {
+      subject: "english",
+      title: "Ayra's Daily English Quest",
+      subtitle: "4th Grade Grammar, Roots & Reading",
+      badgeEmoji: "📚",
+      defaultColor: "#5b4bff",
+      defaultAvatar: "hana",
+      enableScratchpad: false,
+      storageKey: "ayra_english_quest_v2",
+      legacyEnglishKey: "ayra_english_quest_v1",
+      backupPrefix: "ayra_english_quest_backup",
+      sourcesExportName: "ayra_english_custom_sources.json",
+      defaultCount: 22,
+      praiseMessages: [
+        "Way to go, Ayra! Scoring over 90% shows how sharp, focused, and hardworking you are. Your brain is growing stronger every single day!",
+        "Superstar work, Ayra! You crushed today's English quest with over 90%! Keep shining and reading with that awesome curiosity!",
+        "Incredible job, Ayra! Over 90% is something to be super proud of. You really know your roots, grammar, and reading details!"
+      ]
+    };
+
     const QUESTION_BANK = [
       // --- GREEK & LATIN ROOTS: UNIT 1 (hydr, aqu, mar) ---
       {
@@ -3053,6 +3384,7 @@
       };
     }
 
+
     function generateQuestionForCategory(category, rand) {
       if (category === "Roots & Vocabulary") return generateProceduralRoots(rand);
       if (category === "Capitalization") return generateProceduralCapitalization(rand);
@@ -3249,63 +3581,376 @@
       return generated.slice(0, limit);
     }
 
-    // =========================================================================
-    // STATE & PERSISTENCE
-    // =========================================================================
-    const STORAGE_KEY = "ayra_english_quest_v1";
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (!parsed.customSources) parsed.customSources = [];
-          if (!parsed.disabledTopics) parsed.disabledTopics = [];
-          if (!parsed.missedQuestions) parsed.missedQuestions = [];
-          if (!parsed.topicStats) parsed.topicStats = {};
-          if (typeof parsed.soundEnabled !== "boolean") parsed.soundEnabled = true;
-          return parsed;
-        }
-      } catch (e) {}
+
+    // =========================================================================
+    // SHARED QUEST ENGINE (AVATARS, STATE, QUIZ, SCRATCHPAD, HISTORY, SOURCES)
+    // =========================================================================
+    function makeAnimeSvg({ bg, accent, hair, hairShade, skin, eyes, outfit, style }) {
+      const hairBack = {
+        spiky: `<path d="M18 46 Q18 14 50 14 Q82 14 82 46 L80 58 L20 58 Z" fill="${hairShade}"/>`,
+        long: `<path d="M15 48 Q16 14 50 14 Q84 14 85 48 L88 92 Q70 98 50 96 Q30 98 12 92 Z" fill="${hairShade}"/>`,
+        twintails: `<circle cx="16" cy="54" r="13" fill="${hairShade}"/><circle cx="84" cy="54" r="13" fill="${hairShade}"/><path d="M18 46 Q20 14 50 14 Q80 14 82 46 Z" fill="${hairShade}"/>`,
+        bob: `<path d="M16 48 Q18 14 50 14 Q82 14 84 48 Q84 74 72 76 L28 76 Q16 74 16 48 Z" fill="${hairShade}"/>`,
+        wavy: `<path d="M14 50 Q16 14 50 14 Q84 14 86 50 Q88 78 78 90 L22 90 Q12 78 14 50 Z" fill="${hairShade}"/>`
+      }[style] || "";
+
+      const hairFront = {
+        spiky: `<path d="M21 44 Q24 14 50 14 Q76 14 79 44 Q71 29 63 40 Q57 25 50 38 Q42 25 36 41 Q29 28 21 44 Z" fill="${hair}"/>
+                <path d="M32 22 L38 12 L46 20 L54 11 L61 20 L70 15 L68 26 Z" fill="${hair}"/>`,
+        long: `<path d="M20 48 Q22 14 50 14 Q78 14 80 48 Q70 28 58 38 Q50 26 42 38 Q30 28 20 48 Z" fill="${hair}"/>
+               <rect x="65" y="29" width="10" height="4" rx="2" fill="${accent}" transform="rotate(-15 70 31)"/>`,
+        twintails: `<path d="M20 46 Q22 14 50 14 Q78 14 80 46 Q68 28 56 37 Q50 26 44 37 Q32 28 20 46 Z" fill="${hair}"/>
+                    <circle cx="24" cy="40" r="4.5" fill="${accent}"/><circle cx="76" cy="40" r="4.5" fill="${accent}"/>`,
+        bob: `<path d="M20 47 Q22 14 50 14 Q78 14 80 47 Q66 30 50 36 Q34 30 20 47 Z" fill="${hair}"/>
+              <path d="M24 28 Q50 16 76 28" fill="none" stroke="${accent}" stroke-width="4" stroke-linecap="round"/>`,
+        wavy: `<path d="M19 48 Q22 14 50 14 Q78 14 81 48 Q69 27 56 39 Q49 27 42 39 Q31 27 19 48 Z" fill="${hair}"/>`
+      }[style] || "";
+
+      return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="50" fill="${bg}"/>
+        ${hairBack}
+        <path d="M22 100 Q26 76 50 76 Q74 76 78 100 Z" fill="${outfit}"/>
+        <path d="M38 76 L50 88 L62 76 Z" fill="#ffffff" opacity="0.88"/>
+        <rect x="44" y="66" width="12" height="14" rx="5" fill="${skin}"/>
+        <ellipse cx="50" cy="49" rx="24" ry="23" fill="${skin}"/>
+        <ellipse cx="34" cy="56" rx="4.5" ry="2.4" fill="#fb7185" opacity="0.45"/>
+        <ellipse cx="66" cy="56" rx="4.5" ry="2.4" fill="#fb7185" opacity="0.45"/>
+        <ellipse cx="39" cy="49" rx="4.6" ry="5.6" fill="${eyes}"/>
+        <ellipse cx="61" cy="49" rx="4.6" ry="5.6" fill="${eyes}"/>
+        <circle cx="39" cy="50" r="2.2" fill="#0f172a"/>
+        <circle cx="61" cy="50" r="2.2" fill="#0f172a"/>
+        <circle cx="37.4" cy="46.8" r="1.7" fill="#ffffff"/>
+        <circle cx="59.4" cy="46.8" r="1.7" fill="#ffffff"/>
+        <circle cx="40.6" cy="52" r="0.9" fill="#ffffff"/>
+        <circle cx="62.6" cy="52" r="0.9" fill="#ffffff"/>
+        <path d="M45 60 Q50 64.5 55 60" fill="none" stroke="#9f1239" stroke-width="2" stroke-linecap="round"/>
+        ${hairFront}
+      </svg>`;
+    }
+
+    const AVATARS = [
+      { id: "sora", label: "Sora", color: "#0284c7", minStars: 0, svg: makeAnimeSvg({ bg: "#e0f2fe", accent: "#38bdf8", hair: "#38bdf8", hairShade: "#0369a1", skin: "#fde2d2", eyes: "#0284c7", outfit: "#0284c7", style: "spiky" }) },
+      { id: "hana", label: "Hana", color: "#db2777", minStars: 0, svg: makeAnimeSvg({ bg: "#fce7f3", accent: "#f472b6", hair: "#f472b6", hairShade: "#be185d", skin: "#fde2d2", eyes: "#db2777", outfit: "#ec4899", style: "long" }) },
+      { id: "ren", label: "Ren", color: "#dc2626", minStars: 0, svg: makeAnimeSvg({ bg: "#fee2e2", accent: "#f87171", hair: "#ef4444", hairShade: "#991b1b", skin: "#f9d6c1", eyes: "#b91c1c", outfit: "#dc2626", style: "spiky" }) },
+      { id: "yuna", label: "Yuna", color: "#7c3aed", minStars: 0, svg: makeAnimeSvg({ bg: "#f3e8ff", accent: "#c084fc", hair: "#a855f7", hairShade: "#6b21a8", skin: "#fde2d2", eyes: "#7c3aed", outfit: "#8b5cf6", style: "twintails" }) },
+      { id: "kai", label: "Kai", color: "#16a34a", minStars: 15, svg: makeAnimeSvg({ bg: "#dcfce7", accent: "#4ade80", hair: "#22c55e", hairShade: "#15803d", skin: "#f5cba7", eyes: "#15803d", outfit: "#16a34a", style: "spiky" }) },
+      { id: "hinata", label: "Hinata", color: "#d97706", minStars: 30, svg: makeAnimeSvg({ bg: "#fef9c3", accent: "#f59e0b", hair: "#facc15", hairShade: "#ca8a04", skin: "#fde2d2", eyes: "#b45309", outfit: "#f59e0b", style: "bob" }) },
+      { id: "mina", label: "Mina", color: "#0d9488", minStars: 50, svg: makeAnimeSvg({ bg: "#ccfbf1", accent: "#2dd4bf", hair: "#14b8a6", hairShade: "#0f766e", skin: "#fde2d2", eyes: "#0d9488", outfit: "#0d9488", style: "wavy" }) },
+      { id: "riku", label: "Riku", color: "#4338ca", minStars: 75, svg: makeAnimeSvg({ bg: "#e0e7ff", accent: "#818cf8", hair: "#4f46e5", hairShade: "#312e81", skin: "#f9d6c1", eyes: "#4338ca", outfit: "#3730a3", style: "long" }) }
+    ];
+
+    const ACCESSORIES = [
+      { id: "none", emoji: "", label: "None", minStars: 0 },
+      { id: "star", emoji: "🌟", label: "Star", minStars: 10 },
+      { id: "glasses", emoji: "🕶️", label: "Cool Shades", minStars: 25 },
+      { id: "grad", emoji: "🎓", label: "Scholar", minStars: 45 },
+      { id: "crown", emoji: "👑", label: "Royal Crown", minStars: 70 },
+      { id: "rocket", emoji: "🚀", label: "Jetpack", minStars: 100 }
+    ];
+
+    const THEME_COLORS = [
+      { id: "indigo-purple", hex: "#5b4bff" },
+      { id: "blue", hex: "#2563eb" },
+      { id: "pink", hex: "#db2777" },
+      { id: "red", hex: "#dc2626" },
+      { id: "purple", hex: "#7c3aed" },
+      { id: "green", hex: "#16a34a" },
+      { id: "amber", hex: "#d97706" },
+      { id: "teal", hex: "#0d9488" }
+    ];
+
+    function defaultState() {
       return {
         stars: 0,
         streak: 0,
         lastCompletedDate: null,
         history: {},
+        roundLog: [],
         customSources: [],
         disabledTopics: [],
         missedQuestions: [],
         topicStats: {},
-        soundEnabled: true
+        soundEnabled: true,
+        avatar: {
+          playerName: "Ayra",
+          avatarId: SUBJECT_CONFIG.defaultAvatar,
+          accessoryId: "none",
+          colorHex: SUBJECT_CONFIG.defaultColor
+        }
       };
+    }
+
+    function normalizeLoadedState(parsed) {
+      const base = defaultState();
+      if (!parsed || typeof parsed !== "object") return base;
+      const merged = {
+        ...base,
+        ...parsed,
+        history: parsed.history && typeof parsed.history === "object" ? parsed.history : {},
+        roundLog: Array.isArray(parsed.roundLog) ? parsed.roundLog : [],
+        customSources: Array.isArray(parsed.customSources) ? parsed.customSources : [],
+        disabledTopics: Array.isArray(parsed.disabledTopics) ? parsed.disabledTopics : [],
+        missedQuestions: Array.isArray(parsed.missedQuestions) ? parsed.missedQuestions : [],
+        topicStats: parsed.topicStats && typeof parsed.topicStats === "object" ? parsed.topicStats : {},
+        soundEnabled: typeof parsed.soundEnabled === "boolean" ? parsed.soundEnabled : true,
+        avatar: {
+          ...base.avatar,
+          ...(parsed.avatar && typeof parsed.avatar === "object" ? parsed.avatar : {})
+        }
+      };
+      if (!AVATARS.some((a) => a.id === merged.avatar.avatarId)) {
+        merged.avatar.avatarId = SUBJECT_CONFIG.defaultAvatar;
+      }
+      if (typeof merged.stars !== "number" || Number.isNaN(merged.stars)) merged.stars = 0;
+      if (typeof merged.streak !== "number" || Number.isNaN(merged.streak)) merged.streak = 0;
+      return merged;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(SUBJECT_CONFIG.storageKey);
+        if (raw) return normalizeLoadedState(JSON.parse(raw));
+
+        // Migrate from legacy English v1
+        if (SUBJECT_CONFIG.legacyEnglishKey) {
+          const legRaw = localStorage.getItem(SUBJECT_CONFIG.legacyEnglishKey);
+          if (legRaw) {
+            const leg = JSON.parse(legRaw);
+            const state = normalizeLoadedState(leg);
+            state.roundLog = Object.entries(state.history)
+              .sort((a, b) => b[0].localeCompare(a[0]))
+              .slice(0, 30)
+              .map(([date, r]) => ({ date, mode: "Daily Quest", score: r.correct, total: r.total, pct: r.pct }));
+            return state;
+          }
+        }
+
+        // Migrate from legacy Math v1 (3 keys)
+        if (SUBJECT_CONFIG.legacyMathKeys) {
+          const { progress: pKey, sources: sKey, avatar: aKey } = SUBJECT_CONFIG.legacyMathKeys;
+          const pRaw = localStorage.getItem(pKey);
+          const sRaw = localStorage.getItem(sKey);
+          const aRaw = localStorage.getItem(aKey);
+          if (pRaw || sRaw || aRaw) {
+            const state = defaultState();
+            if (pRaw) {
+              const p = JSON.parse(pRaw);
+              state.streak = typeof p.streak === "number" ? p.streak : 0;
+              state.lastCompletedDate = p.lastDate || null;
+              if (Array.isArray(p.history)) {
+                state.roundLog = p.history.map((h) => ({
+                  date: h.date,
+                  mode: h.mode || "Daily Quest",
+                  score: h.score,
+                  total: h.total,
+                  pct: h.percent
+                }));
+                for (const h of p.history) {
+                  if (h.date && (!h.mode || h.mode === "Daily Quest") && !state.history[h.date]) {
+                    state.history[h.date] = { pct: h.percent, correct: h.score, total: h.total };
+                  }
+                }
+              }
+            }
+            if (aRaw) {
+              const av = JSON.parse(aRaw);
+              if (typeof av.stars === "number") state.stars = av.stars;
+              state.avatar = {
+                playerName: av.playerName || "Ayra",
+                avatarId: av.avatarId || SUBJECT_CONFIG.defaultAvatar,
+                accessoryId: av.accessoryId || "none",
+                colorHex: av.colorHex || SUBJECT_CONFIG.defaultColor
+              };
+            }
+            if (sRaw) {
+              const cs = JSON.parse(sRaw);
+              if (Array.isArray(cs.questions) && cs.questions.length > 0) {
+                const name = (Array.isArray(cs.files) && cs.files.length > 0) ? cs.files.join(", ") : "Imported Math Source";
+                state.customSources.push({
+                  name,
+                  rawText: "",
+                  questions: cs.questions.map((q, idx) => normalizeQuestion(q, name, `mig_${idx}`)),
+                  addedAt: new Date().toLocaleDateString()
+                });
+              }
+            }
+            return normalizeLoadedState(state);
+          }
+        }
+      } catch (e) {}
+      return defaultState();
     }
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        localStorage.setItem(SUBJECT_CONFIG.storageKey, JSON.stringify(appState));
       } catch (e) {}
     }
 
+    function normalizeQuestion(q, fallbackCategory = "General", fallbackId = null) {
+      const options = Array.isArray(q.options) ? q.options.slice() : [];
+      let ansIdx = 0;
+      if (typeof q.answer === "number") {
+        ansIdx = q.answer;
+      } else if (typeof q.answer === "string") {
+        const found = options.indexOf(q.answer);
+        ansIdx = found >= 0 ? found : 0;
+      }
+      const cat = q.category || (typeof TOPIC_ID_TO_NAME !== "undefined" && q.topic && TOPIC_ID_TO_NAME[q.topic]) || fallbackCategory;
+      return {
+        id: q.id || fallbackId || ("q_" + Math.random().toString(36).slice(2, 10)),
+        category: cat,
+        prompt: q.prompt || q.q || "",
+        options,
+        answer: ansIdx,
+        hint: q.hint || "",
+        explanation: q.explanation || q.hint || `From ${cat}.`,
+        passage: q.passage || undefined,
+        svg: q.svg || undefined
+      };
+    }
+
     let appState = loadState();
-    let selectedCount = 22;
+    let selectedCount = SUBJECT_CONFIG.defaultCount || 20;
     let isUnlimitedMode = false;
+    let selectedFocusTopic = null; // null = All Active Topics
     let currentSession = [];
     let currentIndex = 0;
     let correctCount = 0;
+    let combo = 0;
     let sessionAnswers = [];
     let isDailyMode = true;
+    let sessionModeLabel = "Daily Quest";
+    let starsAllowed = true;
     let endlessTopicOrder = [];
     let endlessCursor = 0;
+    let externalQuestions = [];
+
+    function getLevelFromStars(stars) {
+      return Math.floor((stars || 0) / 20) + 1;
+    }
+
+    function setAvatarSpeech(text, anim = "") {
+      const speechEl = document.getElementById("avatarSpeech");
+      const badge = document.getElementById("avatarBadge");
+      if (speechEl) speechEl.textContent = text;
+      if (badge) {
+        badge.classList.remove("bounce", "wiggle");
+        if (anim) {
+          void badge.offsetWidth;
+          badge.classList.add(anim);
+        }
+      }
+    }
+
+    function renderAvatarUI() {
+      const av = appState.avatar || defaultState().avatar;
+      const avatar = AVATARS.find((a) => a.id === av.avatarId) || AVATARS[0];
+      const acc = ACCESSORIES.find((a) => a.id === av.accessoryId) || ACCESSORIES[0];
+      const stars = appState.stars || 0;
+      const level = getLevelFromStars(stars);
+      const colorHex = av.colorHex || SUBJECT_CONFIG.defaultColor;
+
+      document.documentElement.style.setProperty("--primary", colorHex);
+      document.getElementById("avatarFace").innerHTML = avatar.svg;
+      document.getElementById("avatarAccessory").textContent = acc.emoji;
+      document.getElementById("avatarBadge").style.borderColor = colorHex;
+      document.getElementById("avatarName").textContent = `${av.playerName || "Ayra"} • ${avatar.label}`;
+      document.getElementById("heroPlayerName").textContent = av.playerName || "Ayra";
+      document.getElementById("levelPill").textContent = `⭐ Level ${level} • ${stars} Stars`;
+      document.getElementById("playerNameInput").value = av.playerName || "Ayra";
+
+      document.getElementById("avatarGrid").innerHTML = AVATARS.map((a) => {
+        const unlocked = stars >= a.minStars;
+        const selected = av.avatarId === a.id;
+        return `
+          <button class="avatar-choice ${selected ? "selected" : ""} ${unlocked ? "" : "locked"}"
+                  type="button"
+                  style="${selected ? `border-color:${a.color};` : ""}"
+                  ${unlocked ? `data-avatar-id="${a.id}"` : "disabled"}
+                  title="${unlocked ? a.label : `Unlock at ${a.minStars} stars`}">
+            <span class="emoji">${unlocked ? a.svg : "🔒"}</span>
+            <span>${unlocked ? a.label : `${a.minStars}⭐`}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("accessoryGrid").innerHTML = ACCESSORIES.map((ac) => {
+        const unlocked = stars >= ac.minStars;
+        const selected = av.accessoryId === ac.id;
+        return `
+          <button class="avatar-choice ${selected ? "selected" : ""} ${unlocked ? "" : "locked"}"
+                  type="button"
+                  ${unlocked ? `data-acc-id="${ac.id}"` : "disabled"}
+                  title="${unlocked ? ac.label : `Unlock at ${ac.minStars} stars`}">
+            <span class="emoji">${unlocked ? (ac.emoji || "✨") : "🔒"}</span>
+            <span>${unlocked ? ac.label : `${ac.minStars}⭐`}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("colorDots").innerHTML = THEME_COLORS.map((c) => `
+        <button class="color-dot ${colorHex === c.hex ? "selected" : ""}"
+                type="button"
+                style="background:${c.hex}"
+                data-theme-color="${c.hex}"
+                aria-label="${c.id}"></button>
+      `).join("");
+
+      document.querySelectorAll("[data-avatar-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chosen = AVATARS.find((a) => a.id === btn.dataset.avatarId);
+          appState.avatar.avatarId = btn.dataset.avatarId;
+          if (chosen) appState.avatar.colorHex = chosen.color;
+          saveState();
+          renderAvatarUI();
+          setAvatarSpeech("Awesome new look! Let's crush today's quest!", "bounce");
+        });
+      });
+
+      document.querySelectorAll("[data-acc-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.avatar.accessoryId = btn.dataset.accId;
+          saveState();
+          renderAvatarUI();
+          setAvatarSpeech("Looking sharp! Ready to solve the next question!", "bounce");
+        });
+      });
+
+      document.querySelectorAll("[data-theme-color]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.avatar.colorHex = btn.dataset.themeColor;
+          saveState();
+          renderAvatarUI();
+        });
+      });
+    }
+
+    function awardStars(count) {
+      if (!count || count <= 0) return false;
+      const prevLevel = getLevelFromStars(appState.stars);
+      appState.stars = (appState.stars || 0) + count;
+      const newLevel = getLevelFromStars(appState.stars);
+      saveState();
+      updateHeader();
+      return newLevel > prevLevel;
+    }
 
     function getAllQuestions() {
-      const customQs = (appState.customSources || []).flatMap((s) => s.questions || []);
-      return [...QUESTION_BANK, ...customQs];
+      const builtIn = QUESTION_BANK.map((q, idx) => normalizeQuestion(q, "General", `bank_${idx}`));
+      const customQs = (appState.customSources || []).flatMap((s) =>
+        (s.questions || []).map((q, idx) => normalizeQuestion(q, s.name, `cust_${idx}`))
+      );
+      const extQs = (externalQuestions || []).map((q, idx) => normalizeQuestion(q, "Synced Source", `ext_${idx}`));
+      return [...builtIn, ...customQs, ...extQs];
     }
 
     function getAllTopics() {
       const builtIn = Object.keys(TOPIC_META);
       const custom = (appState.customSources || []).map((s) => s.name);
-      return Array.from(new Set([...builtIn, ...custom]));
+      const ext = Array.from(new Set((externalQuestions || []).map((q) => normalizeQuestion(q).category))).filter(Boolean);
+      return Array.from(new Set([...builtIn, ...custom, ...ext]));
     }
 
     function getActiveTopics() {
@@ -3345,8 +3990,19 @@
       };
     }
 
+    function generateUniqueQuestionForCategory(category, rand, seenPrompts) {
+      let candidate = generateQuestionForCategory(category, rand);
+      for (let attempt = 0; attempt < 12; attempt++) {
+        if (!seenPrompts.has(candidate.prompt)) break;
+        candidate = generateQuestionForCategory(category, rand);
+      }
+      seenPrompts.add(candidate.prompt);
+      return shuffleQuestionOptions(candidate, rand);
+    }
+
     function buildBalancedSet(count, seedStr, filterCategories = null) {
       const rand = seededRandom(seedStr);
+      if (typeof activeRng !== "undefined") activeRng = rand;
       const activeCats = filterCategories && filterCategories.length > 0 ? filterCategories : getActiveTopics();
       const allQs = getAllQuestions();
 
@@ -3374,7 +4030,7 @@
     }
 
     // =========================================================================
-    // UI ELEMENTS & RENDERING
+    // AUDIO, SPEECH & MISSED QUESTION TRACKING
     // =========================================================================
     const welcomeScreen = document.getElementById("welcomeScreen");
     const quizScreen = document.getElementById("quizScreen");
@@ -3410,9 +4066,7 @@
 
     function stopSpeech() {
       try {
-        if ("speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-        }
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       } catch (e) {}
     }
 
@@ -3440,9 +4094,11 @@
           id: q.id,
           category: q.category,
           passage: q.passage || undefined,
+          svg: q.svg || undefined,
           prompt: q.prompt,
           options: q.options,
           answer: q.answer,
+          hint: q.hint || "",
           explanation: q.explanation,
           missedCount: 1,
           lastMissed: getTodayKey()
@@ -3458,52 +4114,178 @@
       appState.missedQuestions = appState.missedQuestions.filter((m) => m.prompt !== q.prompt);
     }
 
+    // =========================================================================
+    // SCRATCHPAD CONTROLLER
+    // =========================================================================
+    let scratchPenColor = "#2563eb";
+    let scratchEraser = false;
+    let scratchDrawing = false;
+    let scratchInitialized = false;
+
+    function sizeScratchpadCanvas() {
+      const canvas = document.getElementById("scratchpad-canvas");
+      if (!canvas || !canvas.getContext) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const dpr = (typeof window !== "undefined" && window.devicePixelRatio) ? window.devicePixelRatio : 1;
+      const targetW = Math.round(rect.width * dpr);
+      const targetH = Math.round(rect.height * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+
+    function initScratchpad() {
+      if (scratchInitialized) return;
+      const canvas = document.getElementById("scratchpad-canvas");
+      if (!canvas || !canvas.getContext || !canvas.addEventListener) return;
+      scratchInitialized = true;
+      const ctx = canvas.getContext("2d");
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      };
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (!canvas.width || !canvas.height) sizeScratchpadCanvas();
+        scratchDrawing = true;
+        if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+        const pos = getPos(e);
+        ctx.beginPath();
+        if (scratchEraser) {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.arc(pos.x, pos.y, 9, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.fillStyle = scratchPenColor;
+          ctx.arc(pos.x, pos.y, 1.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!scratchDrawing) return;
+        const pos = getPos(e);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        if (scratchEraser) {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.lineWidth = 18;
+        } else {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = scratchPenColor;
+          ctx.lineWidth = 2.8;
+        }
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      });
+
+      const stopDraw = () => { scratchDrawing = false; };
+      canvas.addEventListener("pointerup", stopDraw);
+      canvas.addEventListener("pointercancel", stopDraw);
+    }
+
+    function clearScratchpad() {
+      const canvas = document.getElementById("scratchpad-canvas");
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+      }
+    }
+
+    // =========================================================================
+    // WELCOME, TOPIC FILTER & HEADER RENDERING
+    // =========================================================================
     function renderTopicGrid() {
       const grid = document.getElementById("topicGrid");
       grid.innerHTML = "";
       const allQs = getAllQuestions();
       const disabled = new Set(appState.disabledTopics || []);
 
+      if (selectedFocusTopic && disabled.has(selectedFocusTopic)) {
+        selectedFocusTopic = null;
+      }
+
+      document.getElementById("topicFilterLabel").textContent = selectedFocusTopic
+        ? `Focused Topic: ${selectedFocusTopic}`
+        : "Showing: All Active Topics (click any topic to focus)";
+      document.getElementById("selectAllTopicsBtn").classList.toggle("hidden", !selectedFocusTopic);
+
       for (const topic of getAllTopics()) {
         if (disabled.has(topic)) continue;
         const meta = TOPIC_META[topic];
         const count = allQs.filter((q) => q.category === topic).length;
-        const chip = document.createElement("div");
-        chip.className = "topic-chip";
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = `topic-chip ${selectedFocusTopic === topic ? "selected" : ""}`;
         chip.innerHTML = `
           <div class="icon">${meta ? meta.icon : "📝"}</div>
           <div>
             <strong>${escapeHtml(topic)}</strong>
-            <span>${meta ? escapeHtml(meta.desc) : `${count} questions from your added source (unlimited mix ready)`}</span>
+            <span>${meta ? escapeHtml(meta.desc) : `${count} questions from your added source`}</span>
           </div>
         `;
+        chip.addEventListener("click", () => {
+          selectedFocusTopic = selectedFocusTopic === topic ? null : topic;
+          renderTopicGrid();
+          updateStartButtonLabel();
+        });
         grid.appendChild(chip);
       }
     }
 
+    function updateStartButtonLabel() {
+      const btn = document.getElementById("startDailyBtn");
+      if (isUnlimitedMode) {
+        btn.textContent = selectedFocusTopic ? `Start Unlimited (${selectedFocusTopic}) →` : "Start Unlimited Quest →";
+      } else if (selectedFocusTopic) {
+        btn.textContent = `Practice ${selectedFocusTopic} →`;
+      } else {
+        btn.textContent = "Start Today's Quest →";
+      }
+    }
+
     function updateHeader() {
-      document.getElementById("todayLabel").textContent = getFormattedDate();
-      document.getElementById("streakCount").textContent = appState.streak;
-      document.getElementById("starCount").textContent = appState.stars;
+      document.getElementById("todayLabel").textContent = `${SUBJECT_CONFIG.subtitle} • ${getFormattedDate()}`;
+      document.getElementById("streakCount").textContent = appState.streak || 0;
+      document.getElementById("starCount").textContent = appState.stars || 0;
       document.getElementById("soundToggleBtn").textContent = appState.soundEnabled ? "🔔 Sound: On" : "🔕 Sound: Off";
 
       const missedCount = (appState.missedQuestions || []).length;
-      const reviewMissedBtn = document.getElementById("reviewMissedBtn");
       document.getElementById("missedCountBadge").textContent = missedCount;
-      reviewMissedBtn.classList.toggle("hidden", missedCount === 0);
+      document.getElementById("reviewMissedBtn").classList.toggle("hidden", missedCount === 0);
 
       const todayKey = getTodayKey();
       const todayRec = appState.history[todayKey];
       const banner = document.getElementById("dailyStatusBanner");
       if (todayRec) {
         banner.className = "daily-status-banner done";
-        banner.innerHTML = `<span>✅ <strong>Today's Quest Complete!</strong> You scored <strong>${todayRec.pct}%</strong> (${todayRec.correct}/${todayRec.total}).</span><span>Play Unlimited Mode or add new sources anytime!</span>`;
+        banner.innerHTML = `<span>✅ <strong>Today's Quest Complete!</strong> You scored <strong>${todayRec.pct}%</strong> (${todayRec.correct}/${todayRec.total}).</span><span>Play Unlimited Mode or Bonus Mix anytime!</span>`;
       } else {
         banner.className = "daily-status-banner ready";
-        banner.innerHTML = `<span>✨ <strong>Today's Quest is Ready!</strong> Choose any number of questions (or ♾️ Unlimited) across all ${getActiveTopics().length} topics!</span>`;
+        banner.innerHTML = `<span>✨ <strong>Today's Quest is Ready!</strong> Choose any number of questions (or ♾️ Unlimited) across ${getActiveTopics().length} topics!</span>`;
       }
+
+      renderAvatarUI();
       renderTopicGrid();
+      updateStartButtonLabel();
     }
+
+    // Set default active count button
+    document.querySelectorAll(".count-btn").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.count) === selectedCount);
+    });
 
     const customCountInput = document.getElementById("customCountInput");
     document.querySelectorAll(".count-btn").forEach((btn) => {
@@ -3518,6 +4300,7 @@
           isUnlimitedMode = false;
           selectedCount = Number(btn.dataset.count);
         }
+        updateStartButtonLabel();
       });
     });
 
@@ -3527,19 +4310,50 @@
         document.querySelectorAll(".count-btn").forEach((b) => b.classList.remove("active"));
         isUnlimitedMode = false;
         selectedCount = val;
+        updateStartButtonLabel();
       }
     });
 
-    function startQuiz(questions, daily, unlimited = false) {
+    document.getElementById("selectAllTopicsBtn").addEventListener("click", () => {
+      selectedFocusTopic = null;
+      renderTopicGrid();
+      updateStartButtonLabel();
+    });
+
+    document.getElementById("toggleAvatarBtn").addEventListener("click", () => {
+      document.getElementById("avatarStudio").classList.toggle("hidden");
+    });
+    document.getElementById("avatarBadge").addEventListener("click", () => {
+      document.getElementById("avatarStudio").classList.toggle("hidden");
+    });
+    document.getElementById("closeAvatarStudioBtn").addEventListener("click", () => {
+      document.getElementById("avatarStudio").classList.add("hidden");
+    });
+    document.getElementById("playerNameInput").addEventListener("input", (e) => {
+      appState.avatar.playerName = e.target.value.trimStart().slice(0, 20) || "Ayra";
+      saveState();
+      renderAvatarUI();
+    });
+
+    // =========================================================================
+    // QUIZ ENGINE
+    // =========================================================================
+    function startQuiz(questions, daily, unlimited = false, modeLabel = "Daily Quest") {
       isDailyMode = daily;
       isUnlimitedMode = unlimited;
+      sessionModeLabel = modeLabel;
       currentSession = questions;
       currentIndex = 0;
       correctCount = 0;
+      combo = 0;
       sessionAnswers = [];
 
+      const alreadyDoneDaily = Boolean(appState.history[getTodayKey()]);
+      starsAllowed = !isDailyMode || !alreadyDoneDaily;
+
       if (isUnlimitedMode) {
-        endlessTopicOrder = shuffleWithRand(getActiveTopics(), Math.random);
+        const topics = selectedFocusTopic ? [selectedFocusTopic] : getActiveTopics();
+        endlessTopicOrder = shuffleWithRand(topics, Math.random);
         endlessCursor = 0;
       }
 
@@ -3548,28 +4362,49 @@
       sourcesScreen.classList.add("hidden");
       historyScreen.classList.add("hidden");
       quizScreen.classList.remove("hidden");
+
       document.getElementById("quitQuizBtn").classList.toggle("hidden", isUnlimitedMode);
       document.getElementById("finishEarlyBtn").classList.toggle("hidden", !isUnlimitedMode);
+
+      const scratchBtn = document.getElementById("scratchBtn");
+      scratchBtn.classList.toggle("hidden", !SUBJECT_CONFIG.enableScratchpad);
+      scratchBtn.classList.remove("active");
+      document.getElementById("scratchpadWrap").classList.add("hidden");
+
+      setAvatarSpeech(
+        isDailyMode
+          ? (starsAllowed ? "Ready for today's Daily Quest! Let's earn some stars!" : "Replaying today's Daily Quest! Play Bonus Mix to earn more stars!")
+          : `${modeLabel}! Fresh questions coming right up!`,
+        "bounce"
+      );
+
       renderQuestion();
     }
 
     document.getElementById("startDailyBtn").addEventListener("click", () => {
+      const filterCats = selectedFocusTopic ? [selectedFocusTopic] : null;
       if (isUnlimitedMode) {
-        const qs = buildBalancedSet(getActiveTopics().length * 2, "unlimited-" + Date.now());
-        startQuiz(qs, false, true);
+        const topics = filterCats || getActiveTopics();
+        const qs = buildBalancedSet(topics.length * 2, "unlimited-" + Date.now(), filterCats);
+        startQuiz(qs, false, true, selectedFocusTopic ? `Unlimited (${selectedFocusTopic})` : "Unlimited Mode");
+      } else if (selectedFocusTopic) {
+        const qs = buildBalancedSet(selectedCount, "topic-" + getTodayKey() + "-" + selectedFocusTopic, filterCats);
+        startQuiz(qs, false, false, `Topic: ${selectedFocusTopic}`);
       } else {
         const qs = buildBalancedSet(selectedCount, "daily-" + getTodayKey());
-        startQuiz(qs, true, false);
+        startQuiz(qs, true, false, "Daily Quest");
       }
     });
 
     document.getElementById("bonusPracticeBtn").addEventListener("click", () => {
+      const filterCats = selectedFocusTopic ? [selectedFocusTopic] : null;
       if (isUnlimitedMode) {
-        const qs = buildBalancedSet(getActiveTopics().length * 2, "unlimited-" + Date.now());
-        startQuiz(qs, false, true);
+        const topics = filterCats || getActiveTopics();
+        const qs = buildBalancedSet(topics.length * 2, "unlimited-" + Date.now(), filterCats);
+        startQuiz(qs, false, true, "Unlimited Mix");
       } else {
-        const qs = buildBalancedSet(selectedCount, "bonus-" + Date.now());
-        startQuiz(qs, false, false);
+        const qs = buildBalancedSet(selectedCount, "bonus-" + Date.now(), filterCats);
+        startQuiz(qs, false, false, "Bonus Mix");
       }
     });
 
@@ -3579,14 +4414,16 @@
         const cat = endlessTopicOrder[endlessCursor % endlessTopicOrder.length];
         endlessCursor++;
         const seenPrompts = new Set(currentSession.map((item) => item.prompt));
+        if (typeof activeRng !== "undefined") activeRng = Math.random;
         currentSession.push(generateUniqueQuestionForCategory(cat, Math.random, seenPrompts));
       }
 
       const q = currentSession[currentIndex];
       const total = currentSession.length;
       document.getElementById("progressText").textContent = isUnlimitedMode
-        ? `Question ${currentIndex + 1} (♾️ Unlimited • All Topics)`
+        ? `Question ${currentIndex + 1} (♾️ Unlimited)`
         : `Question ${currentIndex + 1} of ${total}`;
+      document.getElementById("comboIndicator").textContent = combo >= 2 ? `🔥 ${combo} in a row!` : "";
       document.getElementById("liveScoreText").textContent = `Score: ${correctCount} / ${currentIndex}`;
       const progressPct = isUnlimitedMode ? 100 : Math.round((currentIndex / total) * 100);
       document.getElementById("progressFill").style.width = `${progressPct}%`;
@@ -3602,7 +4439,24 @@
         passageBox.classList.add("hidden");
       }
 
+      const diagramBox = document.getElementById("diagramBox");
+      if (q.svg) {
+        diagramBox.innerHTML = q.svg;
+        diagramBox.classList.remove("hidden");
+      } else {
+        diagramBox.innerHTML = "";
+        diagramBox.classList.add("hidden");
+      }
+
       document.getElementById("questionText").textContent = q.prompt;
+
+      const hintBtn = document.getElementById("hintBtn");
+      const hintBox = document.getElementById("hintBox");
+      hintBox.classList.add("hidden");
+      hintBox.textContent = "";
+      hintBtn.classList.toggle("hidden", !q.hint);
+
+      if (SUBJECT_CONFIG.enableScratchpad) clearScratchpad();
 
       const optionsList = document.getElementById("optionsList");
       optionsList.innerHTML = "";
@@ -3634,24 +4488,34 @@
       buttons.forEach((b) => (b.disabled = true));
 
       const isCorrect = chosenIdx === q.answer;
+      const name = (appState.avatar && appState.avatar.playerName) || "Ayra";
       if (isCorrect) {
         correctCount++;
+        combo++;
         buttons[chosenIdx].classList.add("correct");
         clearMissedQuestion(q);
+        const leveledUp = starsAllowed ? awardStars(1) : false;
+        if (leveledUp) {
+          setAvatarSpeech("🎉 LEVEL UP! You unlocked a new level! Check the Avatar Studio!", "bounce");
+        } else if (combo >= 3) {
+          setAvatarSpeech(`🔥 ${combo} in a row!${starsAllowed ? " +1 Star!" : ""} You're unstoppable!`, "bounce");
+        } else {
+          setAvatarSpeech(["Woohoo! 🎯", "Nailed it! ⭐", "Spot on! Keep going! 🌟"][Math.floor(Math.random() * 3)], "bounce");
+        }
       } else {
+        combo = 0;
         buttons[chosenIdx].classList.add("wrong");
-        buttons[q.answer].classList.add("correct");
+        if (buttons[q.answer]) buttons[q.answer].classList.add("correct");
         recordMissedQuestion(q);
+        setAvatarSpeech("Almost! Check the explanation below—you've got this! 💛", "wiggle");
       }
+
       playSound(isCorrect);
       saveState();
 
-      sessionAnswers.push({
-        question: q,
-        chosenIdx,
-        isCorrect
-      });
+      sessionAnswers.push({ question: q, chosenIdx, isCorrect });
 
+      document.getElementById("comboIndicator").textContent = combo >= 2 ? `🔥 ${combo} in a row!` : "";
       document.getElementById("liveScoreText").textContent = `Score: ${correctCount} / ${currentIndex + 1}`;
       if (!isUnlimitedMode) {
         const pctNow = Math.round(((currentIndex + 1) / currentSession.length) * 100);
@@ -3661,16 +4525,55 @@
 
       const fb = document.getElementById("feedbackBox");
       fb.classList.remove("hidden");
+      const expl = q.explanation || q.hint || "Keep practicing!";
       if (isCorrect) {
         fb.className = "feedback-box correct";
-        fb.innerHTML = `<strong>Nice job, Ayra! 🎉</strong> ${escapeHtml(q.explanation)}`;
+        fb.innerHTML = `<strong>Nice job, ${escapeHtml(name)}! 🎉</strong> ${escapeHtml(expl)}`;
       } else {
         fb.className = "feedback-box wrong";
-        fb.innerHTML = `<strong>Good try! 💡</strong> ${escapeHtml(q.explanation)}`;
+        fb.innerHTML = `<strong>Good try! 💡</strong> ${escapeHtml(expl)}`;
       }
 
       document.getElementById("nextBtn").classList.remove("hidden");
     }
+
+    document.getElementById("hintBtn").addEventListener("click", () => {
+      const q = currentSession[currentIndex];
+      if (!q || !q.hint) return;
+      const box = document.getElementById("hintBox");
+      box.textContent = `💡 Hint: ${q.hint}`;
+      box.classList.remove("hidden");
+      setAvatarSpeech("Good thinking! Check the hint and take your time.", "bounce");
+    });
+
+    document.getElementById("scratchBtn").addEventListener("click", () => {
+      const wrap = document.getElementById("scratchpadWrap");
+      const btn = document.getElementById("scratchBtn");
+      const opening = wrap.classList.contains("hidden");
+      wrap.classList.toggle("hidden", !opening);
+      btn.classList.toggle("active", opening);
+      if (opening) {
+        initScratchpad();
+        sizeScratchpadCanvas();
+      }
+    });
+
+    document.querySelectorAll("[data-pen]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        scratchPenColor = btn.dataset.pen;
+        scratchEraser = false;
+        document.getElementById("eraserBtn").style.background = "";
+        document.querySelectorAll("[data-pen]").forEach((d) => d.classList.remove("selected"));
+        btn.classList.add("selected");
+      });
+    });
+
+    document.getElementById("eraserBtn").addEventListener("click", () => {
+      scratchEraser = !scratchEraser;
+      document.getElementById("eraserBtn").style.background = scratchEraser ? "#fde68a" : "";
+    });
+
+    document.getElementById("clearScratchBtn").addEventListener("click", clearScratchpad);
 
     document.getElementById("nextBtn").addEventListener("click", () => {
       currentIndex++;
@@ -3695,6 +4598,7 @@
       if (sessionAnswers.length === 0) {
         quizScreen.classList.add("hidden");
         welcomeScreen.classList.remove("hidden");
+        updateHeader();
         return;
       }
       showResults();
@@ -3706,16 +4610,17 @@
       updateHeader();
     });
 
-    document.getElementById("readAloudBtn").addEventListener("click", () => {
-      speakCurrentQuestion();
-    });
+    document.getElementById("readAloudBtn").addEventListener("click", speakCurrentQuestion);
 
     document.getElementById("reviewMissedBtn").addEventListener("click", () => {
-      const missed = (appState.missedQuestions || []).map((q) => shuffleQuestionOptions(q, Math.random));
+      const missed = (appState.missedQuestions || []).map((q) => shuffleQuestionOptions(normalizeQuestion(q), Math.random));
       if (missed.length === 0) return;
-      startQuiz(shuffleWithRand(missed, Math.random), false, false);
+      startQuiz(shuffleWithRand(missed, Math.random), false, false, "Missed Review");
     });
 
+    // =========================================================================
+    // PROGRESS & HISTORY + BACKUP/RESTORE
+    // =========================================================================
     function renderHistoryScreen() {
       const summaryGrid = document.getElementById("historySummaryGrid");
       const masteryGrid = document.getElementById("topicMasteryGrid");
@@ -3750,17 +4655,21 @@
           });
       }
 
+      const rounds = (appState.roundLog && appState.roundLog.length > 0)
+        ? appState.roundLog
+        : historyEntries.map(([date, r]) => ({ date, mode: "Daily Quest", score: r.correct, total: r.total, pct: r.pct }));
+
       historyList.innerHTML = "";
-      if (historyEntries.length === 0) {
-        historyList.innerHTML = `<div class="hint-text">No daily quests completed yet. Start Today's Quest to begin your log!</div>`;
+      if (rounds.length === 0) {
+        historyList.innerHTML = `<div class="hint-text">No rounds completed yet. Start Today's Quest to begin your log!</div>`;
       } else {
-        historyEntries.slice(0, 30).forEach(([dateKey, rec]) => {
+        rounds.slice(0, 30).forEach((rec) => {
           const card = document.createElement("div");
           card.className = "source-card";
           card.innerHTML = `
             <div>
-              <strong>📅 ${escapeHtml(dateKey)}</strong>
-              <div class="hint-text" style="margin-top:2px;">${rec.correct} out of ${rec.total} correct</div>
+              <strong>📅 ${escapeHtml(rec.date)} • ${escapeHtml(rec.mode || "Quest")}</strong>
+              <div class="hint-text" style="margin-top:2px;">${rec.score} out of ${rec.total} correct</div>
             </div>
             <span class="tag-pill" style="background:${rec.pct > 90 ? "var(--success-soft)" : "var(--primary-soft)"};color:${rec.pct > 90 ? "var(--success)" : "var(--primary)"};">${rec.pct}%</span>
           `;
@@ -3790,7 +4699,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `ayra_english_quest_backup_${getTodayKey()}.json`;
+      a.download = `${SUBJECT_CONFIG.backupPrefix}_${getTodayKey()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       const statusMsg = document.getElementById("historyStatusMsg");
@@ -3809,17 +4718,7 @@
           if (!parsed || typeof parsed !== "object" || typeof parsed.stars !== "number" || typeof parsed.history !== "object") {
             throw new Error("Invalid backup file format.");
           }
-          appState = {
-            stars: parsed.stars || 0,
-            streak: parsed.streak || 0,
-            lastCompletedDate: parsed.lastCompletedDate || null,
-            history: parsed.history || {},
-            customSources: Array.isArray(parsed.customSources) ? parsed.customSources : [],
-            disabledTopics: Array.isArray(parsed.disabledTopics) ? parsed.disabledTopics : [],
-            missedQuestions: Array.isArray(parsed.missedQuestions) ? parsed.missedQuestions : [],
-            topicStats: parsed.topicStats && typeof parsed.topicStats === "object" ? parsed.topicStats : {},
-            soundEnabled: typeof parsed.soundEnabled === "boolean" ? parsed.soundEnabled : true
-          };
+          appState = normalizeLoadedState(parsed);
           saveState();
           updateHeader();
           renderHistoryScreen();
@@ -3845,6 +4744,7 @@
         streak: 0,
         lastCompletedDate: null,
         history: {},
+        roundLog: [],
         missedQuestions: [],
         topicStats: {}
       };
@@ -3856,10 +4756,9 @@
       statusMsg.textContent = "Progress has been reset.";
     });
 
-    document.getElementById("printResultsBtn").addEventListener("click", () => {
-      window.print();
-    });
+    document.getElementById("printResultsBtn").addEventListener("click", () => window.print());
 
+    // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
       if (quizScreen.classList.contains("hidden")) return;
       const tag = (e.target && e.target.tagName) || "";
@@ -3876,13 +4775,19 @@
         }
         return;
       }
-
       if (key === "r") {
         e.preventDefault();
         speakCurrentQuestion();
         return;
       }
-
+      if (key === "h") {
+        const hintBtn = document.getElementById("hintBtn");
+        if (!hintBtn.classList.contains("hidden")) {
+          e.preventDefault();
+          hintBtn.click();
+        }
+        return;
+      }
       if (key === "enter" || key === " ") {
         const nextBtn = document.getElementById("nextBtn");
         if (!nextBtn.classList.contains("hidden")) {
@@ -3893,8 +4798,21 @@
     });
 
     // =========================================================================
-    // SOURCES & GENERATOR SCREEN LOGIC
+    // SOURCES & EXTERNAL questions.json LOADER
     // =========================================================================
+    async function loadExternalQuestions() {
+      if (typeof fetch !== "function" || (typeof location !== "undefined" && location.protocol === "file:")) return;
+      try {
+        const res = await fetch(`./questions.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          externalQuestions = data.filter((item) => item && (item.prompt || item.q) && Array.isArray(item.options));
+          updateHeader();
+        }
+      } catch (e) {}
+    }
+
     function renderSourcesList() {
       const list = document.getElementById("sourcesList");
       list.innerHTML = "";
@@ -3908,12 +4826,12 @@
         card.className = "source-card";
         card.innerHTML = `
           <div>
-            <strong>${TOPIC_META[topic].icon} ${topic}</strong>
+            <strong>${TOPIC_META[topic].icon} ${escapeHtml(topic)}</strong>
             <span class="tag-pill">${count} bank + unlimited procedural</span>
-            <div class="hint-text" style="margin-top: 2px;">${TOPIC_META[topic].desc}</div>
+            <div class="hint-text" style="margin-top: 2px;">${escapeHtml(TOPIC_META[topic].desc)}</div>
           </div>
           <label style="font-weight: 700; font-size: 0.85rem; cursor: pointer;">
-            <input type="checkbox" ${isEnabled ? "checked" : ""} data-toggle-topic="${topic}" /> Include
+            <input type="checkbox" ${isEnabled ? "checked" : ""} data-toggle-topic="${escapeHtml(topic)}" /> Include
           </label>
         `;
         list.appendChild(card);
@@ -4006,7 +4924,7 @@
       const generated = generateQuestionsFromText(topicName, rawText, 40, Math.random);
       if (generated.length === 0) {
         statusMsg.style.color = "var(--error)";
-        statusMsg.textContent = "Could not extract questions. Try 'Term: Definition' lines or longer sentences.";
+        statusMsg.textContent = "Could not extract questions from this text. Check the format tips above.";
         return;
       }
 
@@ -4040,7 +4958,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "ayra_english_custom_sources.json";
+      a.download = SUBJECT_CONFIG.sourcesExportName;
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -4053,21 +4971,18 @@
       reader.onload = () => {
         try {
           const imported = JSON.parse(reader.result);
-          if (!Array.isArray(imported)) {
-            throw new Error("Expected a JSON array of sources.");
-          }
+          if (!Array.isArray(imported)) throw new Error("Expected a JSON array of sources.");
           const valid = imported.filter((s) => s && typeof s.name === "string" && Array.isArray(s.questions));
-          if (valid.length === 0) {
-            throw new Error("No valid sources found in JSON file.");
-          }
+          if (valid.length === 0) throw new Error("No valid sources found in JSON file.");
           if (!appState.customSources) appState.customSources = [];
           for (const src of valid) {
+            const normQs = src.questions.map((q, idx) => normalizeQuestion(q, src.name, `imp_${idx}`));
             const existing = appState.customSources.find((s) => s.name.toLowerCase() === src.name.toLowerCase());
             if (existing) {
-              existing.questions = existing.questions.concat(src.questions);
+              existing.questions = existing.questions.concat(normQs);
               if (src.rawText) existing.rawText = (existing.rawText || "") + "\n" + src.rawText;
             } else {
-              appState.customSources.push(src);
+              appState.customSources.push({ ...src, questions: normQs });
             }
           }
           saveState();
@@ -4086,14 +5001,8 @@
     });
 
     // =========================================================================
-    // RESULTS, >90% PRAISE & <90% ENCOURAGEMENT
+    // RESULTS, >90% CONFETTI & ENCOURAGEMENT
     // =========================================================================
-    const PRAISE_MESSAGES = [
-      "Way to go, Ayra! Scoring over 90% shows how sharp, focused, and hardworking you are. Your brain is growing stronger every single day!",
-      "Superstar work, Ayra! You crushed today's English quest with over 90%! Keep shining and reading with that awesome curiosity!",
-      "Incredible job, Ayra! Over 90% is something to be super proud of. You really know your roots, grammar, and reading details!"
-    ];
-
     function showResults() {
       quizScreen.classList.add("hidden");
       resultsScreen.classList.remove("hidden");
@@ -4101,14 +5010,15 @@
       const total = sessionAnswers.length;
       const pct = Math.round((correctCount / total) * 100);
       const isOver90 = pct > 90;
+      const name = (appState.avatar && appState.avatar.playerName) || "Ayra";
 
       const todayKey = getTodayKey();
       const alreadyCompletedDaily = Boolean(appState.history[todayKey]);
-      let earnedStars = 0;
+      let bonusStars = 0;
 
-      if (total >= 5 && (!isDailyMode || !alreadyCompletedDaily)) {
-        earnedStars = isOver90 ? 5 : pct >= 75 ? 3 : 2;
-        appState.stars += earnedStars;
+      if (total >= 5 && starsAllowed) {
+        bonusStars = isOver90 ? 5 : pct >= 75 ? 3 : 2;
+        appState.stars = (appState.stars || 0) + bonusStars;
       }
 
       if (isDailyMode && !alreadyCompletedDaily) {
@@ -4116,17 +5026,21 @@
           const yesterday = new Date();
           yesterday.setDate(yesterday.getDate() - 1);
           const yKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, "0")}-${String(yesterday.getDate()).padStart(2, "0")}`;
-          if (appState.lastCompletedDate === yKey) {
-            appState.streak += 1;
-          } else {
-            appState.streak = 1;
-          }
+          appState.streak = appState.lastCompletedDate === yKey ? (appState.streak || 0) + 1 : 1;
           appState.lastCompletedDate = todayKey;
         }
         appState.history[todayKey] = { pct, correct: correctCount, total };
       }
-      saveState();
-      updateHeader();
+
+      if (!appState.roundLog) appState.roundLog = [];
+      appState.roundLog.unshift({
+        date: todayKey,
+        mode: sessionModeLabel,
+        score: correctCount,
+        total,
+        pct
+      });
+      appState.roundLog = appState.roundLog.slice(0, 40);
 
       const catStats = {};
       if (!appState.topicStats) appState.topicStats = {};
@@ -4141,6 +5055,7 @@
         if (item.isCorrect) appState.topicStats[c].right++;
       }
       saveState();
+      updateHeader();
 
       const weakCats = Object.entries(catStats)
         .filter(([, s]) => s.right < s.total)
@@ -4155,27 +5070,29 @@
       const msg = document.getElementById("resultMessage");
 
       scoreBig.textContent = `${pct}%`;
-      const starNote = earnedStars > 0
-        ? `+${earnedStars} ⭐ earned`
+      const starNote = bonusStars > 0
+        ? `+${bonusStars} ⭐ bonus`
         : total < 5
-          ? "Answer 5+ questions to earn stars"
-          : "Daily Quest replay (stars already earned today)";
+          ? "Answer 5+ questions for bonus stars"
+          : "Daily Quest replay";
       fraction.textContent = `${correctCount} out of ${total} correct • ${starNote}`;
 
       if (isOver90) {
         banner.className = "result-banner great";
         emoji.textContent = "🏆";
-        headline.textContent = "Amazing Work, Ayra!";
-        msg.textContent = PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
+        headline.textContent = `Amazing Work, ${name}!`;
+        msg.textContent = SUBJECT_CONFIG.praiseMessages[Math.floor(Math.random() * SUBJECT_CONFIG.praiseMessages.length)];
         launchConfetti();
+        setAvatarSpeech(`🏆 Amazing! ${pct}%!${bonusStars > 0 ? ` +${bonusStars} bonus stars!` : ""}`, "bounce");
       } else {
         banner.className = "result-banner improve";
         emoji.textContent = "🌱";
-        headline.textContent = "Great Effort, Ayra — Keep Growing!";
+        headline.textContent = `Great Effort, ${name} — Keep Growing!`;
         const focusText = weakCats.length
           ? `Next time, take a quick extra look at ${weakCats.slice(0, 2).join(" and ")} — reviewing the tricky ones below will help you jump past 90% in no time!`
           : "You're right on track — review the questions below and you'll breeze past 90% next time!";
-        msg.textContent = `You worked hard today and earned ${earnedStars} stars! Remember, mistakes are just clues that help your brain level up. ${focusText}`;
+        msg.textContent = `You worked hard today! Remember, mistakes are just clues that help your brain level up. ${focusText}`;
+        setAvatarSpeech(`💛 Round complete! Let's review together.`, "bounce");
       }
 
       const breakdownGrid = document.getElementById("breakdownGrid");
@@ -4200,16 +5117,18 @@
           item.className = "review-item";
           item.innerHTML = `
             <div class="q">${escapeHtml(m.question.prompt)}</div>
+            ${m.question.passage ? `<div class="passage-box" style="margin:8px 0;">${escapeHtml(m.question.passage)}</div>` : ""}
+            ${m.question.svg ? `<div class="diagram-box" style="margin:8px 0;">${m.question.svg}</div>` : ""}
             <div class="ans-row" style="color: var(--error);">Your answer: ${escapeHtml(m.question.options[m.chosenIdx])}</div>
             <div class="ans-row" style="color: var(--success); font-weight: 700;">Correct answer: ${escapeHtml(m.question.options[m.question.answer])}</div>
-            <div class="ans-row" style="color: var(--muted); margin-top: 4px;">💡 ${escapeHtml(m.question.explanation)}</div>
+            <div class="ans-row" style="color: var(--muted); margin-top: 4px;">💡 ${escapeHtml(m.question.explanation || m.question.hint || "")}</div>
           `;
           reviewList.appendChild(item);
         });
         practiceMissedBtn.classList.remove("hidden");
         practiceMissedBtn.onclick = () => {
-          const qs = buildBalancedSet(20, "weak-" + Date.now(), weakCats);
-          startQuiz(qs, false, false);
+          const qs = buildBalancedSet(Math.min(20, Math.max(10, missed.length * 2)), "weak-" + Date.now(), weakCats);
+          startQuiz(qs, false, false, "Weak Topics Practice");
         };
       } else {
         reviewSection.classList.add("hidden");
@@ -4267,6 +5186,7 @@
     }
 
     updateHeader();
+    loadExternalQuestions();
   </script>
 </body>
 </html>

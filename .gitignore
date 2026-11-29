@@ -1,0 +1,14 @@
+# Keep Ayra's private worksheet scans & local secrets out of GitHub
+*.pdf
+*.PDF
+*.jpg
+*.JPG
+*.jpeg
+*.JPEG
+*.png
+*.PNG
+.env
+.processed_files.json
+watch_and_sync.py
+__pycache__/
+.DS_Store
