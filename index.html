@@ -915,6 +915,18 @@
       z-index: 999;
     }
 
+    html:fullscreen,
+    html:-webkit-full-screen {
+      background: linear-gradient(160deg, #eef2ff 0%, #fdf4ff 50%, #f0fdf4 100%);
+      overflow-y: auto;
+    }
+
+    html:fullscreen .app-shell,
+    html:-webkit-full-screen .app-shell,
+    body.expanded-mode .app-shell {
+      max-width: 1120px;
+    }
+
     @media (max-width: 600px) {
       .card { padding: 20px 16px; }
       .question-text { font-size: 1.08rem; }
@@ -922,7 +934,7 @@
 
     @media print {
       body { background: #fff; padding: 0; }
-      .topbar, .avatar-strip, .avatar-studio, .review-actions, .quiz-footer, #confettiCanvas, #soundToggleBtn {
+      .topbar, .avatar-strip, .avatar-studio, .review-actions, .quiz-footer, #confettiCanvas, #soundToggleBtn, #fullscreenToggleBtn {
         display: none !important;
       }
       .card { box-shadow: none; border: none; padding: 0; }
@@ -946,6 +958,7 @@
         <div class="pill" title="Daily Streak">🔥 <span id="streakCount">0</span> day streak</div>
         <div class="pill" title="Total Stars Earned">⭐ <span id="starCount">0</span> stars</div>
         <button id="soundToggleBtn" class="pill" type="button" style="cursor: pointer; font-family: inherit;" title="Toggle sound effects">🔔 Sound: On</button>
+        <button id="fullscreenToggleBtn" class="pill" type="button" style="cursor: pointer; font-family: inherit;" title="Toggle fullscreen">⛶ Fullscreen</button>
       </div>
     </header>
 
@@ -4716,6 +4729,77 @@
       saveState();
       updateHeader();
     });
+
+    const fullscreenToggleBtn = document.getElementById("fullscreenToggleBtn");
+
+    function getFullscreenElement() {
+      return document.fullscreenElement || document.webkitFullscreenElement || null;
+    }
+
+    function canUseNativeFullscreen() {
+      const root = document.documentElement;
+      return Boolean(
+        (document.fullscreenEnabled || document.webkitFullscreenEnabled || document.fullscreenEnabled === undefined) &&
+        (root.requestFullscreen || root.webkitRequestFullscreen)
+      );
+    }
+
+    function updateFullscreenBtn() {
+      if (!fullscreenToggleBtn) return;
+      const isFs = Boolean(getFullscreenElement());
+      const isExpanded = document.body.classList.contains("expanded-mode");
+      if (isFs) {
+        fullscreenToggleBtn.textContent = "⛶ Exit Fullscreen";
+        fullscreenToggleBtn.setAttribute("aria-pressed", "true");
+      } else if (isExpanded) {
+        fullscreenToggleBtn.textContent = "⛶ Exit Wide";
+        fullscreenToggleBtn.setAttribute("aria-pressed", "true");
+      } else {
+        fullscreenToggleBtn.textContent = "⛶ Fullscreen";
+        fullscreenToggleBtn.setAttribute("aria-pressed", "false");
+      }
+    }
+
+    if (fullscreenToggleBtn) {
+      fullscreenToggleBtn.addEventListener("click", async () => {
+        const fsEl = getFullscreenElement();
+        if (fsEl) {
+          try {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+          } catch (_) {}
+          updateFullscreenBtn();
+          return;
+        }
+
+        if (canUseNativeFullscreen()) {
+          const root = document.documentElement;
+          try {
+            if (root.requestFullscreen) {
+              await root.requestFullscreen();
+              document.body.classList.remove("expanded-mode");
+              updateFullscreenBtn();
+              return;
+            }
+            if (root.webkitRequestFullscreen) {
+              root.webkitRequestFullscreen();
+              document.body.classList.remove("expanded-mode");
+              updateFullscreenBtn();
+              return;
+            }
+          } catch (_) {
+            // Fall back to expanded-mode below if native fullscreen is blocked
+          }
+        }
+
+        document.body.classList.toggle("expanded-mode");
+        updateFullscreenBtn();
+      });
+
+      document.addEventListener("fullscreenchange", updateFullscreenBtn);
+      document.addEventListener("webkitfullscreenchange", updateFullscreenBtn);
+      updateFullscreenBtn();
+    }
 
     document.getElementById("readAloudBtn").addEventListener("click", speakCurrentQuestion);
 
