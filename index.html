@@ -1629,6 +1629,36 @@
     let activeSubject = (paramSubj === "english" || paramSubj === "math") ? paramSubj : "english";
     const SUBJECT_CONFIG = { ...SUBJECT_CONFIGS[activeSubject] };
 
+    let TOPIC_META = {};
+    let TOPIC_ID_TO_NAME = {};
+    let QUESTION_BANK = [];
+    let generateQuestionForCategory = () => null;
+    let generateQuestionsFromText = () => [];
+
+    function pickRandom(arr, rand) { return arr[Math.floor(rand() * arr.length)]; }
+    function shuffleWithRand(arr, rand) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function shuffleQuestionOptions(q, rand = Math.random) {
+      if (!Array.isArray(q.options) || q.options.length <= 1) return { ...q };
+      const correctText = q.options[q.answer];
+      const shuffled = shuffleWithRand(q.options, rand);
+      return { ...q, options: shuffled, answer: shuffled.indexOf(correctText) };
+    }
+
     const ENGLISH_MODULE = (() => {
     const QUESTION_BANK = [
       // --- GREEK & LATIN ROOTS: UNIT 1 (hydr, aqu, mar) ---
@@ -5261,11 +5291,11 @@
       math: MATH_MODULE
     };
 
-    let TOPIC_META = SUBJECT_MODULES[activeSubject].TOPIC_META;
-    let TOPIC_ID_TO_NAME = SUBJECT_MODULES[activeSubject].TOPIC_ID_TO_NAME || {};
-    let QUESTION_BANK = SUBJECT_MODULES[activeSubject].QUESTION_BANK;
-    let generateQuestionForCategory = SUBJECT_MODULES[activeSubject].generateQuestionForCategory;
-    let generateQuestionsFromText = SUBJECT_MODULES[activeSubject].generateQuestionsFromText;
+    TOPIC_META = SUBJECT_MODULES[activeSubject].TOPIC_META;
+    TOPIC_ID_TO_NAME = SUBJECT_MODULES[activeSubject].TOPIC_ID_TO_NAME || {};
+    QUESTION_BANK = SUBJECT_MODULES[activeSubject].QUESTION_BANK;
+    generateQuestionForCategory = SUBJECT_MODULES[activeSubject].generateQuestionForCategory;
+    generateQuestionsFromText = SUBJECT_MODULES[activeSubject].generateQuestionsFromText;
 
     function makeAnimeSvg({ bg, accent, hair, hairShade, skin, eyes, outfit, style }) {
       const hairBack = {
