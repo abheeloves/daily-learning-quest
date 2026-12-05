@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ayra's Daily English Quest</title>
+  <title>Daily English Quest</title>
+  <meta name="description" content="Fun, interactive 4th-grade English practice: grammar, Greek & Latin roots, vocabulary, and reading comprehension." />
+  <meta name="theme-color" content="#5b4bff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="English Quest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Daily English Quest" />
+  <meta property="og:description" content="Fun, interactive 4th-grade English practice with streaks, stars, avatars, and unlimited questions!" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%235b4bff'/%3E%3Ctext x='64' y='84' font-size='72' text-anchor='middle'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <style>
     :root {
       --bg: #f6f8ff;
@@ -927,6 +936,107 @@
       max-width: 1120px;
     }
 
+    .nav-app-pill {
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .nav-app-pill:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .avatar-strip-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .parent-tools-bar {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .quest-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1200;
+    }
+    .quest-modal-backdrop.hidden {
+      display: none;
+    }
+    .quest-modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+      border: 1px solid var(--border);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .quest-modal h2, .quest-modal h3 {
+      margin: 0 0 6px;
+    }
+    .profile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+    .profile-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+    .profile-row.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .profile-row-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .profile-row-name {
+      font-weight: 800;
+      font-size: 0.96rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .profile-row-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .profile-row-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
     @media (max-width: 600px) {
       .card { padding: 20px 16px; }
       .question-text { font-size: 1.08rem; }
@@ -934,7 +1044,7 @@
 
     @media print {
       body { background: #fff; padding: 0; }
-      .topbar, .avatar-strip, .avatar-studio, .review-actions, .quiz-footer, #confettiCanvas, #soundToggleBtn, #fullscreenToggleBtn {
+      .topbar, .avatar-strip, .avatar-studio, .review-actions, .quiz-footer, #confettiCanvas, #soundToggleBtn, #fullscreenToggleBtn, .parent-tools-bar, .quest-modal-backdrop, .nav-app-pill {
         display: none !important;
       }
       .card { box-shadow: none; border: none; padding: 0; }
@@ -950,13 +1060,14 @@
       <div class="brand">
         <div class="brand-badge">📚</div>
         <div>
-          <h1>Ayra's Daily English Quest</h1>
+          <h1 id="appTitle">Daily English Quest</h1>
           <p id="todayLabel">4th Grade Grammar, Roots &amp; Reading</p>
         </div>
       </div>
       <div class="stats-row">
         <div class="pill" title="Daily Streak">🔥 <span id="streakCount">0</span> day streak</div>
         <div class="pill" title="Total Stars Earned">⭐ <span id="starCount">0</span> stars</div>
+        <a class="pill nav-app-pill" href="https://abheeloves.github.io/kid-math-quest/" title="Switch to Daily Math Quest">🧮 Math Quest</a>
         <button id="soundToggleBtn" class="pill" type="button" style="cursor: pointer; font-family: inherit;" title="Toggle sound effects">🔔 Sound: On</button>
         <button id="fullscreenToggleBtn" class="pill" type="button" style="cursor: pointer; font-family: inherit;" title="Toggle fullscreen">⛶ Fullscreen</button>
       </div>
@@ -970,12 +1081,15 @@
       </div>
       <div class="avatar-info">
         <div class="avatar-top">
-          <span class="avatar-name" id="avatarName">Ayra • Hana</span>
+          <span class="avatar-name" id="avatarName">Explorer • Hana</span>
           <span class="level-pill" id="levelPill">⭐ Level 1 • 0 Stars</span>
         </div>
         <div class="speech-bubble" id="avatarSpeech">Ready for today's Quest! Let's earn some stars!</div>
       </div>
-      <button id="toggleAvatarBtn" class="customize-btn" type="button">🎨 Avatars</button>
+      <div class="avatar-strip-actions">
+        <button id="toggleAvatarBtn" class="customize-btn" type="button">🎨 Avatars</button>
+        <button id="switchProfileBtn" class="customize-btn" type="button" title="Switch or add kid profile">👥 Profiles</button>
+      </div>
     </div>
 
     <!-- AVATAR STUDIO DRAWER -->
@@ -983,7 +1097,7 @@
       <h3>✨ Avatar Studio</h3>
       <div class="studio-section">
         <label class="studio-label" for="playerNameInput">Player Name</label>
-        <input type="text" id="playerNameInput" class="name-input" maxlength="20" placeholder="Ayra" />
+        <input type="text" id="playerNameInput" class="name-input" maxlength="20" placeholder="Enter your name" />
       </div>
       <div class="studio-section">
         <span class="studio-label">Choose Your Character</span>
@@ -1005,7 +1119,7 @@
       <div id="dailyStatusBanner" class="daily-status-banner ready"></div>
 
       <div class="welcome-hero">
-        <h2>Ready for Today's Quest, <span id="heroPlayerName">Ayra</span>?</h2>
+        <h2>Ready for Today's Quest, <span id="heroPlayerName">Explorer</span>?</h2>
         <p>
           Practice any number of questions across <strong>all topics</strong> (or click a topic below to drill it!)—or play
           <strong>Unlimited Mode</strong>. Score <strong>over 90%</strong> to unlock confetti &amp; bonus stars!
@@ -1021,6 +1135,8 @@
       <div class="controls-box">
         <div class="count-picker">
           <label for="customCountInput">Questions:</label>
+          <button class="count-btn" data-count="5">5</button>
+          <button class="count-btn" data-count="10">10</button>
           <button class="count-btn" data-count="20">20</button>
           <button class="count-btn" data-count="22">22</button>
           <button class="count-btn" data-count="25">25</button>
@@ -1041,7 +1157,10 @@
         <button id="openHistoryBtn" class="btn btn-secondary" style="font-size: 0.9rem; padding: 10px 16px;">
           📊 Progress &amp; History
         </button>
-        <button id="openSourcesBtn" class="btn btn-secondary" style="font-size: 0.9rem; padding: 10px 16px;">
+      </div>
+      <div class="parent-tools-bar">
+        <span>👩‍🏫 Parent / Teacher Tools</span>
+        <button id="openSourcesBtn" class="btn btn-secondary btn-sm" type="button">
           ➕ Add Sources &amp; Generate Questions
         </button>
       </div>
@@ -1210,29 +1329,75 @@
 
       <div class="review-actions">
         <button id="practiceMissedBtn" class="btn btn-primary hidden">Practice Missed Topics →</button>
+        <button id="copyResultsBtn" class="btn btn-secondary" type="button">📋 Copy Score Summary</button>
         <button id="printResultsBtn" class="btn btn-secondary" type="button">🖨️ Print Study Sheet</button>
         <button id="backHomeBtn" class="btn btn-secondary">Back to Home</button>
       </div>
     </section>
   </div>
+
+  <!-- FIRST-VISIT ONBOARDING MODAL -->
+  <div id="onboardingModal" class="quest-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+    <div class="quest-modal">
+      <h2 id="onboardingTitle">👋 Welcome to Daily English Quest!</h2>
+      <p class="hint-text" style="margin: 0 0 14px;">
+        Enter your name and pick a buddy to start earning stars and streaks!
+      </p>
+      <div class="studio-section">
+        <label class="studio-label" for="onboardingNameInput">Your First Name</label>
+        <input type="text" id="onboardingNameInput" class="name-input" maxlength="20" placeholder="e.g. Maya, Leo, Sam" />
+      </div>
+      <div class="studio-section">
+        <span class="studio-label">Pick Your Buddy</span>
+        <div class="avatar-grid" id="onboardingAvatarGrid"></div>
+      </div>
+      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap;">
+        <button id="onboardingSkipBtn" class="btn btn-secondary btn-sm" type="button">Skip for now</button>
+        <button id="onboardingSaveBtn" class="btn btn-primary" type="button">Let's Go! 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KID PROFILE SWITCHER MODAL -->
+  <div id="profileModal" class="quest-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="quest-modal">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px;">
+        <h3 id="profileModalTitle">👥 Kid Profiles</h3>
+        <button id="closeProfileModalBtn" class="btn btn-secondary btn-sm" type="button">✕</button>
+      </div>
+      <p class="hint-text" style="margin: 0 0 8px;">
+        Each kid gets their own stars, daily streak, avatar, and progress on this device.
+      </p>
+      <div id="profileList" class="profile-list"></div>
+      <div style="border-top: 1px solid var(--border); padding-top: 14px;">
+        <label class="studio-label" for="newProfileNameInput">Add Another Kid</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="newProfileNameInput" class="name-input" maxlength="20" placeholder="Kid's name" style="flex: 1;" />
+          <button id="addProfileBtn" class="btn btn-primary btn-sm" type="button">+ Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <script>
     const SUBJECT_CONFIG = {
       subject: "english",
-      title: "Ayra's Daily English Quest",
+      title: "Daily English Quest",
+      baseTitle: "Daily English Quest",
       subtitle: "4th Grade Grammar, Roots & Reading",
       badgeEmoji: "📚",
       defaultColor: "#5b4bff",
       defaultAvatar: "hana",
       enableScratchpad: false,
+      enableExternalQuestionsJson: false,
       storageKey: "ayra_english_quest_v2",
       legacyEnglishKey: "ayra_english_quest_v1",
-      backupPrefix: "ayra_english_quest_backup",
-      sourcesExportName: "ayra_english_custom_sources.json",
+      backupPrefix: "english_quest_backup",
+      sourcesExportName: "english_custom_sources.json",
       defaultCount: 22,
       praiseMessages: [
-        "Way to go, Ayra! Scoring over 90% shows how sharp, focused, and hardworking you are. Your brain is growing stronger every single day!",
-        "Superstar work, Ayra! You crushed today's English quest with over 90%! Keep shining and reading with that awesome curiosity!",
-        "Incredible job, Ayra! Over 90% is something to be super proud of. You really know your roots, grammar, and reading details!"
+        "Way to go, {name}! Scoring over 90% shows how sharp, focused, and hardworking you are. Your brain is growing stronger every single day!",
+        "Superstar work, {name}! You crushed today's English quest with over 90%! Keep shining and reading with that awesome curiosity!",
+        "Incredible job, {name}! Over 90% is something to be super proud of. You really know your roots, grammar, and reading details!"
       ]
     };
 
@@ -3699,13 +3864,57 @@
         lastQuizWeakTopics: [],
         topicStats: {},
         soundEnabled: true,
+        onboardingDone: false,
         avatar: {
-          playerName: "Ayra",
+          playerName: "",
           avatarId: SUBJECT_CONFIG.defaultAvatar,
           accessoryId: "none",
           colorHex: SUBJECT_CONFIG.defaultColor
         }
       };
+    }
+
+    const PROFILES_META_KEY = `${SUBJECT_CONFIG.storageKey}_profiles`;
+
+    function loadProfilesMeta() {
+      try {
+        const raw = localStorage.getItem(PROFILES_META_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (_) {}
+      return {
+        activeId: "default",
+        profiles: [
+          { id: "default", name: "", storageKey: SUBJECT_CONFIG.storageKey }
+        ]
+      };
+    }
+
+    function saveProfilesMeta(meta) {
+      try {
+        localStorage.setItem(PROFILES_META_KEY, JSON.stringify(meta));
+      } catch (_) {}
+    }
+
+    let profilesMeta = loadProfilesMeta();
+
+    function getActiveProfile() {
+      return profilesMeta.profiles.find((p) => p.id === profilesMeta.activeId) || profilesMeta.profiles[0];
+    }
+
+    function getActiveStorageKey() {
+      return getActiveProfile().storageKey;
+    }
+
+    function getDisplayName(state = appState) {
+      const n = state && state.avatar && typeof state.avatar.playerName === "string"
+        ? state.avatar.playerName.trim()
+        : "";
+      return n || "Explorer";
     }
 
     function normalizeLoadedState(parsed) {
@@ -3737,74 +3946,77 @@
     }
 
     function loadState() {
+      const activeKey = getActiveStorageKey();
       try {
-        const raw = localStorage.getItem(SUBJECT_CONFIG.storageKey);
+        const raw = localStorage.getItem(activeKey);
         if (raw) return normalizeLoadedState(JSON.parse(raw));
 
-        // Migrate from legacy English v1
-        if (SUBJECT_CONFIG.legacyEnglishKey) {
-          const legRaw = localStorage.getItem(SUBJECT_CONFIG.legacyEnglishKey);
-          if (legRaw) {
-            const leg = JSON.parse(legRaw);
-            const state = normalizeLoadedState(leg);
-            state.roundLog = Object.entries(state.history)
-              .sort((a, b) => b[0].localeCompare(a[0]))
-              .slice(0, 30)
-              .map(([date, r]) => ({ date, mode: "Daily Quest", score: r.correct, total: r.total, pct: r.pct }));
-            return state;
+        if (activeKey === SUBJECT_CONFIG.storageKey) {
+          // Migrate from legacy English v1
+          if (SUBJECT_CONFIG.legacyEnglishKey) {
+            const legRaw = localStorage.getItem(SUBJECT_CONFIG.legacyEnglishKey);
+            if (legRaw) {
+              const leg = JSON.parse(legRaw);
+              const state = normalizeLoadedState(leg);
+              state.roundLog = Object.entries(state.history)
+                .sort((a, b) => b[0].localeCompare(a[0]))
+                .slice(0, 30)
+                .map(([date, r]) => ({ date, mode: "Daily Quest", score: r.correct, total: r.total, pct: r.pct }));
+              return state;
+            }
           }
-        }
 
-        // Migrate from legacy Math v1 (3 keys)
-        if (SUBJECT_CONFIG.legacyMathKeys) {
-          const { progress: pKey, sources: sKey, avatar: aKey } = SUBJECT_CONFIG.legacyMathKeys;
-          const pRaw = localStorage.getItem(pKey);
-          const sRaw = localStorage.getItem(sKey);
-          const aRaw = localStorage.getItem(aKey);
-          if (pRaw || sRaw || aRaw) {
-            const state = defaultState();
-            if (pRaw) {
-              const p = JSON.parse(pRaw);
-              state.streak = typeof p.streak === "number" ? p.streak : 0;
-              state.lastCompletedDate = p.lastDate || null;
-              if (Array.isArray(p.history)) {
-                state.roundLog = p.history.map((h) => ({
-                  date: h.date,
-                  mode: h.mode || "Daily Quest",
-                  score: h.score,
-                  total: h.total,
-                  pct: h.percent
-                }));
-                for (const h of p.history) {
-                  if (h.date && (!h.mode || h.mode === "Daily Quest") && !state.history[h.date]) {
-                    state.history[h.date] = { pct: h.percent, correct: h.score, total: h.total };
+          // Migrate from legacy Math v1 (3 keys)
+          if (SUBJECT_CONFIG.legacyMathKeys) {
+            const { progress: pKey, sources: sKey, avatar: aKey } = SUBJECT_CONFIG.legacyMathKeys;
+            const pRaw = localStorage.getItem(pKey);
+            const sRaw = localStorage.getItem(sKey);
+            const aRaw = localStorage.getItem(aKey);
+            if (pRaw || sRaw || aRaw) {
+              const state = defaultState();
+              if (pRaw) {
+                const p = JSON.parse(pRaw);
+                state.streak = typeof p.streak === "number" ? p.streak : 0;
+                state.lastCompletedDate = p.lastDate || null;
+                if (Array.isArray(p.history)) {
+                  state.roundLog = p.history.map((h) => ({
+                    date: h.date,
+                    mode: h.mode || "Daily Quest",
+                    score: h.score,
+                    total: h.total,
+                    pct: h.percent
+                  }));
+                  for (const h of p.history) {
+                    if (h.date && (!h.mode || h.mode === "Daily Quest") && !state.history[h.date]) {
+                      state.history[h.date] = { pct: h.percent, correct: h.score, total: h.total };
+                    }
                   }
                 }
               }
-            }
-            if (aRaw) {
-              const av = JSON.parse(aRaw);
-              if (typeof av.stars === "number") state.stars = av.stars;
-              state.avatar = {
-                playerName: av.playerName || "Ayra",
-                avatarId: av.avatarId || SUBJECT_CONFIG.defaultAvatar,
-                accessoryId: av.accessoryId || "none",
-                colorHex: av.colorHex || SUBJECT_CONFIG.defaultColor
-              };
-            }
-            if (sRaw) {
-              const cs = JSON.parse(sRaw);
-              if (Array.isArray(cs.questions) && cs.questions.length > 0) {
-                const name = (Array.isArray(cs.files) && cs.files.length > 0) ? cs.files.join(", ") : "Imported Math Source";
-                state.customSources.push({
-                  name,
-                  rawText: "",
-                  questions: cs.questions.map((q, idx) => normalizeQuestion(q, name, `mig_${idx}`)),
-                  addedAt: new Date().toLocaleDateString()
-                });
+              if (aRaw) {
+                const av = JSON.parse(aRaw);
+                if (typeof av.stars === "number") state.stars = av.stars;
+                state.avatar = {
+                  playerName: av.playerName || "",
+                  avatarId: av.avatarId || SUBJECT_CONFIG.defaultAvatar,
+                  accessoryId: av.accessoryId || "none",
+                  colorHex: av.colorHex || SUBJECT_CONFIG.defaultColor
+                };
               }
+              if (sRaw) {
+                const cs = JSON.parse(sRaw);
+                if (Array.isArray(cs.questions) && cs.questions.length > 0) {
+                  const name = (Array.isArray(cs.files) && cs.files.length > 0) ? cs.files.join(", ") : "Imported Math Source";
+                  state.customSources.push({
+                    name,
+                    rawText: "",
+                    questions: cs.questions.map((q, idx) => normalizeQuestion(q, name, `mig_${idx}`)),
+                    addedAt: new Date().toLocaleDateString()
+                  });
+                }
+              }
+              return normalizeLoadedState(state);
             }
-            return normalizeLoadedState(state);
           }
         }
       } catch (e) {}
@@ -3813,7 +4025,13 @@
 
     function saveState() {
       try {
-        localStorage.setItem(SUBJECT_CONFIG.storageKey, JSON.stringify(appState));
+        localStorage.setItem(getActiveStorageKey(), JSON.stringify(appState));
+        const prof = getActiveProfile();
+        const trimmed = (appState.avatar && appState.avatar.playerName ? appState.avatar.playerName.trim() : "");
+        if (prof && prof.name !== trimmed) {
+          prof.name = trimmed;
+          saveProfilesMeta(profilesMeta);
+        }
       } catch (e) {}
     }
 
@@ -3881,14 +4099,25 @@
       const level = getLevelFromStars(stars);
       const colorHex = av.colorHex || SUBJECT_CONFIG.defaultColor;
 
+      const rawName = (av.playerName || "").trim();
+      const displayName = rawName || "Explorer";
+      const pageTitle = rawName ? `${rawName}'s ${SUBJECT_CONFIG.baseTitle}` : SUBJECT_CONFIG.baseTitle;
+
+      document.title = pageTitle;
+      const appTitleEl = document.getElementById("appTitle");
+      if (appTitleEl) appTitleEl.textContent = pageTitle;
+
       document.documentElement.style.setProperty("--primary", colorHex);
       document.getElementById("avatarFace").innerHTML = avatar.svg;
       document.getElementById("avatarAccessory").textContent = acc.emoji;
       document.getElementById("avatarBadge").style.borderColor = colorHex;
-      document.getElementById("avatarName").textContent = `${av.playerName || "Ayra"} • ${avatar.label}`;
-      document.getElementById("heroPlayerName").textContent = av.playerName || "Ayra";
+      document.getElementById("avatarName").textContent = `${displayName} • ${avatar.label}`;
+      document.getElementById("heroPlayerName").textContent = displayName;
       document.getElementById("levelPill").textContent = `⭐ Level ${level} • ${stars} Stars`;
-      document.getElementById("playerNameInput").value = av.playerName || "Ayra";
+      const nameInputEl = document.getElementById("playerNameInput");
+      if (document.activeElement !== nameInputEl) {
+        nameInputEl.value = av.playerName || "";
+      }
 
       document.getElementById("avatarGrid").innerHTML = AVATARS.map((a) => {
         const unlocked = stars >= a.minStars;
@@ -4450,7 +4679,7 @@
       document.getElementById("avatarStudio").classList.add("hidden");
     });
     document.getElementById("playerNameInput").addEventListener("input", (e) => {
-      appState.avatar.playerName = e.target.value.trimStart().slice(0, 20) || "Ayra";
+      appState.avatar.playerName = e.target.value.trimStart().slice(0, 20);
       saveState();
       renderAvatarUI();
     });
@@ -4608,7 +4837,7 @@
       buttons.forEach((b) => (b.disabled = true));
 
       const isCorrect = chosenIdx === q.answer;
-      const name = (appState.avatar && appState.avatar.playerName) || "Ayra";
+      const name = getDisplayName();
       if (isCorrect) {
         correctCount++;
         combo++;
@@ -5020,6 +5249,7 @@
     // SOURCES & EXTERNAL questions.json LOADER
     // =========================================================================
     async function loadExternalQuestions() {
+      if (!SUBJECT_CONFIG.enableExternalQuestionsJson) return;
       if (typeof fetch !== "function" || (typeof location !== "undefined" && location.protocol === "file:")) return;
       try {
         const res = await fetch(`./questions.json?t=${Date.now()}`, { cache: "no-store" });
@@ -5229,7 +5459,7 @@
       const total = sessionAnswers.length;
       const pct = Math.round((correctCount / total) * 100);
       const isOver90 = pct > 90;
-      const name = (appState.avatar && appState.avatar.playerName) || "Ayra";
+      const name = getDisplayName();
 
       const todayKey = getTodayKey();
       const alreadyCompletedDaily = Boolean(appState.history[todayKey]);
@@ -5304,7 +5534,8 @@
         banner.className = "result-banner great";
         emoji.textContent = "🏆";
         headline.textContent = `Amazing Work, ${name}!`;
-        msg.textContent = SUBJECT_CONFIG.praiseMessages[Math.floor(Math.random() * SUBJECT_CONFIG.praiseMessages.length)];
+        const tmpl = SUBJECT_CONFIG.praiseMessages[Math.floor(Math.random() * SUBJECT_CONFIG.praiseMessages.length)];
+        msg.textContent = tmpl.replace(/\{name\}/g, name);
         launchConfetti();
         setAvatarSpeech(`🏆 Amazing! ${pct}%!${bonusStars > 0 ? ` +${bonusStars} bonus stars!` : ""}`, "bounce");
       } else {
@@ -5427,8 +5658,247 @@
       requestAnimationFrame(tick);
     }
 
+    // =========================================================================
+    // COPY SCORE SUMMARY, ONBOARDING & MULTI-PROFILE SWITCHER
+    // =========================================================================
+    const copyResultsBtn = document.getElementById("copyResultsBtn");
+    if (copyResultsBtn) {
+      copyResultsBtn.addEventListener("click", async () => {
+        const name = getDisplayName();
+        const pctText = (document.getElementById("resultScoreBig")?.textContent || "").trim();
+        const fracText = (document.getElementById("resultFraction")?.textContent || "").trim();
+        const emojiText = (document.getElementById("resultEmoji")?.textContent || "🌟").trim();
+        const summary = `${emojiText} ${name} scored ${pctText} (${fracText}) on ${SUBJECT_CONFIG.baseTitle}! 🔥 ${appState.streak || 0}-day streak • ⭐ ${appState.stars || 0} stars`;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(summary);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = summary;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          copyResultsBtn.textContent = "✅ Copied!";
+          setTimeout(() => {
+            copyResultsBtn.textContent = "📋 Copy Score Summary";
+          }, 2000);
+        } catch (_) {
+          copyResultsBtn.textContent = "📋 Copy Failed";
+          setTimeout(() => {
+            copyResultsBtn.textContent = "📋 Copy Score Summary";
+          }, 2000);
+        }
+      });
+    }
+
+    const onboardingModal = document.getElementById("onboardingModal");
+    const onboardingNameInput = document.getElementById("onboardingNameInput");
+    const onboardingAvatarGrid = document.getElementById("onboardingAvatarGrid");
+    let onboardingSelectedAvatar = SUBJECT_CONFIG.defaultAvatar;
+
+    function renderOnboardingAvatars() {
+      if (!onboardingAvatarGrid) return;
+      const starterAvatars = AVATARS.filter((a) => a.minStars === 0);
+      onboardingAvatarGrid.innerHTML = starterAvatars.map((a) => `
+        <button class="avatar-choice ${onboardingSelectedAvatar === a.id ? "selected" : ""}"
+                type="button"
+                data-onboard-avatar="${a.id}"
+                style="${onboardingSelectedAvatar === a.id ? `border-color:${a.color};` : ""}">
+          <span class="emoji">${a.svg}</span>
+          <span>${a.label}</span>
+        </button>
+      `).join("");
+      onboardingAvatarGrid.querySelectorAll("[data-onboard-avatar]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          onboardingSelectedAvatar = btn.dataset.onboardAvatar;
+          renderOnboardingAvatars();
+        });
+      });
+    }
+
+    function maybeShowOnboarding() {
+      if (!onboardingModal) return;
+      const hasName = Boolean(appState.avatar && appState.avatar.playerName && appState.avatar.playerName.trim());
+      const hasProgress = (appState.stars || 0) > 0 || Object.keys(appState.history || {}).length > 0 || (appState.roundLog || []).length > 0;
+      if (appState.onboardingDone || hasName || hasProgress) return;
+      onboardingSelectedAvatar = (appState.avatar && appState.avatar.avatarId) || SUBJECT_CONFIG.defaultAvatar;
+      renderOnboardingAvatars();
+      onboardingModal.classList.remove("hidden");
+      setTimeout(() => onboardingNameInput && onboardingNameInput.focus(), 50);
+    }
+
+    function finishOnboarding(saveName) {
+      if (saveName && onboardingNameInput) {
+        const entered = onboardingNameInput.value.trim().slice(0, 20);
+        if (entered) appState.avatar.playerName = entered;
+        const chosen = AVATARS.find((a) => a.id === onboardingSelectedAvatar);
+        appState.avatar.avatarId = onboardingSelectedAvatar;
+        if (chosen) appState.avatar.colorHex = chosen.color;
+      }
+      appState.onboardingDone = true;
+      saveState();
+      updateHeader();
+      if (onboardingModal) onboardingModal.classList.add("hidden");
+      setAvatarSpeech(`Welcome, ${getDisplayName()}! Pick a topic or hit Start Today's Quest!`, "bounce");
+    }
+
+    document.getElementById("onboardingSaveBtn")?.addEventListener("click", () => finishOnboarding(true));
+    document.getElementById("onboardingSkipBtn")?.addEventListener("click", () => finishOnboarding(false));
+    onboardingNameInput?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        finishOnboarding(true);
+      }
+    });
+
+    const profileModal = document.getElementById("profileModal");
+    const profileListEl = document.getElementById("profileList");
+    const newProfileNameInput = document.getElementById("newProfileNameInput");
+
+    function readProfileSummary(prof) {
+      if (prof.id === profilesMeta.activeId) {
+        return appState;
+      }
+      try {
+        const raw = localStorage.getItem(prof.storageKey);
+        if (raw) return normalizeLoadedState(JSON.parse(raw));
+      } catch (_) {}
+      return defaultState();
+    }
+
+    function renderProfileModal() {
+      if (!profileListEl) return;
+      profileListEl.innerHTML = "";
+      profilesMeta.profiles.forEach((prof) => {
+        const isCurrent = prof.id === profilesMeta.activeId;
+        const st = readProfileSummary(prof);
+        const av = AVATARS.find((a) => a.id === (st.avatar && st.avatar.avatarId)) || AVATARS[0];
+        const displayName = (st.avatar && st.avatar.playerName && st.avatar.playerName.trim()) || prof.name || "Explorer";
+
+        const row = document.createElement("div");
+        row.className = `profile-row${isCurrent ? " active" : ""}`;
+
+        const info = document.createElement("div");
+        info.className = "profile-row-info";
+        info.innerHTML = `
+          <span style="width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${av.svg}</span>
+          <div style="min-width:0;">
+            <div class="profile-row-name">${escapeHtml(displayName)}${isCurrent ? " (Active)" : ""}</div>
+            <div class="profile-row-meta">⭐ ${st.stars || 0} stars • 🔥 ${st.streak || 0} day streak</div>
+          </div>
+        `;
+
+        const actions = document.createElement("div");
+        actions.className = "profile-row-actions";
+        if (!isCurrent) {
+          const switchBtn = document.createElement("button");
+          switchBtn.type = "button";
+          switchBtn.className = "btn btn-primary btn-sm";
+          switchBtn.textContent = "Switch";
+          switchBtn.addEventListener("click", () => switchToProfile(prof.id));
+          actions.appendChild(switchBtn);
+        }
+        if (profilesMeta.profiles.length > 1) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger btn-sm";
+          delBtn.textContent = "✕";
+          delBtn.title = `Remove ${displayName}`;
+          delBtn.addEventListener("click", () => deleteProfile(prof.id, displayName));
+          actions.appendChild(delBtn);
+        }
+
+        row.appendChild(info);
+        row.appendChild(actions);
+        profileListEl.appendChild(row);
+      });
+    }
+
+    function switchToProfile(profileId) {
+      if (!profilesMeta.profiles.some((p) => p.id === profileId)) return;
+      saveState();
+      profilesMeta.activeId = profileId;
+      saveProfilesMeta(profilesMeta);
+      appState = loadState();
+      selectedFocusTopic = null;
+      if (profileModal) profileModal.classList.add("hidden");
+      quizScreen.classList.add("hidden");
+      resultsScreen.classList.add("hidden");
+      sourcesScreen.classList.add("hidden");
+      historyScreen.classList.add("hidden");
+      welcomeScreen.classList.remove("hidden");
+      updateHeader();
+      setAvatarSpeech(`Hi ${getDisplayName()}! Ready for your quest!`, "bounce");
+    }
+
+    function createNewProfile() {
+      if (!newProfileNameInput) return;
+      const name = newProfileNameInput.value.trim().slice(0, 20);
+      if (!name) {
+        newProfileNameInput.focus();
+        return;
+      }
+      saveState();
+      const id = "p_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5);
+      const storageKey = `${SUBJECT_CONFIG.storageKey}_${id}`;
+      const newProf = { id, name, storageKey };
+      profilesMeta.profiles.push(newProf);
+      profilesMeta.activeId = id;
+      saveProfilesMeta(profilesMeta);
+
+      const fresh = defaultState();
+      fresh.avatar.playerName = name;
+      fresh.onboardingDone = true;
+      appState = fresh;
+      saveState();
+
+      newProfileNameInput.value = "";
+      renderProfileModal();
+      switchToProfile(id);
+    }
+
+    function deleteProfile(profileId, displayName) {
+      if (profilesMeta.profiles.length <= 1) return;
+      if (!confirm(`Remove profile "${displayName}" and its saved progress on this device?`)) return;
+      const target = profilesMeta.profiles.find((p) => p.id === profileId);
+      if (target) {
+        try { localStorage.removeItem(target.storageKey); } catch (_) {}
+      }
+      profilesMeta.profiles = profilesMeta.profiles.filter((p) => p.id !== profileId);
+      if (profilesMeta.activeId === profileId) {
+        profilesMeta.activeId = profilesMeta.profiles[0].id;
+        appState = loadState();
+      }
+      saveProfilesMeta(profilesMeta);
+      updateHeader();
+      renderProfileModal();
+    }
+
+    document.getElementById("switchProfileBtn")?.addEventListener("click", () => {
+      renderProfileModal();
+      if (profileModal) profileModal.classList.remove("hidden");
+    });
+    document.getElementById("closeProfileModalBtn")?.addEventListener("click", () => {
+      if (profileModal) profileModal.classList.add("hidden");
+    });
+    document.getElementById("addProfileBtn")?.addEventListener("click", createNewProfile);
+    newProfileNameInput?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        createNewProfile();
+      }
+    });
+    profileModal?.addEventListener("click", (e) => {
+      if (e.target === profileModal) profileModal.classList.add("hidden");
+    });
+
     updateHeader();
     loadExternalQuestions();
+    maybeShowOnboarding();
   </script>
 </body>
 </html>
