@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily English Quest</title>
-  <meta name="description" content="Fun, interactive 4th-grade English practice: grammar, Greek & Latin roots, vocabulary, and reading comprehension." />
+  <title>Daily Learning Quest</title>
+  <meta name="description" content="Fun, interactive 4th-grade English & Math practice: grammar, roots, reading, place value, multiplication, and spiral reviews." />
   <meta name="theme-color" content="#5b4bff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="English Quest" />
+  <meta name="apple-mobile-web-app-title" content="Learning Quest" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Daily English Quest" />
-  <meta property="og:description" content="Fun, interactive 4th-grade English practice with streaks, stars, avatars, and unlimited questions!" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%235b4bff'/%3E%3Ctext x='64' y='84' font-size='72' text-anchor='middle'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E" />
+  <meta property="og:title" content="Daily Learning Quest — English & Math" />
+  <meta property="og:description" content="Fun, ad-free 4th-grade English & Math practice with streaks, streak freezes, stars, avatars, and unlimited questions!" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%235b4bff'/%3E%3Ctext x='64' y='84' font-size='72' text-anchor='middle'%3E%F0%9F%8C%9F%3C/text%3E%3C/svg%3E" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <style>
     :root {
@@ -1050,6 +1050,185 @@
       .card { box-shadow: none; border: none; padding: 0; }
       .review-item { break-inside: avoid; }
     }
+
+    /* === UNIFIED SUBJECT SWITCHER (TIER 3) === */
+    .subject-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .subject-tab {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      touch-action: manipulation;
+      min-height: 56px;
+    }
+
+    .subject-tab:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+    }
+
+    .subject-tab.active {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, var(--primary-soft), var(--card));
+      box-shadow: 0 8px 22px rgba(91, 75, 255, 0.16);
+    }
+
+    .subject-tab-icon {
+      font-size: 1.65rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .subject-tab-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .subject-tab-text strong {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .subject-tab-text small {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* === UNLOCKABLE COLOR THEMES & DARK MODE === */
+    body[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --primary-soft: rgba(99, 102, 241, 0.2);
+      --success-soft: rgba(22, 163, 74, 0.2);
+      --warn-soft: rgba(217, 119, 6, 0.22);
+      --error-soft: rgba(220, 38, 38, 0.2);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      background: linear-gradient(160deg, #0b1120 0%, #17153b 55%, #0f172a 100%);
+    }
+
+    body[data-theme="dark"] .avatar-strip,
+    body[data-theme="dark"] .profile-row,
+    body[data-theme="dark"] .controls-box,
+    body[data-theme="dark"] .topic-card,
+    body[data-theme="dark"] .option-btn,
+    body[data-theme="dark"] .passage-box,
+    body[data-theme="dark"] .diagram-box,
+    body[data-theme="dark"] .source-card,
+    body[data-theme="dark"] .review-item,
+    body[data-theme="dark"] .speech-bubble {
+      background: #0f172a;
+      color: var(--text);
+    }
+
+    body[data-theme="dark"] .name-input,
+    body[data-theme="dark"] .custom-count-input,
+    body[data-theme="dark"] textarea,
+    body[data-theme="dark"] input[type="text"],
+    body[data-theme="dark"] input[type="number"] {
+      background: #0f172a;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    body[data-theme="dark"] .btn-secondary,
+    body[data-theme="dark"] .customize-btn,
+    body[data-theme="dark"] .count-btn {
+      background: #334155;
+      color: var(--text);
+      border-color: #475569;
+    }
+
+    body[data-theme="galaxy"] {
+      --bg: #120d26;
+      --card: #1d163b;
+      --primary-soft: rgba(168, 85, 247, 0.24);
+      --success-soft: rgba(22, 163, 74, 0.22);
+      --warn-soft: rgba(245, 158, 11, 0.22);
+      --error-soft: rgba(239, 68, 68, 0.22);
+      --text: #f5f3ff;
+      --muted: #c4b5fd;
+      --border: #3b2d6b;
+      --shadow: 0 14px 36px rgba(10, 5, 30, 0.55);
+      background: radial-gradient(circle at 20% 20%, #311068 0%, #140c2e 50%, #090617 100%);
+    }
+
+    body[data-theme="galaxy"] .avatar-strip,
+    body[data-theme="galaxy"] .profile-row,
+    body[data-theme="galaxy"] .controls-box,
+    body[data-theme="galaxy"] .topic-card,
+    body[data-theme="galaxy"] .option-btn,
+    body[data-theme="galaxy"] .passage-box,
+    body[data-theme="galaxy"] .diagram-box,
+    body[data-theme="galaxy"] .source-card,
+    body[data-theme="galaxy"] .review-item,
+    body[data-theme="galaxy"] .speech-bubble,
+    body[data-theme="galaxy"] input[type="text"],
+    body[data-theme="galaxy"] input[type="number"],
+    body[data-theme="galaxy"] textarea {
+      background: #130e2b;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    body[data-theme="galaxy"] .btn-secondary,
+    body[data-theme="galaxy"] .customize-btn,
+    body[data-theme="galaxy"] .count-btn {
+      background: #2c2157;
+      color: var(--text);
+      border-color: #4c3b8a;
+    }
+
+    body[data-theme="ocean"] {
+      background: linear-gradient(160deg, #e0f2fe 0%, #cffafe 50%, #ecfeff 100%);
+    }
+
+    body[data-theme="sunset"] {
+      background: linear-gradient(160deg, #fff1f2 0%, #ffedd5 50%, #fef3c7 100%);
+    }
+
+    /* === TABLET & TOUCH POLISH === */
+    button, .pill, .subject-tab, .topic-card, .option-btn, .count-btn, .avatar-choice {
+      touch-action: manipulation;
+    }
+
+    @media (max-width: 900px) {
+      body { padding: 16px 12px 36px; }
+      .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .btn, .option-btn, .count-btn { min-height: 44px; }
+    }
+
+    @media (max-width: 600px) {
+      .subject-switcher { grid-template-columns: 1fr; }
+      .topic-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .subject-switcher, #themeQuickBtn, #freezePill { display: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1066,12 +1245,31 @@
       </div>
       <div class="stats-row">
         <div class="pill" title="Daily Streak">🔥 <span id="streakCount">0</span> day streak</div>
+        <div class="pill" id="freezePill" title="Streak Freezes protect your streak if you miss a day (earn +1 every 50 stars)">🧊 <span id="freezeCount">1</span> freeze</div>
         <div class="pill" title="Total Stars Earned">⭐ <span id="starCount">0</span> stars</div>
-        <a class="pill nav-app-pill" href="https://abheeloves.github.io/kid-math-quest/" title="Switch to Daily Math Quest">🧮 Math Quest</a>
+        <button id="themeQuickBtn" class="pill" type="button" style="cursor: pointer; font-family: inherit;" title="Toggle Dark / Light Mode">🌙 Theme</button>
         <button id="soundToggleBtn" class="pill" type="button" style="cursor: pointer; font-family: inherit;" title="Toggle sound effects">🔔 Sound: On</button>
         <button id="fullscreenToggleBtn" class="pill" type="button" style="cursor: pointer; font-family: inherit;" title="Toggle fullscreen">⛶ Fullscreen</button>
       </div>
     </header>
+
+    <!-- PROMINENT SUBJECT SWITCHER -->
+    <nav class="subject-switcher" aria-label="Choose Subject">
+      <button id="switchEnglishBtn" class="subject-tab" type="button" data-subject="english">
+        <span class="subject-tab-icon">📚</span>
+        <span class="subject-tab-text">
+          <strong>English Quest</strong>
+          <small>Grammar, Roots &amp; Reading</small>
+        </span>
+      </button>
+      <button id="switchMathBtn" class="subject-tab" type="button" data-subject="math">
+        <span class="subject-tab-icon">🧮</span>
+        <span class="subject-tab-text">
+          <strong>Math Quest</strong>
+          <small>Place Value, Multiplication &amp; Spiral</small>
+        </span>
+      </button>
+    </nav>
 
     <!-- AVATAR COMPANION STRIP -->
     <div class="avatar-strip">
@@ -1108,7 +1306,11 @@
         <div class="avatar-grid" id="accessoryGrid"></div>
       </div>
       <div class="studio-section">
-        <span class="studio-label">Badge &amp; Theme Color</span>
+        <span class="studio-label">Unlockable App Theme</span>
+        <div class="avatar-grid" id="themeGrid"></div>
+      </div>
+      <div class="studio-section">
+        <span class="studio-label">Badge &amp; Accent Color</span>
         <div class="color-dots" id="colorDots"></div>
       </div>
       <button id="closeAvatarStudioBtn" class="btn btn-secondary btn-sm" type="button">Done</button>
@@ -1339,7 +1541,7 @@
   <!-- FIRST-VISIT ONBOARDING MODAL -->
   <div id="onboardingModal" class="quest-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
     <div class="quest-modal">
-      <h2 id="onboardingTitle">👋 Welcome to Daily English Quest!</h2>
+      <h2 id="onboardingTitle">👋 Welcome to Daily Learning Quest!</h2>
       <p class="hint-text" style="margin: 0 0 14px;">
         Enter your name and pick a buddy to start earning stars and streaks!
       </p>
@@ -1379,28 +1581,55 @@
     </div>
   </div>
   <script>
-    const SUBJECT_CONFIG = {
-      subject: "english",
-      title: "Daily English Quest",
-      baseTitle: "Daily English Quest",
-      subtitle: "4th Grade Grammar, Roots & Reading",
-      badgeEmoji: "📚",
-      defaultColor: "#5b4bff",
-      defaultAvatar: "hana",
-      enableScratchpad: false,
-      enableExternalQuestionsJson: false,
-      storageKey: "ayra_english_quest_v2",
-      legacyEnglishKey: "ayra_english_quest_v1",
-      backupPrefix: "english_quest_backup",
-      sourcesExportName: "english_custom_sources.json",
-      defaultCount: 22,
-      praiseMessages: [
-        "Way to go, {name}! Scoring over 90% shows how sharp, focused, and hardworking you are. Your brain is growing stronger every single day!",
-        "Superstar work, {name}! You crushed today's English quest with over 90%! Keep shining and reading with that awesome curiosity!",
-        "Incredible job, {name}! Over 90% is something to be super proud of. You really know your roots, grammar, and reading details!"
-      ]
+    const SUBJECT_CONFIGS = {
+      english: {
+        subject: "english",
+        title: "Daily English Quest",
+        baseTitle: "Daily English Quest",
+        subtitle: "4th Grade Grammar, Roots & Reading",
+        badgeEmoji: "📚",
+        defaultColor: "#5b4bff",
+        defaultAvatar: "hana",
+        enableScratchpad: false,
+        enableExternalQuestionsJson: false,
+        storageKey: "daily_learning_quest_v1",
+        backupPrefix: "learning_quest_backup",
+        sourcesExportName: "english_custom_sources.json",
+        defaultCount: 22,
+        praiseMessages: [
+          "Way to go, {name}! Scoring over 90% shows how sharp, focused, and hardworking you are. Your brain is growing stronger every single day!",
+          "Superstar work, {name}! You crushed today's English quest with over 90%! Keep shining and reading with that awesome curiosity!",
+          "Incredible job, {name}! Over 90% is something to be super proud of. You really know your roots, grammar, and reading details!"
+        ]
+      },
+      math: {
+        subject: "math",
+        title: "Daily Math Quest",
+        baseTitle: "Daily Math Quest",
+        subtitle: "Units 2–6, Lesson 7.2 & Spiral Reviews",
+        badgeEmoji: "🧮",
+        defaultColor: "#2563eb",
+        defaultAvatar: "hana",
+        enableScratchpad: true,
+        enableExternalQuestionsJson: false,
+        storageKey: "daily_learning_quest_v1",
+        backupPrefix: "learning_quest_backup",
+        sourcesExportName: "math_custom_sources.json",
+        defaultCount: 20,
+        praiseMessages: [
+          "Way to go, {name}! Scoring over 90% shows how sharp, focused, and hardworking you are. Your math brain is growing stronger every single day!",
+          "Superstar work, {name}! You crushed today's Math quest with over 90%! Keep shining and solving with that awesome focus!",
+          "Incredible job, {name}! Over 90% is something to be super proud of. You really know your place value, multiplication, and problem-solving!"
+        ]
+      }
     };
 
+    const urlParams = new URLSearchParams(typeof location !== "undefined" ? location.search : "");
+    const paramSubj = urlParams.get("subject");
+    let activeSubject = (paramSubj === "english" || paramSubj === "math") ? paramSubj : "english";
+    const SUBJECT_CONFIG = { ...SUBJECT_CONFIGS[activeSubject] };
+
+    const ENGLISH_MODULE = (() => {
     const QUESTION_BANK = [
       // --- GREEK & LATIN ROOTS: UNIT 1 (hydr, aqu, mar) ---
       {
@@ -3776,6 +4005,1268 @@
     // =========================================================================
     // SHARED QUEST ENGINE (AVATARS, STATE, QUIZ, SCRATCHPAD, HISTORY, SOURCES)
     // =========================================================================
+      return {
+        TOPIC_META,
+        TOPIC_ID_TO_NAME: {},
+        QUESTION_BANK,
+        generateQuestionForCategory,
+        generateQuestionsFromText
+      };
+    })();
+
+    const MATH_MODULE = (() => {
+    const TOPIC_META = {
+      "Unit 2: Place Value": { icon: "🔢", desc: "Place value, 10× relationships, expanded form, comparing & rounding" },
+      "Unit 3: Add & Subtract": { icon: "➕", desc: "Multi-digit addition, subtraction across zeros, estimating & word problems" },
+      "Unit 4: Comparisons": { icon: "⚖️", desc: "Multiplicative vs. additive comparisons, bar diagrams & unknown factors" },
+      "Unit 5: Factors & Primes": { icon: "🧩", desc: "Prime & composite numbers, factor pairs, multiples & patterns" },
+      "Unit 6: Multiplication": { icon: "✖️", desc: "Area models, partial products, distributive property & multi-step cost" },
+      "Lesson 7.2 & Spiral": { icon: "🌀", desc: "Compatible numbers, division facts, angles, area, perimeter, fractions & time" }
+    };
+
+    const TOPIC_ID_TO_NAME = {
+      unit2: "Unit 2: Place Value",
+      unit3: "Unit 3: Add & Subtract",
+      unit4: "Unit 4: Comparisons",
+      unit5: "Unit 5: Factors & Primes",
+      unit6: "Unit 6: Multiplication",
+      spiral: "Lesson 7.2 & Spiral"
+    };
+
+    let activeRng = Math.random;
+    function randInt(min, max) { return Math.floor(activeRng() * (max - min + 1)) + min; }
+    function pick(arr) { return arr[randInt(0, arr.length - 1)]; }
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = randInt(0, i);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+    function fmt(n) { return n.toLocaleString("en-US"); }
+    function pickRandom(arr, rand) { return arr[Math.floor(rand() * arr.length)]; }
+    function shuffleWithRand(arr, rand) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function shuffleQuestionOptions(q, rand = Math.random) {
+      if (!Array.isArray(q.options) || q.options.length <= 1) return { ...q };
+      const correctText = q.options[q.answer];
+      const shuffled = shuffleWithRand(q.options, rand);
+      return { ...q, options: shuffled, answer: shuffled.indexOf(correctText) };
+    }
+
+    function ordinal(n) {
+      const mod100 = n % 100;
+      if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+      const mod10 = n % 10;
+      if (mod10 === 1) return `${n}st`;
+      if (mod10 === 2) return `${n}nd`;
+      if (mod10 === 3) return `${n}rd`;
+      return `${n}th`;
+    }
+
+    function makeNumericOptions(correct, suffix = "", prefix = "") {
+      const set = new Set([correct]);
+      let offsets;
+      if (correct <= 20) {
+        offsets = [-4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 8, 10];
+      } else if (correct <= 100) {
+        offsets = [-20, -15, -10, -5, -4, -2, -1, 1, 2, 4, 5, 10, 15, 20];
+      } else if (correct <= 1000) {
+        offsets = [-200, -100, -50, -20, -10, 10, 20, 50, 100, 200];
+      } else if (correct % 1000 === 0) {
+        offsets = [-3000, -2000, -1000, 1000, 2000, 3000, 5000, -5000];
+      } else {
+        offsets = [-1000, 1000, -200, 200, -100, 100, -20, 20, -10, 10];
+      }
+      const maxAngle = suffix === "°" ? 179 : Infinity;
+      let guard = 0;
+      while (set.size < 4 && guard < 100) {
+        guard++;
+        const delta = pick(offsets);
+        const candidate = correct + delta;
+        if (candidate > 0 && candidate <= maxAngle) set.add(candidate);
+      }
+      let fallback = 1;
+      while (set.size < 4) {
+        if (correct + fallback <= maxAngle) set.add(correct + fallback);
+        else if (correct - fallback > 0) set.add(correct - fallback);
+        fallback++;
+      }
+      return shuffle([...set]).map(n => `${prefix}${fmt(n)}${suffix}`);
+    }
+
+
+
+
+
+    // --- Visual SVG Diagram Helpers ---
+    function makeAreaModelSvg(topL, topR, sideT, sideB, boxTL, boxTR, boxBL, boxBR) {
+      const boxStyle = (val) => val === "?" || val === "A" || val === "B"
+        ? 'fill="#fef3c7" stroke="#f59e0b" stroke-width="2"'
+        : 'fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"';
+      const txtColor = (val) => val === "?" || val === "A" || val === "B" ? "#b45309" : "#0f172a";
+      return `<svg width="310" height="160" viewBox="0 0 310 160" xmlns="http://www.w3.org/2000/svg">
+        <text x="125" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="${txtColor(topL)}">${topL}</text>
+        <text x="180" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#64748b">+</text>
+        <text x="235" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="${txtColor(topR)}">${topR}</text>
+        <text x="36" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="${txtColor(sideT)}">${sideT}</text>
+        <text x="36" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#64748b">+</text>
+        <text x="36" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="${txtColor(sideB)}">${sideB}</text>
+        <rect x="70" y="34" width="110" height="54" rx="4" ${boxStyle(boxTL)}/>
+        <rect x="180" y="34" width="110" height="54" rx="4" ${boxStyle(boxTR)}/>
+        <rect x="70" y="88" width="110" height="54" rx="4" ${boxStyle(boxBL)}/>
+        <rect x="180" y="88" width="110" height="54" rx="4" ${boxStyle(boxBR)}/>
+        <text x="125" y="66" text-anchor="middle" font-size="15" font-weight="700" fill="${txtColor(boxTL)}">${boxTL}</text>
+        <text x="235" y="66" text-anchor="middle" font-size="15" font-weight="700" fill="${txtColor(boxTR)}">${boxTR}</text>
+        <text x="125" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="${txtColor(boxBL)}">${boxBL}</text>
+        <text x="235" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="${txtColor(boxBR)}">${boxBR}</text>
+      </svg>`;
+    }
+
+    function makeBarDiagramSvg(topName, topVal, bottomName, count, unitText) {
+      const boxW = Math.min(68, Math.floor(270 / count));
+      let boxes = "";
+      for (let i = 0; i < count; i++) {
+        const x = 90 + i * (boxW + 3);
+        boxes += `<rect x="${x}" y="52" width="${boxW}" height="32" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+                  <text x="${x + boxW / 2}" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">${unitText}</text>`;
+      }
+      const totalW = Math.max(200, 95 + count * (boxW + 3));
+      return `<svg width="${totalW}" height="96" viewBox="0 0 ${totalW} 96" xmlns="http://www.w3.org/2000/svg">
+        <text x="82" y="32" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">${topName}</text>
+        <rect x="90" y="12" width="${boxW}" height="32" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+        <text x="${90 + boxW / 2}" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">${topVal}</text>
+        <text x="82" y="72" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a">${bottomName}</text>
+        ${boxes}
+      </svg>`;
+    }
+
+    function makeRectangleSvg(lengthLabel, widthLabel) {
+      return `<svg width="260" height="128" viewBox="0 0 260 128" xmlns="http://www.w3.org/2000/svg">
+        <text x="145" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">${lengthLabel}</text>
+        <text x="48" y="74" text-anchor="end" font-size="14" font-weight="700" fill="#1e40af">${widthLabel}</text>
+        <rect x="60" y="30" width="170" height="80" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+      </svg>`;
+    }
+
+    function makeAngleSvg(deg, isSplitRight = false, knownDeg = 0) {
+      if (isSplitRight) {
+        const rad = (knownDeg * Math.PI) / 180;
+        const rx = 60 + 85 * Math.cos(rad);
+        const ry = 105 - 85 * Math.sin(rad);
+        return `<svg width="210" height="130" viewBox="0 0 210 130" xmlns="http://www.w3.org/2000/svg">
+          <rect x="60" y="91" width="14" height="14" fill="none" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="60" y1="105" x2="60" y2="18" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="60" y1="105" x2="165" y2="105" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="60" y1="105" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="115" y="96" font-size="13" font-weight="700" fill="#2563eb">${knownDeg}°</text>
+          <text x="72" y="55" font-size="13" font-weight="700" fill="#d97706">?</text>
+        </svg>`;
+      }
+      const rad = (deg * Math.PI) / 180;
+      const x2 = 105 + 75 * Math.cos(rad);
+      const y2 = 100 - 75 * Math.sin(rad);
+      const ax = 105 + 26 * Math.cos(rad);
+      const ay = 100 - 26 * Math.sin(rad);
+      const largeArc = deg > 180 ? 1 : 0;
+      return `<svg width="210" height="125" viewBox="0 0 210 125" xmlns="http://www.w3.org/2000/svg">
+        <line x1="105" y1="100" x2="185" y2="100" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="105" y1="100" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 131 100 A 26 26 0 ${largeArc} 0 ${ax.toFixed(1)} ${ay.toFixed(1)}" fill="none" stroke="#f59e0b" stroke-width="2"/>
+        <text x="142" y="84" font-size="13" font-weight="700" fill="#b45309">${deg}°</text>
+      </svg>`;
+    }
+
+    // --- Curated Study Guide & Worksheet Bank (from Math1 & Math2 PDFs, rotated by day) ---
+    const fixedQuestions = [
+      // Unit 2: Place Value, Comparing & Rounding
+      {
+        topic: "unit2",
+        q: "Which number has the digit 4 in the tens place, 9 in the ten-thousands place, and 7 in the hundreds place?",
+        options: ["93,724", "93,742", "97,234", "97,342"],
+        answer: "93,742",
+        hint: "Check each place from right to left: ones, tens (4), hundreds (7), thousands, ten-thousands (9)."
+      },
+      {
+        topic: "unit2",
+        q: "What is the value of the digit 7 in 76,509?",
+        options: ["700", "7,000", "70,000", "700,000"],
+        answer: "70,000",
+        hint: "The 7 is in the ten-thousands place, so its value is 7 × 10,000."
+      },
+      {
+        topic: "unit2",
+        q: "The value of the digit 9 in 943 is 10 times the value of the digit 9 in which other number?",
+        options: ["9,723", "793", "39", "9"],
+        answer: "793",
+        hint: "In 943, the 9 is worth 900. We need a number where 9 is worth 90 (in the tens place)."
+      },
+      {
+        topic: "unit2",
+        q: "Tom wrote 3,687. Juan wrote a number where the digit 8 has 10 times the value of the 8 in Tom's number. Which could be Juan's number?",
+        options: ["4,675", "2,897", "3,458", "8,542"],
+        answer: "2,897",
+        hint: "In 3,687, the 8 is in the tens place (80). Ten times 80 is 800, so 8 must be in the hundreds place."
+      },
+      {
+        topic: "unit2",
+        q: "Write the LARGEST number you can create using the digits 4, 0, 6, 5, and 3 (use each digit once).",
+        options: ["54,036", "65,430", "65,340", "64,530"],
+        answer: "65,430",
+        hint: "Put the greatest digits in the highest place values from left to right: 6, 5, 4, 3, 0."
+      },
+      {
+        topic: "unit2",
+        q: "Coen says 4,600 rounds to 4,000 when rounding to the nearest thousand. Hayes disagrees. What is the correct rounded number?",
+        options: ["4,000", "4,600", "5,000", "4,500"],
+        answer: "5,000",
+        hint: "Look at the hundreds digit (6). Since 6 is 5 or greater, round up to 5,000!"
+      },
+
+      // Unit 3: Addition, Subtraction & Subtracting Across Zeros
+      {
+        topic: "unit3",
+        q: "How do you decompose 24,181 by place value to subtract?",
+        options: ["20,000 + 4,000 + 100 + 80 + 1", "2,000 + 400 + 10 + 81", "20,000 + 4,000 + 180 + 1", "24,000 + 100 + 8 + 1"],
+        answer: "20,000 + 4,000 + 100 + 80 + 1",
+        hint: "Break the number into ten-thousands, thousands, hundreds, tens, and ones."
+      },
+      {
+        topic: "unit3",
+        q: "Port Townsend has 9,951 people and Tacoma has 213,418 people. Which equation finds the total population p?",
+        options: ["213,418 - 9,951 = p", "213,418 + 9,951 = p", "p + 9,951 = 213,418", "213,418 - p = 9,951"],
+        answer: "213,418 + 9,951 = p",
+        hint: "Finding a 'total' means combining both populations with addition."
+      },
+      {
+        topic: "unit3",
+        q: "Cards sold: May 18,163 | June 16,201 | July 17,935 | August 18,760. Which two months, rounded to the nearest thousand, total 35,000?",
+        options: ["May and June", "July and August", "June and August", "May and July"],
+        answer: "June and August",
+        hint: "Round each month to the nearest thousand first (18k, 16k, 18k, 19k) and find which two add up to 35k."
+      },
+      {
+        topic: "unit3",
+        q: "Belmont Bakery muffins: Jan 20,334 | Feb 18,104 | Mar 25,409 | Apr 24,580. Which two months combined, rounded to the nearest thousand, total 50,000?",
+        options: ["February and April", "January and March", "February and March", "March and April"],
+        answer: "March and April",
+        hint: "March rounds to 25,000 and April rounds to 25,000. 25,000 + 25,000 = 50,000."
+      },
+      {
+        topic: "unit3",
+        q: "Kayla's blue costume needs 2,968 rhinestones. Pink needs 612 more than blue. Orange needs 1,173 fewer than pink. How many in all?",
+        options: ["8,353 rhinestones", "8,955 rhinestones", "7,955 rhinestones", "9,055 rhinestones"],
+        answer: "8,955 rhinestones",
+        hint: "Find pink first (2,968 + 612), then orange (pink - 1,173), then add all three together."
+      },
+      {
+        topic: "unit3",
+        q: "Car A is $16,001. Car B is $3,540 more than Car A. Car C is $1,275 less than Car B. What is the cost of Car C?",
+        options: ["$15,384", "$16,494", "$17,494", "$18,266"],
+        answer: "$18,266",
+        hint: "Add $3,540 to Car A to get Car B, then subtract $1,275 to get Car C."
+      },
+      {
+        topic: "unit3",
+        q: "Trent's college tuition is $15,006 per year. Sam's is $5,767 less than Trent's. Jenna's is $2,211 more than Sam's. How much is Jenna's tuition?",
+        options: ["$13,877", "$12,450", "$11,877", "$11,450"],
+        answer: "$11,450",
+        hint: "First find Sam's tuition (15,006 - 5,767 = 9,239), then add 2,211."
+      },
+      {
+        topic: "unit3",
+        q: "Subtracting across zeros: What is 300,000 - 224,955?",
+        options: ["75,045", "76,045", "85,045", "75,145"],
+        answer: "75,045",
+        hint: "Regroup from the hundred-thousands place across all the zeros: 299,990 + 10."
+      },
+
+      // Unit 4: Multiplicative Comparison & Equations
+      {
+        topic: "unit4",
+        q: "Donavan saves 56 quarters, which is 7 times as many quarters as Elsa saves (8 quarters). Which equation represents this comparison?",
+        options: ["56 + 7 = 8", "56 × 7 = 8", "56 = 7 × 8", "56 = 7 + 8"],
+        answer: "56 = 7 × 8",
+        hint: "'7 times as many as 8' means 7 × 8."
+      },
+      {
+        topic: "unit4",
+        q: "Forty-eight new players joined the football team last year. That is 6 times as many as the number of new players (n) this year. Which equation finds n?",
+        options: ["48 × 6 = n", "n × 6 = 48", "n + 6 = 48", "48 + 6 = n"],
+        answer: "n × 6 = 48",
+        hint: "48 is 6 times as many as n, so 6 × n = 48 (or n × 6 = 48)."
+      },
+      {
+        topic: "unit4",
+        q: "Nash saved $24 in February. This was 6 times as much as he saved in March. How much money did he save altogether in both months?",
+        options: ["$4", "$28", "$30", "$144"],
+        answer: "$28",
+        hint: "First find March: 24 ÷ 6 = $4. Then add February + March: $24 + $4."
+      },
+      {
+        topic: "unit4",
+        q: "Harrison saved $48 in September. This was 8 times as much money as he saved in October. How much did he save in October?",
+        options: ["$6", "$8", "$40", "$54"],
+        answer: "$6",
+        hint: "48 = 8 × ? Think 48 ÷ 8."
+      },
+
+      // Unit 5: Factors, Multiples, Primes & Patterns
+      {
+        topic: "unit5",
+        q: "Which list shows ALL the factors of 24?",
+        options: ["1, 2, 3, 4, 6, 8, 12, 24", "1, 2, 4, 6, 8, 24", "1, 3, 4, 6, 12, 24", "2, 3, 4, 6, 8, 12"],
+        answer: "1, 2, 3, 4, 6, 8, 12, 24",
+        hint: "Check factor pairs: 1×24, 2×12, 3×8, and 4×6."
+      },
+      {
+        topic: "unit5",
+        q: "Which number is a composite number, a multiple of 6, and has 4 factor pairs?",
+        options: ["10", "18", "12", "24"],
+        answer: "24",
+        hint: "Check the factor pairs of 24: 1×24, 2×12, 3×8, 4×6 (that's 4 pairs!)."
+      },
+      {
+        topic: "unit5",
+        q: "True or False: The number 1 is a prime number.",
+        options: ["True", "False"],
+        answer: "False",
+        hint: "A prime number must have EXACTLY 2 different factors (1 and itself). The number 1 only has 1 factor."
+      },
+      {
+        topic: "unit5",
+        q: "Which of these numbers is a COMPOSITE number?",
+        options: ["13", "31", "53", "87"],
+        answer: "87",
+        hint: "Add the digits of 87: 8 + 7 = 15, which divides by 3! (87 = 3 × 29)"
+      },
+      {
+        topic: "unit5",
+        q: "If the rule is 'Multiply by 3, then subtract 1', which number goes in the blank?  4, 11, ___, 95",
+        options: ["10", "32", "42", "24"],
+        answer: "32",
+        hint: "Apply the rule to 11: (11 × 3) - 1 = 33 - 1."
+      },
+      {
+        topic: "unit5",
+        q: "What would be the shape of the 17th term in this repeating pattern?  ★ ■ ● ▲ ★ ■ ● ▲ ...",
+        options: ["square (■)", "star (★)", "circle (●)", "triangle (▲)"],
+        answer: "star (★)",
+        hint: "The pattern repeats every 4 shapes. 16 is a multiple of 4 (triangle), so the 17th term starts over at star!"
+      },
+
+      // Unit 6: Multiplication, Partial Products & Area Models
+      {
+        topic: "unit6",
+        q: "Which expression uses partial products to solve 63 × 21?",
+        options: ["(60 × 20) + (60 × 1) + (3 × 20) + (3 × 1)", "(60 × 20) + (3 × 1)", "(60 × 3) + (20 × 1)", "(63 × 2) + (63 × 1)"],
+        answer: "(60 × 20) + (60 × 1) + (3 × 20) + (3 × 1)",
+        hint: "Break 63 into 60 + 3 and 21 into 20 + 1, then multiply every part of the first by every part of the second."
+      },
+      {
+        topic: "unit6",
+        q: "A game store sells video games for $22. The owner expects to sell 8 video games in one hour. What is the best estimate for how much money they will make?",
+        options: ["about $1,600", "about $160", "about $240", "about $200"],
+        answer: "about $160",
+        hint: "Round $22 to $20, then multiply $20 × 8."
+      },
+      {
+        topic: "unit6",
+        q: "Solve for A in this area model:",
+        svg: makeAreaModelSvg("A", "5", "50", "5", "1,500", "250", "150", "25"),
+        options: ["3", "30", "50", "150"],
+        answer: "30",
+        hint: "Think: 50 × A = 1,500. Since 5 × 3 = 15, 50 × 30 = 1,500."
+      },
+      {
+        topic: "unit6",
+        q: "Kara is finding 8 × 437 and writes: 8 + (400 × 30 × 7). What is the correct way to use the distributive property?",
+        options: [
+          "(8 × 400) + (8 × 30) + (8 × 7)",
+          "8 + (400 + 30 + 7)",
+          "(8 × 400) × (8 × 30) × (8 × 7)",
+          "(8 + 400) × (30 + 7)"
+        ],
+        answer: "(8 × 400) + (8 × 30) + (8 × 7)",
+        hint: "Multiply 8 by EACH place-value part of 437, then ADD the partial products together."
+      },
+
+      // Lesson 7.2 & Spiral Review
+      {
+        topic: "spiral",
+        q: "Lesson 7.2 Compatible Numbers: Which pair of compatible numbers best estimates 439 ÷ 7?",
+        options: [
+          "420 ÷ 7 = 60 and 490 ÷ 7 = 70",
+          "400 ÷ 7 and 500 ÷ 7",
+          "350 ÷ 7 = 50 and 420 ÷ 7 = 60",
+          "430 ÷ 7 and 440 ÷ 7"
+        ],
+        answer: "420 ÷ 7 = 60 and 490 ÷ 7 = 70",
+        hint: "Find multiples of 70 around 439: 7 × 60 = 420 and 7 × 70 = 490."
+      },
+      {
+        topic: "spiral",
+        q: "Lesson 7.2 Compatible Numbers: Which pair of compatible numbers best estimates 177 ÷ 4?",
+        options: [
+          "160 ÷ 4 = 40 and 200 ÷ 4 = 50",
+          "120 ÷ 4 = 30 and 160 ÷ 4 = 40",
+          "170 ÷ 4 and 180 ÷ 4",
+          "100 ÷ 4 = 25 and 200 ÷ 4 = 50"
+        ],
+        answer: "160 ÷ 4 = 40 and 200 ÷ 4 = 50",
+        hint: "Look for multiples of 40 close to 177: 4 × 40 = 160 and 4 × 50 = 200."
+      },
+      {
+        topic: "spiral",
+        q: "Put these fractions in order from LEAST to GREATEST:  3/3,  3/9,  3/6",
+        options: ["3/9, 3/6, 3/3", "3/3, 3/6, 3/9", "3/6, 3/9, 3/3", "3/9, 3/3, 3/6"],
+        answer: "3/9, 3/6, 3/3",
+        hint: "When numerators are the same (3), a bigger denominator means smaller pieces!"
+      },
+      {
+        topic: "spiral",
+        q: "Jared arrives at an appointment at 4:50. He waits until 5:12 until the appointment begins. How long does Jared wait?",
+        options: ["12 minutes", "22 minutes", "28 minutes", "32 minutes"],
+        answer: "22 minutes",
+        hint: "From 4:50 to 5:00 is 10 minutes, plus 12 more minutes to 5:12."
+      }
+    ];
+
+    // --- Dynamic Question Generators (fresh numbers & scenarios every day!) ---
+    function generateAddition() {
+      const a = randInt(3200, 48000);
+      const b = randInt(2100, 39000);
+      const ans = a + b;
+      return {
+        q: `What is the sum of ${fmt(a)} + ${fmt(b)}?`,
+        options: makeNumericOptions(ans),
+        answer: fmt(ans),
+        hint: "Line up the digits by place value and add from right to left, regrouping when needed."
+      };
+    }
+
+    function generateSubtraction() {
+      const b = randInt(2500, 24000);
+      const a = b + randInt(3100, 35000);
+      const ans = a - b;
+      return {
+        q: `What is the difference: ${fmt(a)} - ${fmt(b)}?`,
+        options: makeNumericOptions(ans),
+        answer: fmt(ans),
+        hint: "Subtract from right to left. Borrow from the next place value to the left if the top digit is smaller."
+      };
+    }
+
+    function generateAcrossZeros() {
+      const thousands = randInt(4, 9) * 1000;
+      const b = randInt(1234, thousands - 1111);
+      const ans = thousands - b;
+      return {
+        q: `What is ${fmt(thousands)} - ${fmt(b)}?`,
+        options: makeNumericOptions(ans),
+        answer: fmt(ans),
+        hint: "When subtracting across zeros, regroup carefully from the thousands place all the way to the ones."
+      };
+    }
+
+    function generateEstimate() {
+      const a = randInt(12, 45) * 1000 + randInt(100, 899);
+      const b = randInt(15, 49) * 1000 + randInt(100, 899);
+      const roundA = Math.round(a / 1000) * 1000;
+      const roundB = Math.round(b / 1000) * 1000;
+      const ans = roundA + roundB;
+      return {
+        q: `Which is a reasonable estimate for ${fmt(a)} + ${fmt(b)} (rounding to the nearest thousand)?`,
+        options: makeNumericOptions(ans),
+        answer: fmt(ans),
+        hint: "Round each number to the nearest thousand first, then add those rounded numbers."
+      };
+    }
+
+    function generateExpandedForm() {
+      const d1 = randInt(1, 8);
+      const d2 = randInt(1, 9);
+      const d3 = randInt(1, 9);
+      const d4 = randInt(1, 9);
+      const d5 = randInt(1, 9);
+      const num = d1 * 10000 + d2 * 1000 + d3 * 100 + d4 * 10 + d5;
+      const correct = `${fmt(d1 * 10000)} + ${fmt(d2 * 1000)} + ${d3 * 100} + ${d4 * 10} + ${d5}`;
+      const w1 = `${fmt(d1 * 1000)} + ${fmt(d2 * 100)} + ${d3 * 10} + ${d4 * 10 + d5}`;
+      const w2 = `${fmt(d1 * 10000)} + ${fmt(d2 * 1000)} + ${d3 * 100 + d4 * 10} + ${d5}`;
+      const w3 = `${fmt(d1 * 10000 + d2 * 1000)} + ${d3 * 100} + ${d4} + ${d5}`;
+      return {
+        q: `How do you decompose ${fmt(num)} by place value?`,
+        options: shuffle([correct, w1, w2, w3]),
+        answer: correct,
+        hint: "Break the number into ten-thousands, thousands, hundreds, tens, and ones."
+      };
+    }
+
+    function generateRoundingChallenge() {
+      const place = pick([100, 1000]);
+      const base = randInt(12, 88) * 1000 + randInt(111, 888);
+      const ans = Math.round(base / place) * place;
+      const label = place === 100 ? "nearest hundred" : "nearest thousand";
+      return {
+        q: `What is ${fmt(base)} rounded to the ${label}?`,
+        options: makeNumericOptions(ans),
+        answer: fmt(ans),
+        hint: `Look at the digit just to the right of the ${place === 100 ? "hundreds" : "thousands"} place. 5 or more rounds up!`
+      };
+    }
+
+    function generateMissingNumber() {
+      const a = randInt(1200, 6500);
+      const b = randInt(1100, 5400);
+      const total = a + b;
+      return {
+        q: `Find the missing number: ${fmt(a)} + ? = ${fmt(total)}`,
+        options: makeNumericOptions(b),
+        answer: fmt(b),
+        hint: `Subtract ${fmt(a)} from ${fmt(total)} to find the missing part.`
+      };
+    }
+
+    function generateTripWordProblem() {
+      const names = ["Maya's family", "Leo's family", "Ayra's family", "Noah's family"];
+      const d1 = randInt(320, 680);
+      const d2 = randInt(310, 620);
+      const left = randInt(250, 750);
+      const total = d1 + d2 + left;
+      return {
+        q: `${pick(names)}'s road trip is ${fmt(total)} miles total. Day 1 they drove ${fmt(d1)} miles, and Day 2 they drove ${fmt(d2)} miles. How many miles are left?`,
+        options: makeNumericOptions(left, " miles"),
+        answer: `${fmt(left)} miles`,
+        hint: "Add Day 1 and Day 2 miles first, then subtract that sum from the total trip distance."
+      };
+    }
+
+    function generateFundraiserProblem() {
+      const pairs = [["Lena", "Hunter"], ["Sofia", "Ethan"], ["Zoe", "Liam"], ["Chloe", "Mason"]];
+      const [p1, p2] = pick(pairs);
+      const items = ["for their school library", "for the animal shelter", "for new sports gear", "for the science fair"];
+      const a2 = randInt(1100, 3500);
+      const a1 = randInt(1200, 3900);
+      const total = a1 + a2;
+      return {
+        q: `${p1} and ${p2} raise $${fmt(total)} together ${pick(items)}. ${p2} raises $${fmt(a2)}. How much money does ${p1} raise?`,
+        options: makeNumericOptions(a1, "", "$"),
+        answer: `$${fmt(a1)}`,
+        hint: `Subtract ${p2}'s amount from the combined total to find ${p1}'s share.`
+      };
+    }
+
+    function generateMultiStepComparison() {
+      const items = [
+        { item: "stickers", unit: " stickers" },
+        { item: "beads", unit: " beads" },
+        { item: "books", unit: " books" },
+        { item: "tickets", unit: " tickets" }
+      ];
+      const chosen = pick(items);
+      const a = randInt(1500, 3400);
+      const more = randInt(400, 950);
+      const less = randInt(300, 850);
+      const b = a + more;
+      const c = b - less;
+      const total = a + b + c;
+      return {
+        q: `Box A has ${fmt(a)} ${chosen.item}. Box B has ${fmt(more)} more than Box A. Box C has ${fmt(less)} fewer than Box B. How many ${chosen.item} are there in all?`,
+        options: makeNumericOptions(total, chosen.unit),
+        answer: `${fmt(total)}${chosen.unit}`,
+        hint: "Find Box B first, then Box C, then add Box A + Box B + Box C."
+      };
+    }
+
+    // --- Unit 6 Generators (Multiplication, Estimation, Area Models, Word Problems) ---
+    function generateMultiplyEstimate() {
+      const thousands = randInt(2, 8);
+      const extra = randInt(120, 890);
+      const n = thousands * 1000 + extra;
+      const mult = randInt(3, 9);
+      const rounded = Math.round(n / 1000) * 1000;
+      const ans = rounded * mult;
+      return {
+        q: `Which is a reasonable estimate of the product of ${fmt(n)} and ${mult}?`,
+        options: makeNumericOptions(ans),
+        answer: fmt(ans),
+        hint: `Round ${fmt(n)} to the nearest thousand (${fmt(rounded)}), then multiply by ${mult}.`
+      };
+    }
+
+    function generateMultiplyByTensThousands() {
+      if (activeRng() < 0.5) {
+        const a = randInt(2, 9) * 10;
+        const b = randInt(2, 9) * 10;
+        const ans = a * b;
+        return {
+          q: `What is the product of ${a} × ${b}?`,
+          options: makeNumericOptions(ans),
+          answer: fmt(ans),
+          hint: `Multiply the non-zero digits first, then count the total zeros in both factors.`
+        };
+      } else {
+        const a = randInt(3, 9);
+        const b = randInt(2, 9) * 1000;
+        const ans = a * b;
+        return {
+          q: `What is ${a} × ${fmt(b)}?`,
+          options: makeNumericOptions(ans),
+          answer: fmt(ans),
+          hint: `Multiply ${a} × ${b / 1000}, then multiply by 1,000.`
+        };
+      }
+    }
+
+    function generatePartialProducts() {
+      if (activeRng() < 0.5) {
+        const a = randInt(3, 9);
+        const b = randInt(212, 897);
+        const ans = a * b;
+        return {
+          q: `Use partial products or an area model to find ${a} × ${b}.`,
+          options: makeNumericOptions(ans),
+          answer: fmt(ans),
+          hint: `Break ${b} into hundreds, tens, and ones, multiply each by ${a}, and add them up.`
+        };
+      } else {
+        const a = randInt(12, 48);
+        const b = randInt(12, 39);
+        const ans = a * b;
+        const aT = Math.floor(a / 10) * 10;
+        const aO = a % 10;
+        const bT = Math.floor(b / 10) * 10;
+        const bO = b % 10;
+        return {
+          q: `Multiply ${a} × ${b} using this area model.`,
+          svg: makeAreaModelSvg(aT, aO, bT, bO, "?", "?", "?", "?"),
+          options: makeNumericOptions(ans),
+          answer: fmt(ans),
+          hint: `Find all 4 partial products (${bT}×${aT}, ${bT}×${aO}, ${bO}×${aT}, ${bO}×${aO}), then add them up.`
+        };
+      }
+    }
+
+    function generateDistributiveExpr() {
+      const tens = randInt(2, 8) * 10;
+      const ones = randInt(2, 9);
+      const num = tens + ones;
+      const mult = randInt(2, 9) * 10;
+      const correct = `(${tens} × ${mult}) + (${ones} × ${mult})`;
+      const w1 = `(${tens} × ${ones}) + (${mult} × 0)`;
+      const w2 = `(${tens} × ${mult}) + (${tens} × ${ones})`;
+      const w3 = `(${tens} × ${ones}) + (${tens} × ${mult / 10})`;
+      return {
+        q: `Which expression can be used to find the product of ${num} and ${mult}?`,
+        options: shuffle([correct, w1, w2, w3]),
+        answer: correct,
+        hint: `Break ${num} into ${tens} + ${ones} and multiply each part by ${mult}.`
+      };
+    }
+
+    function generateMultiplicativeComparison() {
+      const base = randInt(2, 8) * 100;
+      const times = randInt(3, 7);
+      const ans = base * times;
+      const items = [["beads", "bracelets", "necklaces"], ["stickers", "blue folders", "red folders"], ["blocks", "small towers", "tall towers"]];
+      const [unit, item1, item2] = pick(items);
+      return {
+        q: `Ayra uses ${fmt(base)} ${unit} for ${item1}. She uses ${times} times as many ${unit} for ${item2}. How many ${unit} does she use for ${item2}?`,
+        options: makeNumericOptions(ans, ` ${unit}`),
+        answer: `${fmt(ans)} ${unit}`,
+        hint: `"${times} times as many" means multiply ${fmt(base)} × ${times}.`
+      };
+    }
+
+    function generateMultiStepCost() {
+      const p1 = randInt(6, 15);
+      const q1 = randInt(4, 12);
+      const p2 = randInt(4, 11);
+      const q2 = randInt(5, 15);
+      const total = p1 * q1 + p2 * q2;
+      return {
+        q: `A box of markers costs $${p1} and a pack of brushes costs $${p2}. What is the total cost of ${q1} boxes of markers and ${q2} packs of brushes?`,
+        options: makeNumericOptions(total, "", "$"),
+        answer: `$${fmt(total)}`,
+        hint: `Multiply ${q1} × $${p1} and ${q2} × $${p2}, then add both totals together.`
+      };
+    }
+
+    // --- Week 9 Generators (Factors, Primes, Division, Angles, Perimeter, Patterns, Fractions) ---
+    function generatePrimeComposite() {
+      const primes = [11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97];
+      const composites = [12, 15, 18, 21, 24, 27, 33, 35, 39, 42, 45, 49, 51, 55, 57, 63, 65, 69, 75, 77, 81, 85, 87, 91, 93, 95];
+      if (activeRng() < 0.5) {
+        const p = pick(primes);
+        const wrongs = shuffle(composites).slice(0, 3);
+        return {
+          q: `Which of the following numbers is a PRIME number (has exactly 2 factors: 1 and itself)?`,
+          options: shuffle([p, ...wrongs]).map(String),
+          answer: String(p),
+          hint: `Check if each number can be divided evenly by 2, 3, 5, or 7. A prime number only divides by 1 and itself.`
+        };
+      } else {
+        const c = pick(composites);
+        const wrongs = shuffle(primes).slice(0, 3);
+        return {
+          q: `Which of the following numbers is a COMPOSITE number (has more than 2 factors)?`,
+          options: shuffle([c, ...wrongs]).map(String),
+          answer: String(c),
+          hint: `Look for a number that has another factor besides 1 and itself (check 2, 3, 5, or 7).`
+        };
+      }
+    }
+
+    function generateMultiples() {
+      const n = randInt(4, 12);
+      const correct = [1, 2, 3, 4, 5].map(k => n * k).join(", ");
+      const w1 = [1, 2, 3, 4, 5].map(k => n + k).join(", ");
+      const w2 = [n, n * 2, n * 3, n * 4 + 2, n * 5 + 2].join(", ");
+      const w3 = [n, n * 2, n * 3 + 1, n * 4 + 1, n * 5].join(", ");
+      return {
+        q: `What are the first 5 multiples of ${n}?`,
+        options: shuffle([correct, w1, w2, w3]),
+        answer: correct,
+        hint: `Skip count by ${n} starting from ${n}: ${n}×1, ${n}×2, ${n}×3, ${n}×4, ${n}×5.`
+      };
+    }
+
+    function generateDivisionFact() {
+      const divisor = randInt(4, 9);
+      const quotient = randInt(3, 9);
+      const dividend = divisor * quotient;
+      return {
+        q: `What is ${dividend} ÷ ${divisor}?`,
+        options: makeNumericOptions(quotient),
+        answer: fmt(quotient),
+        hint: `Think of the matching multiplication fact: ${divisor} × ? = ${dividend}.`
+      };
+    }
+
+    function generateRightAngleMissing() {
+      const known = randInt(20, 72);
+      const ans = 90 - known;
+      return {
+        q: `Angle QRS is a right angle (90°). One part measures ${known}°. What is the measure of the other angle (?)?`,
+        svg: makeAngleSvg(90, true, known),
+        options: makeNumericOptions(ans, "°"),
+        answer: `${ans}°`,
+        hint: `A right angle measures 90°. Subtract ${known}° from 90°.`
+      };
+    }
+
+    function generateAngleType() {
+      const deg = pick([28, 45, 72, 90, 110, 135, 162]);
+      const ans = deg < 90 ? "Acute" : deg === 90 ? "Right" : "Obtuse";
+      return {
+        q: `Look at the angle below (${deg}°). Is this angle acute, right, or obtuse?`,
+        svg: makeAngleSvg(deg, false),
+        options: ["Acute", "Right", "Obtuse", "Straight"],
+        answer: ans,
+        hint: `Acute is less than 90°, right is exactly 90°, and obtuse is between 90° and 180°.`
+      };
+    }
+
+    function generatePerimeter() {
+      const l = randInt(8, 22);
+      const w = randInt(4, 15);
+      const p = 2 * (l + w);
+      return {
+        q: `Find the perimeter of this rectangle (${l} in. long and ${w} in. wide).`,
+        svg: makeRectangleSvg(`${l} in.`, `${w} in.`),
+        options: makeNumericOptions(p, " in."),
+        answer: `${p} in.`,
+        hint: `Add all four sides: ${l} + ${w} + ${l} + ${w}.`
+      };
+    }
+
+    function generateNumberPattern() {
+      const start = randInt(2, 12);
+      const step = randInt(4, 11);
+      const terms = [0, 1, 2, 3, 4].map(i => start + i * step);
+      const correct = terms.join(", ");
+      const w1 = [0, 1, 2, 3, 4].map(i => start + i * (step + 1)).join(", ");
+      const w2 = [start, start + step, start + step * 2, start + step * 3 - 1, start + step * 4].join(", ");
+      const w3 = [start, start + step + 2, start + step * 2 + 2, start + step * 3 + 2, start + step * 4 + 2].join(", ");
+      return {
+        q: `Pattern rule: Start with ${start} and add ${step}. What are the first five terms in the pattern?`,
+        options: shuffle([correct, w1, w2, w3]),
+        answer: correct,
+        hint: `Begin at ${start} and add ${step} each time to get the next number.`
+      };
+    }
+
+    function generateFractionCompare() {
+      const denom = pick([6, 8, 10, 12]);
+      const n1 = randInt(2, denom - 2);
+      let n2 = randInt(2, denom - 1);
+      if (n2 === n1) n2 = n1 + 1;
+      const ans = n1 > n2 ? ">" : "<";
+      return {
+        q: `Which sign makes the sentence true?  ${n1}/${denom}  [ ? ]  ${n2}/${denom}`,
+        options: [">", "<", "=", "+"],
+        answer: ans,
+        hint: `When the denominators are the same (${denom}), compare the numerators (${n1} and ${n2}).`
+      };
+    }
+
+    function generateUnitConversion() {
+      if (activeRng() < 0.5) {
+        const yds = randInt(1, 5);
+        const ans = yds * 36;
+        return {
+          q: `A bird flew ${yds} yard${yds > 1 ? "s" : ""} before landing in a tree. How many inches did it fly? (1 yd = 3 ft, 1 ft = 12 in.)`,
+          options: makeNumericOptions(ans, " in."),
+          answer: `${fmt(ans)} in.`,
+          hint: `First convert yards to feet (${yds} × 3), then multiply feet by 12 inches.`
+        };
+      } else {
+        const hrs = randInt(1, 3);
+        const m1 = randInt(15, 45);
+        const m2 = randInt(15, 40);
+        const ans = hrs * 60 + m1 + m2;
+        return {
+          q: `Chloe spends ${hrs} hour${hrs > 1 ? "s" : ""} on ballet, ${m1} minutes on tap, and ${m2} minutes on jazz each week. How many total minutes is that?`,
+          options: makeNumericOptions(ans, " min"),
+          answer: `${fmt(ans)} min`,
+          hint: `Convert ${hrs} hour${hrs > 1 ? "s" : ""} to minutes (${hrs} × 60), then add ${m1} and ${m2}.`
+        };
+      }
+    }
+
+    // --- Unit 2 Generators (Place Value, 10x Relationships, Comparing, Rounding) ---
+    function generatePlaceValueDigit() {
+      const digits = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 5);
+      const num = digits[0] * 10000 + digits[1] * 1000 + digits[2] * 100 + digits[3] * 10 + digits[4];
+      const idx = randInt(0, 3);
+      const multipliers = [10000, 1000, 100, 10];
+      const d = digits[idx];
+      const ans = d * multipliers[idx];
+      const wrongSet = new Set([ans]);
+      [10, 100, 1000, 10000, 100000].forEach(m => {
+        if (d * m !== ans && wrongSet.size < 4) wrongSet.add(d * m);
+      });
+      return {
+        q: `What is the value of the digit ${d} in ${fmt(num)}?`,
+        options: shuffle([...wrongSet]).map(fmt),
+        answer: fmt(ans),
+        hint: `Find the place of ${d} in ${fmt(num)} (ones, tens, hundreds, thousands, or ten-thousands).`
+      };
+    }
+
+    function generateTenTimesPlaceValue() {
+      if (activeRng() < 0.5) {
+        const base = randInt(12, 89) * 10;
+        const times = pick([10, 100]);
+        const ans = base * times;
+        return {
+          q: `What number is ${times} times greater than ${fmt(base)}?`,
+          options: makeNumericOptions(ans),
+          answer: fmt(ans),
+          hint: `Multiplying by ${times} shifts every digit ${times === 10 ? "1 place" : "2 places"} to the left.`
+        };
+      } else {
+        const d = randInt(2, 9);
+        const h = randInt(1, 9);
+        const o = randInt(1, 9);
+        const num = h * 100 + d * 10 + o;
+        const pickNotD = () => {
+          let x;
+          do { x = randInt(1, 9); } while (x === d);
+          return x;
+        };
+        const correct = pickNotD() * 1000 + d * 100 + pickNotD() * 10 + pickNotD();
+        const w1 = pickNotD() * 1000 + pickNotD() * 100 + d * 10 + pickNotD();
+        const w2 = d * 1000 + pickNotD() * 100 + pickNotD() * 10 + pickNotD();
+        const w3 = pickNotD() * 1000 + pickNotD() * 100 + pickNotD() * 10 + d;
+        const rawSet = new Set([correct, w1, w2, w3]);
+        while (rawSet.size < 4) {
+          rawSet.add(pickNotD() * 1000 + pickNotD() * 100 + pickNotD() * 10 + pickNotD());
+        }
+        return {
+          q: `In ${fmt(num)}, the digit ${d} is in the tens place. In which number does ${d} have 10 times that value?`,
+          options: shuffle([...rawSet].map(fmt)),
+          answer: fmt(correct),
+          hint: `10 times the tens place is the hundreds place (${d}00). Find the number with ${d} in the hundreds place.`
+        };
+      }
+    }
+
+    function generateLargestSmallestDigits() {
+      const pool = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4);
+      pool.push(0);
+      const digits = shuffle(pool);
+      const sortedDesc = [...digits].sort((a, b) => b - a);
+      const sortedAsc = [...digits].sort((a, b) => a - b);
+      // Swap leading 0 with smallest non-zero digit
+      const firstNonZeroIdx = sortedAsc.findIndex(x => x > 0);
+      [sortedAsc[0], sortedAsc[firstNonZeroIdx]] = [sortedAsc[firstNonZeroIdx], sortedAsc[0]];
+
+      const wantLargest = activeRng() < 0.5;
+      const ansArr = wantLargest ? sortedDesc : sortedAsc;
+      const ans = Number(ansArr.join(""));
+      return {
+        q: `What is the ${wantLargest ? "LARGEST" : "SMALLEST"} 5-digit number you can make using ${digits.join(", ")} once each? (Do not start with 0.)`,
+        options: makeNumericOptions(ans),
+        answer: fmt(ans),
+        hint: wantLargest
+          ? "Put the largest digits on the left and smallest on the right."
+          : "Put the smallest non-zero digit first, then 0, then the rest from smallest to largest."
+      };
+    }
+
+    function generateCompareNumbers() {
+      const base = randInt(12, 89) * 1000 + randInt(100, 899);
+      const delta = pick([-100, 100, -10, 10, -1000, 1000]);
+      const other = base + delta;
+      const ans = base > other ? ">" : "<";
+      return {
+        q: `Which sign makes the statement true?  ${fmt(base)}  [ ? ]  ${fmt(other)}`,
+        options: [">", "<", "=", "+"],
+        answer: ans,
+        hint: "Compare digits from left to right starting at the greatest place value."
+      };
+    }
+
+    // --- Unit 4 Generators (Multiplicative Comparison & Equations) ---
+    function generateComparisonStatement() {
+      const a = randInt(3, 12);
+      const b = randInt(4, 9);
+      const c = a * b;
+      const correct = `${c} is ${a} times as many as ${b}`;
+      const w1 = `${a} is ${b} times as many as ${c}`;
+      const w2 = `${b} is ${c} times as many as ${a}`;
+      const w3 = `${c} is ${a} more than ${b}`;
+      return {
+        q: `Which comparison statement represents the equation ${a} × ${b} = ${c}?`,
+        options: shuffle([correct, w1, w2, w3]),
+        answer: correct,
+        hint: "The product on the right is the larger total, which equals 'times as many as'."
+      };
+    }
+
+    function generateComparisonUnknownFactor() {
+      const times = randInt(3, 9);
+      const small = randInt(4, 12);
+      const big = times * small;
+      const askTotal = activeRng() < 0.5;
+      const ans = askTotal ? big + small : small;
+      const items = [["stickers", "May", "June"], ["dollars", "September", "October"], ["shells", "Saturday", "Sunday"]];
+      const [unit, t1, t2] = pick(items);
+      return {
+        q: askTotal
+          ? `Ayra collected ${big} ${unit} in ${t1}. That is ${times} times as many as in ${t2}. How many ${unit} did she collect altogether?`
+          : `Ayra collected ${big} ${unit} in ${t1}. That is ${times} times as many as in ${t2}. How many ${unit} did she collect in ${t2}?`,
+        options: makeNumericOptions(ans, ` ${unit}`),
+        answer: `${fmt(ans)} ${unit}`,
+        hint: askTotal
+          ? `First divide ${big} ÷ ${times} to find ${t2}, then add ${big} + ${small}.`
+          : `Divide ${big} ÷ ${times} to find how many in ${t2}.`
+      };
+    }
+
+    function generateAdditiveVsMultiplicative() {
+      const a = randInt(4, 12);
+      const b = randInt(3, 9);
+      const isMult = activeRng() < 0.5;
+      const ans = isMult ? `${a} × ${b}` : `${a} + ${b}`;
+      const qText = isMult
+        ? `Liam has ${a} marbles. Maya has ${b} times as many marbles as Liam. Which expression shows how many marbles Maya has?`
+        : `Liam has ${a} marbles. Maya has ${b} more marbles than Liam. Which expression shows how many marbles Maya has?`;
+      return {
+        q: qText,
+        options: shuffle([`${a} × ${b}`, `${a} + ${b}`, `${a} - ${b}`, `${a} ÷ ${b}`]),
+        answer: ans,
+        hint: isMult ? "'Times as many' means multiplication (×)." : "'More than' means addition (+)."
+      };
+    }
+
+    function generateBarDiagramComparison() {
+      const names = [["Camille", "Alex"], ["Lilith", "Domani"], ["Mia", "Noah"], ["Zoe", "Leo"]];
+      const [n1, n2] = pick(names);
+      const val = randInt(12, 35);
+      const times = randInt(3, 5);
+      const unit = pick(["jumps", "bounces", "stickers", "points"]);
+      const label = `${val} ${unit}`;
+      const correct = `${n2} has ${times} times as many ${unit} as ${n1}.`;
+      const w1 = `${n1} has ${times} times as many ${unit} as ${n2}.`;
+      const w2 = `${n2} has ${times} more ${unit} than ${n1}.`;
+      const w3 = `${n1} has ${times} more ${unit} than ${n2}.`;
+      return {
+        q: "Which situation could be represented by this bar diagram?",
+        svg: makeBarDiagramSvg(n1, label, n2, times, label),
+        options: shuffle([correct, w1, w2, w3]),
+        answer: correct,
+        hint: `Count how many equal ${label} bars ${n2} has compared to ${n1}'s 1 bar.`
+      };
+    }
+
+    // --- Unit 5 Generators (Factors, Primes, Multiples, Patterns) ---
+    function generateFactorPairs() {
+      const bank = [
+        { n: 24, valid: ["1 and 24", "2 and 12", "3 and 8", "4 and 6"], invalid: ["5 and 5", "7 and 3", "4 and 8"] },
+        { n: 36, valid: ["1 and 36", "2 and 18", "3 and 12", "4 and 9", "6 and 6"], invalid: ["8 and 4", "7 and 5", "2 and 16"] },
+        { n: 32, valid: ["1 and 32", "2 and 16", "4 and 8"], invalid: ["3 and 11", "6 and 6", "4 and 9"] },
+        { n: 48, valid: ["1 and 48", "2 and 24", "3 and 16", "4 and 12", "6 and 8"], invalid: ["5 and 9", "7 and 7", "4 and 14"] },
+        { n: 30, valid: ["1 and 30", "2 and 15", "3 and 10", "5 and 6"], invalid: ["4 and 8", "3 and 9", "6 and 6"] }
+      ];
+      const chosen = pick(bank);
+      const correct = pick(chosen.valid);
+      return {
+        q: `Which of these is a factor pair of ${chosen.n}?`,
+        options: shuffle([correct, ...chosen.invalid]),
+        answer: correct,
+        hint: `Multiply the two numbers in each pair—a factor pair of ${chosen.n} must equal ${chosen.n}!`
+      };
+    }
+
+    function generateFactorMultipleTrueFalse() {
+      const cases = [
+        { q: "True or False: 4 is a factor of 32.", a: "True", h: "32 ÷ 4 = 8 with no remainder, so 4 is a factor of 32." },
+        { q: "True or False: 24 is a factor of 8.", a: "False", h: "Factors of 8 are 1, 2, 4, 8 (factors are ≤ 8). 24 is a MULTIPLE of 8." },
+        { q: "True or False: 44 is a multiple of 4.", a: "True", h: "4 × 11 = 44, so 44 is a multiple of 4." },
+        { q: "True or False: 10 is a multiple of 40.", a: "False", h: "Multiples of 40 start at 40, 80, 120... 10 is a FACTOR of 40." },
+        { q: "True or False: All even numbers greater than 2 are composite.", a: "True", h: "Every even number > 2 is divisible by 1, 2, and itself (at least 3 factors)." },
+        { q: "True or False: All odd numbers are prime.", a: "False", h: "Check 9, 15, 21, 27, 39, 51, 87—they are odd but have more than 2 factors!" }
+      ];
+      const item = pick(cases);
+      return { q: item.q, options: ["True", "False"], answer: item.a, hint: item.h };
+    }
+
+    function generateShapePatternTerm() {
+      const shapes = ["square (■)", "circle (●)", "triangle (▲)", "star (★)"];
+      const len = pick([3, 4]);
+      const seq = shapes.slice(0, len);
+      const term = randInt(11, 22);
+      const ans = seq[(term - 1) % len];
+      const preview = [0, 1, 2, 3, 4, 5].map(i => seq[i % len].split(" ")[1].replace(/[()]/g, "")).join(" ");
+      return {
+        q: `What is the ${ordinal(term)} term in this repeating pattern?  ${preview} ...`,
+        options: seq,
+        answer: ans,
+        hint: `The pattern repeats every ${len} shapes. Divide ${term} by ${len} and check the remainder!`
+      };
+    }
+
+    // --- Unit 6 Extra Generator (Area Model Unknown A) ---
+    function generateAreaModelUnknown() {
+      const tensA = randInt(2, 8) * 10;
+      const onesA = randInt(2, 9);
+      const tensB = randInt(2, 7) * 10;
+      const onesB = randInt(2, 9);
+      const box1 = fmt(tensA * tensB);
+      const box2 = fmt(tensB * onesA);
+      const box3 = fmt(onesB * tensA);
+      const box4 = fmt(onesB * onesA);
+      return {
+        q: `Solve for A in this area model:`,
+        svg: makeAreaModelSvg("A", onesA, tensB, onesB, box1, box2, box3, box4),
+        options: makeNumericOptions(tensA),
+        answer: fmt(tensA),
+        hint: `Solve ${tensB} × A = ${box1}.`
+      };
+    }
+
+    // --- Lesson 7.2 & Spiral Extra Generators ---
+    function generateCompatibleNumbers() {
+      const divisor = randInt(4, 9);
+      const qLow = randInt(3, 8) * 10;
+      const qHigh = qLow + 10;
+      const low = divisor * qLow;
+      const high = divisor * qHigh;
+      const dividend = randInt(low + 3, high - 3);
+      const correct = `${low} ÷ ${divisor} = ${qLow} and ${high} ÷ ${divisor} = ${qHigh}`;
+      const w1 = `${low - divisor * 10} ÷ ${divisor} and ${low} ÷ ${divisor}`;
+      const w2 = `${high} ÷ ${divisor} and ${high + divisor * 10} ÷ ${divisor}`;
+      const w3 = `${Math.floor(dividend / 10) * 10} ÷ ${divisor} and ${Math.ceil(dividend / 10) * 10} ÷ ${divisor}`;
+      return {
+        q: `Lesson 7.2 Compatible Numbers: Which pair of compatible numbers best estimates ${dividend} ÷ ${divisor}?`,
+        options: shuffle([correct, w1, w2, w3]),
+        answer: correct,
+        hint: `Find multiples of ${divisor}0 just below and above ${dividend} (${divisor} × ${qLow} = ${low} and ${divisor} × ${qHigh} = ${high}).`
+      };
+    }
+
+    function generateArea() {
+      const l = randInt(6, 16);
+      const w = randInt(4, 12);
+      const area = l * w;
+      return {
+        q: `Find the area of this rectangle (${l} ft long and ${w} ft wide).`,
+        svg: makeRectangleSvg(`${l} ft`, `${w} ft`),
+        options: makeNumericOptions(area, " sq ft"),
+        answer: `${area} sq ft`,
+        hint: `Area = length × width (${l} × ${w}).`
+      };
+    }
+
+    function generateElapsedTime() {
+      const startHour = randInt(1, 6);
+      const startMin = pick([35, 40, 45, 50, 55]);
+      const addMin = randInt(15, 38);
+      const totalMin = startMin + addMin;
+      const endHour = startHour + Math.floor(totalMin / 60);
+      const endMin = totalMin % 60;
+      const endStr = `${endHour}:${String(endMin).padStart(2, "0")}`;
+      return {
+        q: `Ayra arrives at practice at ${startHour}:${startMin} and starts at ${endStr}. How many minutes did she wait?`,
+        options: makeNumericOptions(addMin, " min"),
+        answer: `${addMin} min`,
+        hint: `Count up from ${startHour}:${startMin} to ${endHour}:00 (${60 - startMin} min), then add ${endMin} min.`
+      };
+    }
+
+
+
+
+
+
+
+
+
+    const QUESTION_BANK = fixedQuestions.map((q, idx) => normalizeQuestion(q, TOPIC_ID_TO_NAME[q.topic] || "Unit 2: Place Value", `m_fix_${idx}`));
+
+    function generateQuestionForCategory(category, rand) {
+      activeRng = rand;
+      const gensByCat = {
+        "Unit 2: Place Value": [generatePlaceValueDigit, generateTenTimesPlaceValue, generateExpandedForm, generateRoundingChallenge, generateLargestSmallestDigits, generateCompareNumbers],
+        "Unit 3: Add & Subtract": [generateAddition, generateSubtraction, generateAcrossZeros, generateEstimate, generateMissingNumber, generateTripWordProblem, generateFundraiserProblem, generateMultiStepComparison],
+        "Unit 4: Comparisons": [generateComparisonStatement, generateComparisonUnknownFactor, generateAdditiveVsMultiplicative, generateBarDiagramComparison],
+        "Unit 5: Factors & Primes": [generatePrimeComposite, generateFactorPairs, generateFactorMultipleTrueFalse, generateMultiples, generateNumberPattern, generateShapePatternTerm],
+        "Unit 6: Multiplication": [generateMultiplyEstimate, generateMultiplyByTensThousands, generatePartialProducts, generateDistributiveExpr, generateAreaModelUnknown, generateMultiplicativeComparison, generateMultiStepCost],
+        "Lesson 7.2 & Spiral": [generateCompatibleNumbers, generateDivisionFact, generateRightAngleMissing, generateAngleType, generatePerimeter, generateArea, generateFractionCompare, generateElapsedTime, generateUnitConversion]
+      };
+
+      if (gensByCat[category]) {
+        const raw = pickRandom(gensByCat[category], rand)();
+        return normalizeQuestion(raw, category, "gen_" + Math.floor(rand() * 1e9));
+      }
+
+      const pool = getAllQuestions().filter((q) => q.category === category);
+      if (pool.length > 0) return { ...pickRandom(pool, rand), id: "gen_" + Math.floor(rand() * 1e9) };
+      return normalizeQuestion(generateAddition(), "Unit 3: Add & Subtract", "gen_" + Math.floor(rand() * 1e9));
+    }
+
+    function generateQuestionsFromText(topicName, rawText, limit = 40, rand = Math.random) {
+      activeRng = rand;
+      const trimmed = (rawText || "").trim();
+      if (!trimmed) return [];
+      if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+        try {
+          const parsed = JSON.parse(trimmed);
+          const arr = Array.isArray(parsed) ? parsed : parsed.questions || [];
+          return arr
+            .filter((item) => item && (item.prompt || item.q) && Array.isArray(item.options))
+            .map((item, idx) => normalizeQuestion(item, topicName, `cust_m_${Date.now()}_${idx}`))
+            .slice(0, limit);
+        } catch (e) {}
+      }
+
+      const extracted = [];
+      const lines = trimmed.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      for (let i = 0; i < lines.length; i++) {
+        if (extracted.length >= limit) break;
+        const qMatch = lines[i].match(/^Q[:.\)]\s*(.+)/i);
+        const aMatch = i + 1 < lines.length ? lines[i + 1].match(/^A[:.\)]\s*(.+)/i) : null;
+        if (qMatch && aMatch) {
+          const rawAns = aMatch[1].trim();
+          const num = Number(rawAns.replace(/,/g, ""));
+          if (!Number.isNaN(num) && num > 0) {
+            const opts = makeNumericOptions(num);
+            extracted.push(normalizeQuestion({
+              q: qMatch[1].trim(),
+              options: opts,
+              answer: fmt(num),
+              hint: "Check your place value and work step by step."
+            }, topicName, `qa_m_${Date.now()}_${extracted.length}`));
+          } else {
+            const otherAnswers = Array.from(new Set(
+              lines
+                .filter((_, idx) => idx !== i + 1 && /^A[:.\)]\s*/i.test(lines[idx]))
+                .map((l) => l.replace(/^A[:.\)]\s*/i, "").trim())
+                .filter((a) => a && a !== rawAns)
+            ));
+            const dists = shuffleWithRand(otherAnswers, rand).slice(0, 3);
+            for (const fb of ["None of the above", "Not enough info", "Cannot be determined"]) {
+              if (dists.length >= 3) break;
+              if (fb !== rawAns && !dists.includes(fb)) dists.push(fb);
+            }
+            const opts = shuffleWithRand([rawAns, ...dists], rand);
+            extracted.push({
+              id: `qa_t_${Date.now()}_${extracted.length}`,
+              category: topicName,
+              prompt: qMatch[1].trim(),
+              options: opts,
+              answer: opts.indexOf(rawAns),
+              hint: `Answer from ${topicName}`,
+              explanation: `Correct answer: ${rawAns}`
+            });
+          }
+          i++;
+          continue;
+        }
+
+        const match = lines[i].match(/([\d,]+)\s*([+\-*x×])\s*([\d,]+)/);
+        if (match) {
+          const left = Number(match[1].replace(/,/g, ""));
+          const op = match[2];
+          const right = Number(match[3].replace(/,/g, ""));
+          let ans = null;
+          if (op === "+") ans = left + right;
+          else if (op === "-" && left >= right) ans = left - right;
+          else if (op === "*" || op === "x" || op === "×") ans = left * right;
+          if (ans !== null && ans > 0) {
+            extracted.push(normalizeQuestion({
+              q: `What is ${fmt(left)} ${op === "*" ? "×" : op} ${fmt(right)}?`,
+              options: makeNumericOptions(ans),
+              answer: fmt(ans),
+              hint: "Line up your place values carefully before calculating."
+            }, topicName, `expr_${Date.now()}_${extracted.length}`));
+          }
+        }
+      }
+      return extracted.slice(0, limit);
+    }
+
+
+    // =========================================================================
+    // SHARED QUEST ENGINE (AVATARS, STATE, QUIZ, SCRATCHPAD, HISTORY, SOURCES)
+    // =========================================================================
+      return {
+        TOPIC_META,
+        TOPIC_ID_TO_NAME,
+        QUESTION_BANK,
+        generateQuestionForCategory,
+        generateQuestionsFromText
+      };
+    })();
+
+    const SUBJECT_MODULES = {
+      english: ENGLISH_MODULE,
+      math: MATH_MODULE
+    };
+
+    let TOPIC_META = SUBJECT_MODULES[activeSubject].TOPIC_META;
+    let TOPIC_ID_TO_NAME = SUBJECT_MODULES[activeSubject].TOPIC_ID_TO_NAME || {};
+    let QUESTION_BANK = SUBJECT_MODULES[activeSubject].QUESTION_BANK;
+    let generateQuestionForCategory = SUBJECT_MODULES[activeSubject].generateQuestionForCategory;
+    let generateQuestionsFromText = SUBJECT_MODULES[activeSubject].generateQuestionsFromText;
+
     function makeAnimeSvg({ bg, accent, hair, hairShade, skin, eyes, outfit, style }) {
       const hairBack = {
         spiky: `<path d="M18 46 Q18 14 50 14 Q82 14 82 46 L80 58 L20 58 Z" fill="${hairShade}"/>`,
@@ -3865,16 +5356,37 @@
         topicStats: {},
         soundEnabled: true,
         onboardingDone: false,
+        streakFreezes: 1,
+        subjects: {
+          english: {
+            history: {}, roundLog: [], customSources: [], disabledTopics: [],
+            missedQuestions: [], wrongHistory: [], lastQuizWeakTopics: [], topicStats: {}
+          },
+          math: {
+            history: {}, roundLog: [], customSources: [], disabledTopics: [],
+            missedQuestions: [], wrongHistory: [], lastQuizWeakTopics: [], topicStats: {}
+          }
+        },
         avatar: {
           playerName: "",
-          avatarId: SUBJECT_CONFIG.defaultAvatar,
+          avatarId: "hana",
           accessoryId: "none",
-          colorHex: SUBJECT_CONFIG.defaultColor
+          colorHex: SUBJECT_CONFIG.defaultColor,
+          themeId: "light"
         }
       };
     }
 
-    const PROFILES_META_KEY = `${SUBJECT_CONFIG.storageKey}_profiles`;
+    const THEMES = [
+      { id: "light", label: "Classic", emoji: "☀️", minStars: 0 },
+      { id: "dark", label: "Night Owl", emoji: "🌙", minStars: 0 },
+      { id: "galaxy", label: "Galaxy", emoji: "🌌", minStars: 15 },
+      { id: "ocean", label: "Ocean", emoji: "🌊", minStars: 30 },
+      { id: "sunset", label: "Sunset", emoji: "🌅", minStars: 50 }
+    ];
+
+    const UNIFIED_STORAGE_KEY = "daily_learning_quest_v1";
+    const PROFILES_META_KEY = `${UNIFIED_STORAGE_KEY}_profiles`;
 
     function loadProfilesMeta() {
       try {
@@ -3889,7 +5401,7 @@
       return {
         activeId: "default",
         profiles: [
-          { id: "default", name: "", storageKey: SUBJECT_CONFIG.storageKey }
+          { id: "default", name: "", storageKey: UNIFIED_STORAGE_KEY }
         ]
       };
     }
@@ -3917,32 +5429,152 @@
       return n || "Explorer";
     }
 
+    function emptySubjectBucket() {
+      return {
+        history: {},
+        roundLog: [],
+        customSources: [],
+        disabledTopics: [],
+        missedQuestions: [],
+        wrongHistory: [],
+        lastQuizWeakTopics: [],
+        topicStats: {}
+      };
+    }
+
+    function normalizeSubjectBucket(b) {
+      const base = emptySubjectBucket();
+      if (!b || typeof b !== "object") return base;
+      return {
+        history: b.history && typeof b.history === "object" ? b.history : {},
+        roundLog: Array.isArray(b.roundLog) ? b.roundLog : [],
+        customSources: Array.isArray(b.customSources) ? b.customSources : [],
+        disabledTopics: Array.isArray(b.disabledTopics) ? b.disabledTopics : [],
+        missedQuestions: Array.isArray(b.missedQuestions) ? b.missedQuestions : [],
+        wrongHistory: Array.isArray(b.wrongHistory) ? b.wrongHistory : [],
+        lastQuizWeakTopics: Array.isArray(b.lastQuizWeakTopics) ? b.lastQuizWeakTopics : [],
+        topicStats: b.topicStats && typeof b.topicStats === "object" ? b.topicStats : {}
+      };
+    }
+
+    function syncSubjectToTopLevel(state, subj = activeSubject) {
+      if (!state.subjects) state.subjects = { english: emptySubjectBucket(), math: emptySubjectBucket() };
+      const bucket = normalizeSubjectBucket(state.subjects[subj]);
+      state.subjects[subj] = bucket;
+      state.history = bucket.history;
+      state.roundLog = bucket.roundLog;
+      state.customSources = bucket.customSources;
+      state.disabledTopics = bucket.disabledTopics;
+      state.missedQuestions = bucket.missedQuestions;
+      state.wrongHistory = bucket.wrongHistory;
+      state.lastQuizWeakTopics = bucket.lastQuizWeakTopics;
+      state.topicStats = bucket.topicStats;
+    }
+
+    function saveTopLevelToSubject(state, subj = activeSubject) {
+      if (!state.subjects) state.subjects = { english: emptySubjectBucket(), math: emptySubjectBucket() };
+      state.subjects[subj] = {
+        history: state.history || {},
+        roundLog: state.roundLog || [],
+        customSources: state.customSources || [],
+        disabledTopics: state.disabledTopics || [],
+        missedQuestions: state.missedQuestions || [],
+        wrongHistory: state.wrongHistory || [],
+        lastQuizWeakTopics: state.lastQuizWeakTopics || [],
+        topicStats: state.topicStats || {}
+      };
+    }
+
     function normalizeLoadedState(parsed) {
       const base = defaultState();
-      if (!parsed || typeof parsed !== "object") return base;
+      if (!parsed || typeof parsed !== "object") {
+        syncSubjectToTopLevel(base, activeSubject);
+        return base;
+      }
+      const subjects = {
+        english: normalizeSubjectBucket(parsed.subjects && parsed.subjects.english),
+        math: normalizeSubjectBucket(parsed.subjects && parsed.subjects.math)
+      };
       const merged = {
         ...base,
         ...parsed,
-        history: parsed.history && typeof parsed.history === "object" ? parsed.history : {},
-        roundLog: Array.isArray(parsed.roundLog) ? parsed.roundLog : [],
-        customSources: Array.isArray(parsed.customSources) ? parsed.customSources : [],
-        disabledTopics: Array.isArray(parsed.disabledTopics) ? parsed.disabledTopics : [],
-        missedQuestions: Array.isArray(parsed.missedQuestions) ? parsed.missedQuestions : [],
-        wrongHistory: Array.isArray(parsed.wrongHistory) ? parsed.wrongHistory : [],
-        lastQuizWeakTopics: Array.isArray(parsed.lastQuizWeakTopics) ? parsed.lastQuizWeakTopics : [],
-        topicStats: parsed.topicStats && typeof parsed.topicStats === "object" ? parsed.topicStats : {},
+        subjects,
         soundEnabled: typeof parsed.soundEnabled === "boolean" ? parsed.soundEnabled : true,
+        onboardingDone: Boolean(parsed.onboardingDone),
+        streakFreezes: typeof parsed.streakFreezes === "number" && !Number.isNaN(parsed.streakFreezes) ? parsed.streakFreezes : 1,
         avatar: {
           ...base.avatar,
           ...(parsed.avatar && typeof parsed.avatar === "object" ? parsed.avatar : {})
         }
       };
       if (!AVATARS.some((a) => a.id === merged.avatar.avatarId)) {
-        merged.avatar.avatarId = SUBJECT_CONFIG.defaultAvatar;
+        merged.avatar.avatarId = "hana";
+      }
+      if (!THEMES.some((t) => t.id === merged.avatar.themeId)) {
+        merged.avatar.themeId = "light";
       }
       if (typeof merged.stars !== "number" || Number.isNaN(merged.stars)) merged.stars = 0;
       if (typeof merged.streak !== "number" || Number.isNaN(merged.streak)) merged.streak = 0;
+      syncSubjectToTopLevel(merged, activeSubject);
       return merged;
+    }
+
+    function readLegacyEnglishState() {
+      try {
+        const raw = localStorage.getItem("ayra_english_quest_v2");
+        if (raw) return JSON.parse(raw);
+        const legRaw = localStorage.getItem("ayra_english_quest_v1");
+        if (legRaw) {
+          const leg = JSON.parse(legRaw);
+          leg.roundLog = Object.entries(leg.history || {})
+            .sort((a, b) => b[0].localeCompare(a[0]))
+            .slice(0, 30)
+            .map(([date, r]) => ({ date, mode: "Daily Quest", score: r.correct, total: r.total, pct: r.pct }));
+          return leg;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function readLegacyMathState() {
+      try {
+        const raw = localStorage.getItem("ayra_math_quest_v2");
+        if (raw) return JSON.parse(raw);
+        const pRaw = localStorage.getItem("ayra_math_quest_progress");
+        const sRaw = localStorage.getItem("ayra_math_quest_custom_sources");
+        const aRaw = localStorage.getItem("ayra_math_quest_avatar");
+        if (pRaw || sRaw || aRaw) {
+          const st = emptySubjectBucket();
+          let stars = 0, streak = 0, lastCompletedDate = null, avatar = null;
+          if (pRaw) {
+            const p = JSON.parse(pRaw);
+            streak = typeof p.streak === "number" ? p.streak : 0;
+            lastCompletedDate = p.lastDate || null;
+            if (Array.isArray(p.history)) {
+              st.roundLog = p.history.map((h) => ({ date: h.date, mode: h.mode || "Daily Quest", score: h.score, total: h.total, pct: h.percent }));
+              for (const h of p.history) {
+                if (h.date && (!h.mode || h.mode === "Daily Quest") && !st.history[h.date]) {
+                  st.history[h.date] = { pct: h.percent, correct: h.score, total: h.total };
+                }
+              }
+            }
+          }
+          if (aRaw) {
+            const av = JSON.parse(aRaw);
+            if (typeof av.stars === "number") stars = av.stars;
+            avatar = { playerName: av.playerName || "", avatarId: av.avatarId || "hana", accessoryId: av.accessoryId || "none", colorHex: av.colorHex || "#2563eb" };
+          }
+          if (sRaw) {
+            const cs = JSON.parse(sRaw);
+            if (Array.isArray(cs.questions) && cs.questions.length > 0) {
+              const name = (Array.isArray(cs.files) && cs.files.length > 0) ? cs.files.join(", ") : "Imported Math Source";
+              st.customSources.push({ name, rawText: "", questions: cs.questions.map((q, idx) => normalizeQuestion(q, name, `mig_${idx}`)), addedAt: new Date().toLocaleDateString() });
+            }
+          }
+          return { ...st, stars, streak, lastCompletedDate, avatar };
+        }
+      } catch (_) {}
+      return null;
     }
 
     function loadState() {
@@ -3951,80 +5583,34 @@
         const raw = localStorage.getItem(activeKey);
         if (raw) return normalizeLoadedState(JSON.parse(raw));
 
-        if (activeKey === SUBJECT_CONFIG.storageKey) {
-          // Migrate from legacy English v1
-          if (SUBJECT_CONFIG.legacyEnglishKey) {
-            const legRaw = localStorage.getItem(SUBJECT_CONFIG.legacyEnglishKey);
-            if (legRaw) {
-              const leg = JSON.parse(legRaw);
-              const state = normalizeLoadedState(leg);
-              state.roundLog = Object.entries(state.history)
-                .sort((a, b) => b[0].localeCompare(a[0]))
-                .slice(0, 30)
-                .map(([date, r]) => ({ date, mode: "Daily Quest", score: r.correct, total: r.total, pct: r.pct }));
-              return state;
+        if (activeKey === UNIFIED_STORAGE_KEY) {
+          const eng = readLegacyEnglishState();
+          const math = readLegacyMathState();
+          if (eng || math) {
+            const unified = defaultState();
+            if (eng) unified.subjects.english = normalizeSubjectBucket(eng);
+            if (math) unified.subjects.math = normalizeSubjectBucket(math);
+            unified.stars = (eng && typeof eng.stars === "number" ? eng.stars : 0) + (math && typeof math.stars === "number" ? math.stars : 0);
+            unified.streak = Math.max(eng && eng.streak ? eng.streak : 0, math && math.streak ? math.streak : 0);
+            unified.lastCompletedDate = (eng && eng.lastCompletedDate) || (math && math.lastCompletedDate) || null;
+            unified.streakFreezes = 1 + Math.floor(unified.stars / 50);
+            const avSrc = (eng && eng.avatar) || (math && math.avatar);
+            if (avSrc) {
+              unified.avatar = { ...unified.avatar, ...avSrc };
             }
-          }
-
-          // Migrate from legacy Math v1 (3 keys)
-          if (SUBJECT_CONFIG.legacyMathKeys) {
-            const { progress: pKey, sources: sKey, avatar: aKey } = SUBJECT_CONFIG.legacyMathKeys;
-            const pRaw = localStorage.getItem(pKey);
-            const sRaw = localStorage.getItem(sKey);
-            const aRaw = localStorage.getItem(aKey);
-            if (pRaw || sRaw || aRaw) {
-              const state = defaultState();
-              if (pRaw) {
-                const p = JSON.parse(pRaw);
-                state.streak = typeof p.streak === "number" ? p.streak : 0;
-                state.lastCompletedDate = p.lastDate || null;
-                if (Array.isArray(p.history)) {
-                  state.roundLog = p.history.map((h) => ({
-                    date: h.date,
-                    mode: h.mode || "Daily Quest",
-                    score: h.score,
-                    total: h.total,
-                    pct: h.percent
-                  }));
-                  for (const h of p.history) {
-                    if (h.date && (!h.mode || h.mode === "Daily Quest") && !state.history[h.date]) {
-                      state.history[h.date] = { pct: h.percent, correct: h.score, total: h.total };
-                    }
-                  }
-                }
-              }
-              if (aRaw) {
-                const av = JSON.parse(aRaw);
-                if (typeof av.stars === "number") state.stars = av.stars;
-                state.avatar = {
-                  playerName: av.playerName || "",
-                  avatarId: av.avatarId || SUBJECT_CONFIG.defaultAvatar,
-                  accessoryId: av.accessoryId || "none",
-                  colorHex: av.colorHex || SUBJECT_CONFIG.defaultColor
-                };
-              }
-              if (sRaw) {
-                const cs = JSON.parse(sRaw);
-                if (Array.isArray(cs.questions) && cs.questions.length > 0) {
-                  const name = (Array.isArray(cs.files) && cs.files.length > 0) ? cs.files.join(", ") : "Imported Math Source";
-                  state.customSources.push({
-                    name,
-                    rawText: "",
-                    questions: cs.questions.map((q, idx) => normalizeQuestion(q, name, `mig_${idx}`)),
-                    addedAt: new Date().toLocaleDateString()
-                  });
-                }
-              }
-              return normalizeLoadedState(state);
+            if ((unified.avatar.playerName || "").trim() || unified.stars > 0) {
+              unified.onboardingDone = true;
             }
+            return normalizeLoadedState(unified);
           }
         }
       } catch (e) {}
-      return defaultState();
+      return normalizeLoadedState(null);
     }
 
     function saveState() {
       try {
+        saveTopLevelToSubject(appState, activeSubject);
         localStorage.setItem(getActiveStorageKey(), JSON.stringify(appState));
         const prof = getActiveProfile();
         const trimmed = (appState.avatar && appState.avatar.playerName ? appState.avatar.playerName.trim() : "");
@@ -4102,6 +5688,10 @@
       const rawName = (av.playerName || "").trim();
       const displayName = rawName || "Explorer";
       const pageTitle = rawName ? `${rawName}'s ${SUBJECT_CONFIG.baseTitle}` : SUBJECT_CONFIG.baseTitle;
+      const activeTheme = THEMES.find((t) => t.id === (av.themeId || "light")) || THEMES[0];
+      document.body.dataset.theme = activeTheme.id;
+      const themeQuickBtn = document.getElementById("themeQuickBtn");
+      if (themeQuickBtn) themeQuickBtn.textContent = activeTheme.id === "dark" ? "☀️ Light" : "🌙 Dark";
 
       document.title = pageTitle;
       const appTitleEl = document.getElementById("appTitle");
@@ -4148,6 +5738,31 @@
         `;
       }).join("");
 
+      const themeGridEl = document.getElementById("themeGrid");
+      if (themeGridEl) {
+        themeGridEl.innerHTML = THEMES.map((t) => {
+          const unlocked = stars >= t.minStars;
+          const selected = (av.themeId || "light") === t.id;
+          return `
+            <button class="avatar-choice ${selected ? "selected" : ""} ${unlocked ? "" : "locked"}"
+                    type="button"
+                    ${unlocked ? `data-theme-id="${t.id}"` : "disabled"}
+                    title="${unlocked ? t.label : `Unlock at ${t.minStars} stars`}">
+              <span class="emoji">${unlocked ? t.emoji : "🔒"}</span>
+              <span>${unlocked ? t.label : `${t.minStars}⭐`}</span>
+            </button>
+          `;
+        }).join("");
+        themeGridEl.querySelectorAll("[data-theme-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            appState.avatar.themeId = btn.dataset.themeId;
+            saveState();
+            renderAvatarUI();
+            setAvatarSpeech("Love the new theme! Let's keep learning!", "bounce");
+          });
+        });
+      }
+
       document.getElementById("colorDots").innerHTML = THEME_COLORS.map((c) => `
         <button class="color-dot ${colorHex === c.hex ? "selected" : ""}"
                 type="button"
@@ -4187,8 +5802,12 @@
 
     function awardStars(count) {
       if (!count || count <= 0) return false;
-      const prevLevel = getLevelFromStars(appState.stars);
-      appState.stars = (appState.stars || 0) + count;
+      const prevStars = appState.stars || 0;
+      const prevLevel = getLevelFromStars(prevStars);
+      appState.stars = prevStars + count;
+      if (Math.floor(appState.stars / 50) > Math.floor(prevStars / 50)) {
+        appState.streakFreezes = (appState.streakFreezes || 0) + 1;
+      }
       const newLevel = getLevelFromStars(appState.stars);
       saveState();
       updateHeader();
@@ -4606,6 +6225,12 @@
     function updateHeader() {
       document.getElementById("todayLabel").textContent = `${SUBJECT_CONFIG.subtitle} • ${getFormattedDate()}`;
       document.getElementById("streakCount").textContent = appState.streak || 0;
+      const freezeEl = document.getElementById("freezeCount");
+      if (freezeEl) freezeEl.textContent = appState.streakFreezes || 0;
+      document.getElementById("switchEnglishBtn")?.classList.toggle("active", activeSubject === "english");
+      document.getElementById("switchMathBtn")?.classList.toggle("active", activeSubject === "math");
+      document.getElementById("switchEnglishBtn")?.setAttribute("aria-pressed", String(activeSubject === "english"));
+      document.getElementById("switchMathBtn")?.setAttribute("aria-pressed", String(activeSubject === "math"));
       document.getElementById("starCount").textContent = appState.stars || 0;
       document.getElementById("soundToggleBtn").textContent = appState.soundEnabled ? "🔔 Sound: On" : "🔕 Sound: Off";
 
@@ -5470,12 +7095,21 @@
         appState.stars = (appState.stars || 0) + bonusStars;
       }
 
+      let streakSavedByFreeze = false;
       if (isDailyMode && !alreadyCompletedDaily) {
         if (appState.lastCompletedDate !== todayKey) {
           const yesterday = new Date();
           yesterday.setDate(yesterday.getDate() - 1);
           const yKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, "0")}-${String(yesterday.getDate()).padStart(2, "0")}`;
-          appState.streak = appState.lastCompletedDate === yKey ? (appState.streak || 0) + 1 : 1;
+          if (appState.lastCompletedDate === yKey) {
+            appState.streak = (appState.streak || 0) + 1;
+          } else if (appState.lastCompletedDate && (appState.streak || 0) > 0 && (appState.streakFreezes || 0) > 0) {
+            appState.streakFreezes -= 1;
+            appState.streak = (appState.streak || 0) + 1;
+            streakSavedByFreeze = true;
+          } else {
+            appState.streak = 1;
+          }
           appState.lastCompletedDate = todayKey;
         }
         appState.history[todayKey] = { pct, correct: correctCount, total };
@@ -5844,7 +7478,7 @@
       }
       saveState();
       const id = "p_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5);
-      const storageKey = `${SUBJECT_CONFIG.storageKey}_${id}`;
+      const storageKey = `${UNIFIED_STORAGE_KEY}_${id}`;
       const newProf = { id, name, storageKey };
       profilesMeta.profiles.push(newProf);
       profilesMeta.activeId = id;
@@ -5896,9 +7530,74 @@
       if (e.target === profileModal) profileModal.classList.add("hidden");
     });
 
+
+
+    // =========================================================================
+    // UNIFIED SUBJECT SWITCHER & QUICK THEME TOGGLE
+    // =========================================================================
+    function switchSubject(newSubject) {
+      if (newSubject !== "english" && newSubject !== "math") return;
+      if (newSubject === activeSubject) return;
+
+      if (!quizScreen.classList.contains("hidden") && sessionAnswers.length > 0) {
+        if (!confirm("Switch subjects? Your current quiz in progress will close.")) return;
+      }
+
+      stopSpeech();
+      saveTopLevelToSubject(appState, activeSubject);
+      activeSubject = newSubject;
+      Object.assign(SUBJECT_CONFIG, SUBJECT_CONFIGS[activeSubject]);
+      const mod = SUBJECT_MODULES[activeSubject];
+      TOPIC_META = mod.TOPIC_META;
+      QUESTION_BANK = mod.QUESTION_BANK;
+      TOPIC_ID_TO_NAME = mod.TOPIC_ID_TO_NAME || {};
+      generateQuestionForCategory = mod.generateQuestionForCategory;
+      generateQuestionsFromText = mod.generateQuestionsFromText;
+
+      syncSubjectToTopLevel(appState, activeSubject);
+      selectedFocusTopic = null;
+      selectedCount = SUBJECT_CONFIG.defaultCount || 20;
+      isUnlimitedMode = false;
+      document.querySelectorAll(".count-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.count) === selectedCount);
+      });
+      if (typeof customCountInput !== "undefined" && customCountInput) customCountInput.value = "";
+
+      quizScreen.classList.add("hidden");
+      resultsScreen.classList.add("hidden");
+      sourcesScreen.classList.add("hidden");
+      historyScreen.classList.add("hidden");
+      welcomeScreen.classList.remove("hidden");
+
+      const badgeEl = document.querySelector(".brand-badge");
+      if (badgeEl) badgeEl.textContent = SUBJECT_CONFIG.badgeEmoji;
+
+      saveState();
+      updateHeader();
+      setAvatarSpeech(`Switched to ${SUBJECT_CONFIG.baseTitle}! Let's go, ${getDisplayName()}!`, "bounce");
+    }
+
+    document.getElementById("switchEnglishBtn")?.addEventListener("click", () => switchSubject("english"));
+    document.getElementById("switchMathBtn")?.addEventListener("click", () => switchSubject("math"));
+
+    document.getElementById("themeQuickBtn")?.addEventListener("click", () => {
+      const cur = (appState.avatar && appState.avatar.themeId) || "light";
+      appState.avatar.themeId = cur === "dark" ? "light" : "dark";
+      saveState();
+      renderAvatarUI();
+    });
+
+    // Apply initial badge & count button state
+    const initialBadgeEl = document.querySelector(".brand-badge");
+    if (initialBadgeEl) initialBadgeEl.textContent = SUBJECT_CONFIG.badgeEmoji;
+    document.querySelectorAll(".count-btn").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.count) === selectedCount);
+    });
+
     updateHeader();
     loadExternalQuestions();
     maybeShowOnboarding();
+
   </script>
 </body>
 </html>
