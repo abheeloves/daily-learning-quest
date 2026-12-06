@@ -9,6 +9,7 @@
 *.PNG
 .env
 .processed_files.json
+.synced_sources.json
 watch_and_sync.py
 __pycache__/
 .DS_Store
