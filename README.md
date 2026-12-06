@@ -2,13 +2,12 @@
 
 **Daily Learning Quest** is a free, ad-free, interactive 4th-grade learning web app combining **Daily English Quest** and **Daily Math Quest** in a single unified experience. It runs 100% in the browser with zero external dependencies, no accounts or tracking, and full support for tablets, laptops, and desktop screens.
 
-## 🚀 Live Links
+## 🚀 Live Link
 
-Both GitHub Pages links run the exact same unified app—just starting on a different default subject:
+**Daily Learning Quest** runs on a single unified page with both **English Quest** and **Math Quest** built in:
 
-- **English-first:** https://abheeloves.github.io/kid-english-quest/
-- **Math-first:** https://abheeloves.github.io/kid-math-quest/
-- **Deep links:** Append `?subject=english` or `?subject=math` to either URL to open directly in that subject.
+- **Live App:** https://abheeloves.github.io/kid-english-quest/ *(or https://abheeloves.github.io/daily-learning-quest/ once renamed on GitHub)*
+- **Deep links:** Append `?subject=english` or `?subject=math` to open directly in that subject.
 
 ---
 
