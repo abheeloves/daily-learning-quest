@@ -68,9 +68,10 @@ Powered by **procedural math generators**, visual SVG diagrams (area models, bar
   - **6 Accessories:** None, Star (`10⭐`), Cool Shades (`25⭐`), Scholar (`45⭐`), Royal Crown (`70⭐`), Jetpack (`100⭐`).
   - **5 App Themes:** Classic Light (`0⭐`), Night Owl Dark Mode (`0⭐`), Galaxy (`15⭐`), Ocean (`30⭐`), Sunset (`50⭐`), plus **14 accent colors**.
 
-### Multi-Profile & First-Visit Onboarding
+### Multi-Profile, Cloud Sync & First-Visit Onboarding
 - **First-Visit Welcome:** New visitors are greeted with a friendly setup modal to enter their first name and pick a starter buddy.
 - **Kid Profiles (`👥 Profiles`):** Multiple siblings or classmates sharing one iPad or laptop can each have their own isolated profile with separate stars, streaks, avatars, and progress.
+- **☁️ Cloud Sync Across Devices (`☁️ Sync`):** Connect a Family or Kid Sync Code (e.g. `AYRA-2026`) backed by Firebase Firestore to automatically sync stars, streaks, avatars, and Progress & History across iPad, phone, and laptop—with `localStorage` as an instant offline cache.
 
 ### Parent & Teacher Tools
 - **➕ Add Sources & Generate Questions:** Paste notes, vocabulary lists, math problems, or Q&A text (or import `.txt`/`.json`) to automatically generate custom quiz questions. Toggle individual topics on or off.

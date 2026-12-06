@@ -1226,7 +1226,7 @@
     }
 
     @media print {
-      .subject-switcher, #themeQuickBtn, #freezePill { display: none !important; }
+      .subject-switcher, #themeQuickBtn, #freezePill, #cloudSyncBtn { display: none !important; }
     }
 
   </style>
@@ -1248,6 +1248,7 @@
         <div class="pill" id="freezePill" title="Streak Freezes protect your streak if you miss a day (earn +1 every 50 stars)">🧊 <span id="freezeCount">1</span> freeze</div>
         <div class="pill" title="Total Stars Earned">⭐ <span id="starCount">0</span> stars</div>
         <button id="themeQuickBtn" class="pill" type="button" style="cursor: pointer; font-family: inherit;" title="Toggle Dark / Light Mode">🌙 Theme</button>
+        <button id="cloudSyncBtn" class="pill" type="button" style="cursor: pointer; font-family: inherit;" title="Sync progress across devices">☁️ Sync: Off</button>
         <button id="soundToggleBtn" class="pill" type="button" style="cursor: pointer; font-family: inherit;" title="Toggle sound effects">🔔 Sound: On</button>
         <button id="fullscreenToggleBtn" class="pill" type="button" style="cursor: pointer; font-family: inherit;" title="Toggle fullscreen">⛶ Fullscreen</button>
       </div>
@@ -1556,6 +1557,34 @@
       <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap;">
         <button id="onboardingSkipBtn" class="btn btn-secondary btn-sm" type="button">Skip for now</button>
         <button id="onboardingSaveBtn" class="btn btn-primary" type="button">Let's Go! 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOUD SYNC MODAL -->
+  <div id="cloudSyncModal" class="quest-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cloudSyncTitle">
+    <div class="quest-modal">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px;">
+        <h3 id="cloudSyncTitle">☁️ Cloud Sync Across Devices</h3>
+        <button id="closeCloudSyncBtn" class="btn btn-secondary btn-sm" type="button">✕</button>
+      </div>
+      <p class="hint-text" style="margin: 0 0 12px;">
+        Enter a Family or Kid Sync Code (like <strong>AYRA-2026</strong>) to automatically save &amp; sync your stars, streaks, avatars, and history across iPad, phone, and laptop.
+      </p>
+      <div class="studio-section">
+        <label class="studio-label" for="syncCodeInput">Sync Code</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="syncCodeInput" class="name-input" maxlength="32" placeholder="e.g. AYRA-2026" style="flex: 1; text-transform: uppercase;" />
+          <button id="genSyncCodeBtn" class="btn btn-secondary btn-sm" type="button" title="Generate a random code">🎲 Random</button>
+        </div>
+      </div>
+      <div id="cloudSyncStatusText" class="hint-text" style="min-height: 20px; font-weight: 700; margin: 8px 0 12px;"></div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between;">
+        <button id="disconnectSyncBtn" class="btn btn-danger btn-sm hidden" type="button">Disconnect</button>
+        <div style="display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap;">
+          <button id="syncNowBtn" class="btn btn-secondary btn-sm hidden" type="button">🔄 Sync Now</button>
+          <button id="connectSyncBtn" class="btn btn-primary btn-sm" type="button">☁️ Connect &amp; Sync</button>
+        </div>
       </div>
     </div>
   </div>
@@ -5543,14 +5572,16 @@
         syncSubjectToTopLevel(base, activeSubject);
         return base;
       }
+      const hasSubjectsObj = parsed.subjects && typeof parsed.subjects === "object";
       const subjects = {
-        english: normalizeSubjectBucket(parsed.subjects && parsed.subjects.english),
-        math: normalizeSubjectBucket(parsed.subjects && parsed.subjects.math)
+        english: normalizeSubjectBucket(hasSubjectsObj ? parsed.subjects.english : (activeSubject === "english" ? parsed : null)),
+        math: normalizeSubjectBucket(hasSubjectsObj ? parsed.subjects.math : (activeSubject === "math" ? parsed : null))
       };
       const merged = {
         ...base,
         ...parsed,
         subjects,
+        updatedAt: typeof parsed.updatedAt === "number" ? parsed.updatedAt : 0,
         soundEnabled: typeof parsed.soundEnabled === "boolean" ? parsed.soundEnabled : true,
         onboardingDone: Boolean(parsed.onboardingDone),
         streakFreezes: typeof parsed.streakFreezes === "number" && !Number.isNaN(parsed.streakFreezes) ? parsed.streakFreezes : 1,
@@ -5660,8 +5691,9 @@
       return normalizeLoadedState(null);
     }
 
-    function saveState() {
+    function saveState(skipCloudSync = false) {
       try {
+        if (!skipCloudSync) appState.updatedAt = Date.now();
         saveTopLevelToSubject(appState, activeSubject);
         localStorage.setItem(getActiveStorageKey(), JSON.stringify(appState));
         const prof = getActiveProfile();
@@ -5669,6 +5701,9 @@
         if (prof && prof.name !== trimmed) {
           prof.name = trimmed;
           saveProfilesMeta(profilesMeta);
+        }
+        if (!skipCloudSync && typeof scheduleCloudSync === "function") {
+          scheduleCloudSync();
         }
       } catch (e) {}
     }
@@ -6724,6 +6759,8 @@
       const historyList = document.getElementById("historyList");
 
       const historyEntries = Object.entries(appState.history || {}).sort((a, b) => b[0].localeCompare(a[0]));
+      const engHistoryCount = Object.keys((appState.subjects && appState.subjects.english && appState.subjects.english.history) || {}).length;
+      const mathHistoryCount = Object.keys((appState.subjects && appState.subjects.math && appState.subjects.math.history) || {}).length;
       const avgPct = historyEntries.length
         ? Math.round(historyEntries.reduce((sum, [, r]) => sum + (r.pct || 0), 0) / historyEntries.length)
         : 0;
@@ -6731,7 +6768,7 @@
       summaryGrid.innerHTML = `
         <div class="breakdown-item"><div class="cat-name">Total Stars</div><div class="cat-score">⭐ ${appState.stars || 0}</div></div>
         <div class="breakdown-item"><div class="cat-name">Current Streak</div><div class="cat-score">🔥 ${appState.streak || 0} days</div></div>
-        <div class="breakdown-item"><div class="cat-name">Daily Quests Done</div><div class="cat-score">📅 ${historyEntries.length}</div></div>
+        <div class="breakdown-item"><div class="cat-name">${escapeHtml(SUBJECT_CONFIG.baseTitle)} Done</div><div class="cat-score">📅 ${historyEntries.length} <span style="font-size:0.75rem;font-weight:600;color:var(--muted);">(📚${engHistoryCount} • 🧮${mathHistoryCount})</span></div></div>
         <div class="breakdown-item"><div class="cat-name">Average Daily Score</div><div class="cat-score">📈 ${avgPct}%</div></div>
       `;
 
@@ -6861,18 +6898,20 @@
       if (!confirm("Reset stars, streak, daily history, topic mastery, and missed questions? Custom sources will be kept.")) {
         return;
       }
+      const keptEngSources = (appState.subjects && appState.subjects.english && appState.subjects.english.customSources) || [];
+      const keptMathSources = (appState.subjects && appState.subjects.math && appState.subjects.math.customSources) || [];
       appState = {
         ...appState,
         stars: 0,
         streak: 0,
+        streakFreezes: 1,
         lastCompletedDate: null,
-        history: {},
-        roundLog: [],
-        missedQuestions: [],
-        wrongHistory: [],
-        lastQuizWeakTopics: [],
-        topicStats: {}
+        subjects: {
+          english: { ...emptySubjectBucket(), customSources: keptEngSources },
+          math: { ...emptySubjectBucket(), customSources: keptMathSources }
+        }
       };
+      syncSubjectToTopLevel(appState, activeSubject);
       saveState();
       updateHeader();
       renderHistoryScreen();
@@ -7518,6 +7557,7 @@
       historyScreen.classList.add("hidden");
       welcomeScreen.classList.remove("hidden");
       updateHeader();
+      if (typeof syncOnStartup === "function") syncOnStartup();
       setAvatarSpeech(`Hi ${getDisplayName()}! Ready for your quest!`, "bounce");
     }
 
@@ -7646,9 +7686,238 @@
       btn.classList.toggle("active", Number(btn.dataset.count) === selectedCount);
     });
 
+    // =========================================================================
+    // FIREBASE FIRESTORE CLOUD SYNC (CROSS-DEVICE)
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCySsoJ6ESUi_TIBSxUhmjmuE72TOSUx2I",
+      authDomain: "daily-learning-quest.firebaseapp.com",
+      projectId: "daily-learning-quest",
+      storageBucket: "daily-learning-quest.firebasestorage.app",
+      messagingSenderId: "809846373074",
+      appId: "1:809846373074:web:e28e03d6a78a649392cb0b"
+    };
+
+    const cloudSyncBtn = document.getElementById("cloudSyncBtn");
+    const cloudSyncModal = document.getElementById("cloudSyncModal");
+    const syncCodeInput = document.getElementById("syncCodeInput");
+    const cloudSyncStatusText = document.getElementById("cloudSyncStatusText");
+    const connectSyncBtn = document.getElementById("connectSyncBtn");
+    const syncNowBtn = document.getElementById("syncNowBtn");
+    const disconnectSyncBtn = document.getElementById("disconnectSyncBtn");
+    let cloudSyncTimer = null;
+    let cloudSyncState = "idle"; // idle | syncing | synced | offline | error
+
+    function getSyncStorageKey(profileId = profilesMeta.activeId) {
+      return `${UNIFIED_STORAGE_KEY}_synccode_${profileId}`;
+    }
+
+    function getActiveSyncCode() {
+      try {
+        return localStorage.getItem(getSyncStorageKey()) || "";
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function setActiveSyncCode(code) {
+      try {
+        if (code) localStorage.setItem(getSyncStorageKey(), code);
+        else localStorage.removeItem(getSyncStorageKey());
+      } catch (_) {}
+    }
+
+    function normalizeSyncCode(raw) {
+      return String(raw || "")
+        .trim()
+        .toUpperCase()
+        .replace(/[^A-Z0-9_-]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 32);
+    }
+
+    function getFirestoreDocUrl(code) {
+      return `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/quests/${encodeURIComponent(code)}?key=${encodeURIComponent(FIREBASE_CONFIG.apiKey)}`;
+    }
+
+    function updateCloudSyncUI(statusMsg = "", statusColor = "var(--muted)") {
+      const code = getActiveSyncCode();
+      if (cloudSyncBtn) {
+        if (!code) {
+          cloudSyncBtn.textContent = "☁️ Sync: Off";
+          cloudSyncBtn.title = "Connect a Sync Code to save progress across devices";
+        } else if (cloudSyncState === "syncing") {
+          cloudSyncBtn.textContent = "☁️ Syncing...";
+        } else if (cloudSyncState === "offline" || cloudSyncState === "error") {
+          cloudSyncBtn.textContent = `☁️ ${code} (Offline)`;
+        } else {
+          cloudSyncBtn.textContent = `☁️ ${code}`;
+          cloudSyncBtn.title = `Cloud Sync active (${code})`;
+        }
+      }
+      if (syncNowBtn) syncNowBtn.classList.toggle("hidden", !code);
+      if (disconnectSyncBtn) disconnectSyncBtn.classList.toggle("hidden", !code);
+      if (connectSyncBtn) connectSyncBtn.textContent = code ? "Update Code" : "☁️ Connect & Sync";
+      if (cloudSyncStatusText && statusMsg) {
+        cloudSyncStatusText.style.color = statusColor;
+        cloudSyncStatusText.textContent = statusMsg;
+      }
+    }
+
+    async function fetchCloudDoc(code) {
+      if (typeof fetch !== "function") return null;
+      const res = await fetch(getFirestoreDocUrl(code), { cache: "no-store" });
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error(`Cloud error (${res.status})`);
+      const doc = await res.json();
+      const payloadStr = doc && doc.fields && doc.fields.payload && doc.fields.payload.stringValue;
+      const updatedAtRaw = doc && doc.fields && doc.fields.updatedAt && doc.fields.updatedAt.integerValue;
+      if (!payloadStr) return null;
+      return {
+        state: normalizeLoadedState(JSON.parse(payloadStr)),
+        updatedAt: Number(updatedAtRaw) || 0
+      };
+    }
+
+    async function pushToCloud(code = getActiveSyncCode()) {
+      if (!code || typeof fetch !== "function") return false;
+      cloudSyncState = "syncing";
+      updateCloudSyncUI();
+      saveTopLevelToSubject(appState, activeSubject);
+      const updatedAt = appState.updatedAt || Date.now();
+      appState.updatedAt = updatedAt;
+      try {
+        const res = await fetch(getFirestoreDocUrl(code), {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            fields: {
+              payload: { stringValue: JSON.stringify(appState) },
+              updatedAt: { integerValue: String(updatedAt) },
+              playerName: { stringValue: getDisplayName() }
+            }
+          })
+        });
+        if (!res.ok) throw new Error(`Save failed (${res.status})`);
+        cloudSyncState = "synced";
+        updateCloudSyncUI(`✅ Synced to cloud (${code})!`, "var(--success)");
+        return true;
+      } catch (err) {
+        cloudSyncState = "offline";
+        updateCloudSyncUI(`⚠️ Saved locally; will sync when online (${err.message || "network error"}).`, "var(--warn)");
+        return false;
+      }
+    }
+
+    function scheduleCloudSync() {
+      const code = getActiveSyncCode();
+      if (!code) return;
+      if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(() => {
+        pushToCloud(code);
+      }, 1200);
+    }
+
+    async function syncOnStartup() {
+      const code = getActiveSyncCode();
+      updateCloudSyncUI();
+      if (!code || typeof fetch !== "function") return;
+      cloudSyncState = "syncing";
+      updateCloudSyncUI();
+      try {
+        const cloud = await fetchCloudDoc(code);
+        const localUpdated = appState.updatedAt || 0;
+        if (cloud && cloud.updatedAt > localUpdated) {
+          appState = normalizeLoadedState(cloud.state);
+          appState.updatedAt = cloud.updatedAt;
+          saveState(true);
+          updateHeader();
+          if (!historyScreen.classList.contains("hidden")) renderHistoryScreen();
+          if (onboardingModal && !onboardingModal.classList.contains("hidden")) onboardingModal.classList.add("hidden");
+          cloudSyncState = "synced";
+          updateCloudSyncUI(`✅ Synced latest progress (${code})`, "var(--success)");
+        } else if (!cloud || localUpdated > (cloud ? cloud.updatedAt : 0)) {
+          await pushToCloud(code);
+        } else {
+          cloudSyncState = "synced";
+          updateCloudSyncUI(`✅ Up to date (${code})`, "var(--success)");
+        }
+      } catch (_) {
+        cloudSyncState = "offline";
+        updateCloudSyncUI();
+      }
+    }
+
+    async function connectSyncCode() {
+      if (!syncCodeInput) return;
+      const code = normalizeSyncCode(syncCodeInput.value);
+      if (code.length < 4) {
+        updateCloudSyncUI("Please enter a Sync Code (at least 4 letters or numbers).", "var(--error)");
+        syncCodeInput.focus();
+        return;
+      }
+      syncCodeInput.value = code;
+      cloudSyncState = "syncing";
+      updateCloudSyncUI("⏳ Connecting to cloud...", "var(--muted)");
+      try {
+        const cloud = await fetchCloudDoc(code);
+        const hasLocalProgress = (appState.stars || 0) > 0 ||
+          Object.keys((appState.subjects && appState.subjects.english && appState.subjects.english.history) || {}).length > 0 ||
+          Object.keys((appState.subjects && appState.subjects.math && appState.subjects.math.history) || {}).length > 0;
+
+        if (cloud && (!hasLocalProgress || confirm(`Found saved cloud progress for "${code}" (⭐ ${cloud.state.stars || 0} stars, 🔥 ${cloud.state.streak || 0} streak). Load cloud progress onto this device?`))) {
+          appState = normalizeLoadedState(cloud.state);
+          appState.updatedAt = cloud.updatedAt || Date.now();
+          setActiveSyncCode(code);
+          saveState(true);
+          updateHeader();
+          if (!historyScreen.classList.contains("hidden")) renderHistoryScreen();
+          if (onboardingModal && !onboardingModal.classList.contains("hidden")) onboardingModal.classList.add("hidden");
+          cloudSyncState = "synced";
+          updateCloudSyncUI(`✅ Connected! Loaded ${getDisplayName()}'s progress (${code}).`, "var(--success)");
+        } else {
+          setActiveSyncCode(code);
+          await pushToCloud(code);
+        }
+      } catch (err) {
+        cloudSyncState = "error";
+        updateCloudSyncUI(`Could not connect: ${err.message || "Check internet & Firestore rules."}`, "var(--error)");
+      }
+    }
+
+    cloudSyncBtn?.addEventListener("click", () => {
+      const code = getActiveSyncCode();
+      if (syncCodeInput) syncCodeInput.value = code;
+      updateCloudSyncUI(code ? `Connected to ${code}` : "Not connected yet.", code ? "var(--success)" : "var(--muted)");
+      cloudSyncModal?.classList.remove("hidden");
+      setTimeout(() => syncCodeInput?.focus(), 40);
+    });
+    document.getElementById("closeCloudSyncBtn")?.addEventListener("click", () => cloudSyncModal?.classList.add("hidden"));
+    cloudSyncModal?.addEventListener("click", (e) => { if (e.target === cloudSyncModal) cloudSyncModal.classList.add("hidden"); });
+    document.getElementById("genSyncCodeBtn")?.addEventListener("click", () => {
+      const num = Math.floor(1000 + Math.random() * 9000);
+      const prefix = (getDisplayName().toUpperCase().replace(/[^A-Z0-9]/g, "") || "QUEST").slice(0, 8);
+      if (syncCodeInput) syncCodeInput.value = `${prefix}-${num}`;
+    });
+    connectSyncBtn?.addEventListener("click", connectSyncCode);
+    syncNowBtn?.addEventListener("click", () => syncOnStartup());
+    disconnectSyncBtn?.addEventListener("click", () => {
+      setActiveSyncCode("");
+      cloudSyncState = "idle";
+      if (syncCodeInput) syncCodeInput.value = "";
+      updateCloudSyncUI("Disconnected from Cloud Sync. Progress remains saved on this device.", "var(--muted)");
+    });
+    syncCodeInput?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        connectSyncCode();
+      }
+    });
+
     updateHeader();
     loadExternalQuestions();
     maybeShowOnboarding();
+    syncOnStartup();
 
   </script>
 </body>
