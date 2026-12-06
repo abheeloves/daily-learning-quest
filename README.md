@@ -6,7 +6,7 @@
 
 **Daily Learning Quest** runs on a single unified page with both **English Quest** and **Math Quest** built in:
 
-- **Live App:** https://abheeloves.github.io/kid-english-quest/ *(or https://abheeloves.github.io/daily-learning-quest/ once renamed on GitHub)*
+- **Live App:** https://abheeloves.github.io/daily-learning-quest/
 - **Deep links:** Append `?subject=english` or `?subject=math` to open directly in that subject.
 
 ---
