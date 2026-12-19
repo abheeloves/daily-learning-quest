@@ -28,8 +28,8 @@ Combines a curated question bank (164 built-in questions) with **procedural ques
 | 🔢 **Plurals & Number Rules** | Nouns ending in `-y`/`-ch`/`-sh`, irregular plurals & writing numbers |
 | 🎨 **Mood, Writing Craft & Main Idea** | Mood words, snapshots/thought shots & key details |
 
-### 2. Math Quest (6 Units)
-Powered by **procedural math generators**, visual SVG diagrams (area models, bar diagrams, rectangles, and angles), hints, and a built-in **Show Work / Scratchpad** canvas:
+### 2. Math Quest (7 Units)
+Powered by **procedural math generators**, visual SVG diagrams (area models, bar diagrams, rectangles, angles, fraction bars, and number lines), hints, and a built-in **Show Work / Scratchpad** canvas:
 
 | Unit | Focus Areas |
 | :--- | :--- |
@@ -39,6 +39,7 @@ Powered by **procedural math generators**, visual SVG diagrams (area models, bar
 | 🧩 **Unit 5: Factors & Primes** | Prime & composite numbers, factor pairs, multiples & patterns |
 | ✖️ **Unit 6: Multiplication** | Area models, partial products, distributive property & multi-step cost |
 | 🌀 **Lesson 7.2 & Spiral** | Compatible numbers, division facts, angles, area, perimeter, fractions & time |
+| 🍕 **Unit 8: Fractions & Benchmarks** | Equivalent fractions, number lines, benchmark 1/2 & fraction comparisons |
 
 ---
 

@@ -4080,7 +4080,8 @@
       "Unit 4: Comparisons": { icon: "⚖️", desc: "Multiplicative vs. additive comparisons, bar diagrams & unknown factors" },
       "Unit 5: Factors & Primes": { icon: "🧩", desc: "Prime & composite numbers, factor pairs, multiples & patterns" },
       "Unit 6: Multiplication": { icon: "✖️", desc: "Area models, partial products, distributive property & multi-step cost" },
-      "Lesson 7.2 & Spiral": { icon: "🌀", desc: "Compatible numbers, division facts, angles, area, perimeter, fractions & time" }
+      "Lesson 7.2 & Spiral": { icon: "🌀", desc: "Compatible numbers, division facts, angles, area, perimeter, fractions & time" },
+      "Unit 8: Fractions & Benchmarks": { icon: "🍕", desc: "Equivalent fractions, number lines, benchmark 1/2 & fraction comparisons" }
     };
 
     const TOPIC_ID_TO_NAME = {
@@ -4089,7 +4090,8 @@
       unit4: "Unit 4: Comparisons",
       unit5: "Unit 5: Factors & Primes",
       unit6: "Unit 6: Multiplication",
-      spiral: "Lesson 7.2 & Spiral"
+      spiral: "Lesson 7.2 & Spiral",
+      unit8: "Unit 8: Fractions & Benchmarks"
     };
 
     let activeRng = Math.random;
@@ -4251,8 +4253,167 @@
       </svg>`;
     }
 
-    // --- Curated Study Guide & Worksheet Bank (from Math1 & Math2 PDFs, rotated by day) ---
+    function makeFractionBarSvg(num, den, cols = den) {
+      const rows = Math.ceil(den / cols);
+      const cellW = Math.min(44, Math.floor(240 / cols));
+      const cellH = rows > 1 ? 30 : 38;
+      const totalW = cols * cellW + 16;
+      const totalH = rows * cellH + 16;
+      let cells = "";
+      for (let i = 0; i < den; i++) {
+        const r = Math.floor(i / cols);
+        const c = i % cols;
+        const x = 8 + c * cellW;
+        const y = 8 + r * cellH;
+        const filled = i < num;
+        cells += `<rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" fill="${filled ? "#2563eb" : "#ffffff"}" stroke="#0f172a" stroke-width="1.8"/>`;
+      }
+      return `<svg width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}" xmlns="http://www.w3.org/2000/svg">${cells}</svg>`;
+    }
+
+    function makeFractionNumberLineSvg(num, den) {
+      const left = 26;
+      const right = 274;
+      const y = 42;
+      const span = right - left;
+      let ticks = `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#0f172a" stroke-width="2.5"/>`;
+      ticks += `<polygon points="${left - 6},${y} ${left + 2},${y - 4} ${left + 2},${y + 4}" fill="#0f172a"/>`;
+      ticks += `<polygon points="${right + 6},${y} ${right - 2},${y - 4} ${right - 2},${y + 4}" fill="#0f172a"/>`;
+      for (let i = 0; i <= den; i++) {
+        const x = left + (span * i) / den;
+        ticks += `<line x1="${x.toFixed(1)}" y1="${y - 8}" x2="${x.toFixed(1)}" y2="${y + 8}" stroke="#0f172a" stroke-width="2"/>`;
+        if (i === 0 || i === den) {
+          ticks += `<text x="${x.toFixed(1)}" y="${y + 24}" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">${i === 0 ? "0" : "1"}</text>`;
+        }
+        if (i === num) {
+          ticks += `<circle cx="${x.toFixed(1)}" cy="${y}" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>`;
+        }
+      }
+      return `<svg width="300" height="76" viewBox="0 0 300 76" xmlns="http://www.w3.org/2000/svg">${ticks}</svg>`;
+    }
+
+    // --- Curated Study Guide & Worksheet Bank (from Math1 & Math2 PDFs & Unit 8 Study Guide, rotated by day) ---
     const fixedQuestions = [
+      // Unit 8: Fractions & Benchmarks (from Unit 8 Study Guide / Assessment Form B)
+      {
+        topic: "unit8",
+        q: "Which equivalent fraction completes the equation 3/4 = ? Use the shaded fraction bar to help you.",
+        svg: makeFractionBarSvg(3, 4, 4),
+        options: ["6/4", "3/8", "5/6", "6/8"],
+        answer: "6/8",
+        hint: "Multiply both the numerator and denominator of 3/4 by 2: (3 × 2)/(4 × 2) = 6/8."
+      },
+      {
+        topic: "unit8",
+        q: "Which fraction is equivalent to 2/3?",
+        options: ["8/12", "2/6", "1/2", "4/5"],
+        answer: "8/12",
+        hint: "Multiply both the numerator and denominator of 2/3 by 4: (2 × 4)/(3 × 4) = 8/12."
+      },
+      {
+        topic: "unit8",
+        q: "Maxim writes the equivalent fractions 1/2 and 6/12. To do this, Maxim multiplies the numerator and denominator of 1/2 by ___.",
+        options: ["4", "5", "6", "12"],
+        answer: "6",
+        hint: "Check what times 1 equals 6, and what times 2 equals 12: 1 × 6 = 6 and 2 × 6 = 12."
+      },
+      {
+        topic: "unit8",
+        q: "Which fractions are greater than the benchmark 1/2? (3/8, 4/5, 4/10, 2/6, 2/3, 7/12)",
+        options: ["4/5, 2/3, and 7/12", "3/8, 4/10, and 2/6", "4/5, 4/10, and 7/12", "3/8, 2/3, and 2/6"],
+        answer: "4/5, 2/3, and 7/12",
+        hint: "Compare each numerator to half of its denominator: 4 > 2.5 (4/5), 2 > 1.5 (2/3), and 7 > 6 (7/12)."
+      },
+      {
+        topic: "unit8",
+        q: "Which fraction is less than 3/7?",
+        options: ["2/10", "3/6", "5/8", "2/3"],
+        answer: "2/10",
+        hint: "Use 1/2 as a benchmark! 3/7 is less than 1/2, and 3/6 = 1/2, 5/8 > 1/2, 2/3 > 1/2. Only 2/10 is even smaller than 3/7."
+      },
+      {
+        topic: "unit8",
+        q: "Enessa pours 10/12 quart of lemonade into a glass. How much of a quart is in the glass?",
+        svg: makeFractionBarSvg(10, 12, 6),
+        options: ["5/6 quart", "5/12 quart", "2/12 quart", "2/6 quart"],
+        answer: "5/6 quart",
+        hint: "Divide both the numerator and denominator of 10/12 by 2: (10 ÷ 2)/(12 ÷ 2) = 5/6."
+      },
+      {
+        topic: "unit8",
+        q: "Which fraction is greater than 4/5?",
+        options: ["5/8", "9/10", "4/12", "3/4"],
+        answer: "9/10",
+        hint: "Convert 4/5 to tenths: 4/5 = 8/10. Since 9/10 > 8/10, 9/10 is greater than 4/5!"
+      },
+      {
+        topic: "unit8",
+        q: "Which symbols correctly compare these three pairs?  (1) 1/5 ___ 1/3   (2) 9/10 ___ 7/10   (3) 6/12 ___ 4/8",
+        options: ["<, >, =", ">, >, =", "<, <, =", ">, <, ="],
+        answer: "<, >, =",
+        hint: "Fifths are smaller than thirds (1/5 < 1/3); 9 tenths > 7 tenths; and both 6/12 and 4/8 equal 1/2."
+      },
+      {
+        topic: "unit8",
+        q: "Which fraction comparison is TRUE?",
+        options: ["3/4 < 3/5", "2/8 < 1/4", "5/8 < 4/5", "3/5 < 4/8"],
+        answer: "5/8 < 4/5",
+        hint: "Check with 40ths: 5/8 = 25/40 and 4/5 = 32/40, so 5/8 < 4/5 is TRUE! (Also 2/8 = 1/4, and 3/4 > 3/5.)"
+      },
+      {
+        topic: "unit8",
+        q: "Kwame lives 5/6 of a mile from school. Marco lives 10/12 of a mile from school. Do they live the same distance from school?",
+        options: [
+          "Yes, because 5/6 × 2/2 = 10/12",
+          "No, because 10/12 is greater than 5/6",
+          "No, because 5/6 is greater than 10/12",
+          "No, because the denominators are different"
+        ],
+        answer: "Yes, because 5/6 × 2/2 = 10/12",
+        hint: "Multiply numerator and denominator of 5/6 by 2 to see if it equals 10/12."
+      },
+      {
+        topic: "unit8",
+        q: "How do you know 3/8 is less than 6/10 using the benchmark 1/2?",
+        options: [
+          "3/8 is less than 1/2, and 6/10 is greater than 1/2",
+          "3/8 is greater than 1/2, and 6/10 is less than 1/2",
+          "Both 3/8 and 6/10 are equal to 1/2",
+          "3 is less than 6, so 3/8 is always less than any fraction with 6"
+        ],
+        answer: "3/8 is less than 1/2, and 6/10 is greater than 1/2",
+        hint: "Compare each to 1/2: 4/8 = 1/2 so 3/8 < 1/2, while 5/10 = 1/2 so 6/10 > 1/2."
+      },
+      {
+        topic: "unit8",
+        q: "Look at the point marked on the number line (4/6 of the way from 0 to 1). Which two fractions are equivalent to that point?",
+        svg: makeFractionNumberLineSvg(4, 6),
+        options: ["8/12 and 2/3", "8/10 and 6/8", "2/4 and 1/3", "6/8 and 2/3"],
+        answer: "8/12 and 2/3",
+        hint: "The number line is divided into 6 equal parts, and the dot is at 4/6. Simplify 4/6 ÷ 2/2 = 2/3, and 4/6 × 2/2 = 8/12."
+      },
+      {
+        topic: "unit8",
+        q: "A carpenter is tiling the bathroom floor and wants 6/8 of the tiles to be gray. Which other fractions can represent the gray part?",
+        svg: makeFractionBarSvg(6, 8, 4),
+        options: ["3/4, 9/12, and 12/16", "4/6, 12/18, and 2/3", "3/4, 2/3, and 9/12", "12/18, 9/12, and 12/16"],
+        answer: "3/4, 9/12, and 12/16",
+        hint: "6/8 simplifies to 3/4. Multiply 3/4 by 3/3 = 9/12 and by 4/4 = 12/16!"
+      },
+      {
+        topic: "unit8",
+        q: "At a popcorn party, Cayden's bowl is 6/12 full. The other bowls are: Reese (20/100), Aarav (2/4), Pierce (2/5), Mia (4/6), Nora (5/7), and Aarush (3/8). Which three students have LESS popcorn than Cayden?",
+        options: ["Reese, Pierce, and Aarush", "Aarav, Mia, and Nora", "Reese, Aarav, and Pierce", "Pierce, Mia, and Aarush"],
+        answer: "Reese, Pierce, and Aarush",
+        hint: "Cayden has 6/12 = 1/2. Find the three fractions that are less than 1/2: 20/100 (< 50/100), 2/5 (< 2.5/5), and 3/8 (< 4/8)."
+      },
+      {
+        topic: "unit8",
+        q: "Josiah and Shane are reading the same book. Josiah has read 2/3 of the book. Shane has read 3/4 of the book. Who has read more?",
+        options: ["Shane", "Josiah", "They have read the same amount", "Not enough information"],
+        answer: "Shane",
+        hint: "Rewrite with a common denominator of 12: Josiah = 2/3 = 8/12, Shane = 3/4 = 9/12."
+      },
       // Unit 2: Place Value, Comparing & Rounding
       {
         topic: "unit2",
@@ -5190,6 +5351,105 @@
       };
     }
 
+    function generateEquivalentFractionBar() {
+      const bases = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5], [4, 5], [5, 6]];
+      const [n, d] = pick(bases);
+      const mult = pick([2, 3, 4]);
+      const eqN = n * mult;
+      const eqD = d * mult;
+      const correct = `${eqN}/${eqD}`;
+      const candidates = [
+        `${n}/${eqD}`,
+        `${eqN}/${d}`,
+        `${Math.max(1, eqN - 1)}/${eqD}`,
+        `${eqN}/${eqD + 2}`,
+        `${n + 1}/${d + 2}`,
+        `${eqN + 1}/${eqD}`
+      ].filter((f) => f !== correct && !f.startsWith("0/"));
+      const distractors = [];
+      for (const c of candidates) {
+        if (!distractors.includes(c) && distractors.length < 3) distractors.push(c);
+      }
+      return {
+        q: `Which equivalent fraction completes the equation ${n}/${d} = ? Use the shaded fraction bar to help you.`,
+        svg: makeFractionBarSvg(n, d, d),
+        options: shuffle([correct, ...distractors]),
+        answer: correct,
+        hint: `Multiply both the numerator and denominator of ${n}/${d} by ${mult}: (${n} × ${mult})/(${d} × ${mult}) = ${correct}.`
+      };
+    }
+
+    function generateEquivalentMultiplier() {
+      const bases = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5], [5, 6]];
+      const [n, d] = pick(bases);
+      const mult = randInt(2, 6);
+      const eqN = n * mult;
+      const eqD = d * mult;
+      const name = pick(["Maxim", "Maya", "Leo", "Liam", "Aria", "Noah"]);
+      return {
+        q: `${name} writes the equivalent fractions ${n}/${d} and ${eqN}/${eqD}. To do this, ${name} multiplies the numerator and denominator of ${n}/${d} by ___.`,
+        options: makeNumericOptions(mult),
+        answer: String(mult),
+        hint: `Find what number times ${n} equals ${eqN} (and times ${d} equals ${eqD}).`
+      };
+    }
+
+    function generateBenchmarkHalfCompare() {
+      const greaterThanHalf = ["3/4", "4/5", "2/3", "5/6", "7/12", "5/8", "7/10", "9/12"];
+      const lessThanHalf = ["1/3", "2/5", "3/8", "4/10", "2/6", "5/12", "1/4", "3/10"];
+      const askGreater = randInt(0, 1) === 1;
+      const correct = askGreater ? pick(greaterThanHalf) : pick(lessThanHalf);
+      const pool = askGreater ? lessThanHalf : greaterThanHalf;
+      const distractors = shuffle(pool).slice(0, 3);
+      return {
+        q: `Which fraction is ${askGreater ? "GREATER than" : "LESS than"} the benchmark 1/2?`,
+        options: shuffle([correct, ...distractors]),
+        answer: correct,
+        hint: `Compare each numerator to half of its denominator. A fraction is ${askGreater ? "greater" : "less"} than 1/2 when the numerator is ${askGreater ? "more" : "less"} than half the denominator.`
+      };
+    }
+
+    function generateFractionNumberLineEquiv() {
+      const cases = [
+        { n: 2, d: 4, eq: "1/2", wrong: ["1/3", "2/3", "3/4"] },
+        { n: 2, d: 6, eq: "1/3", wrong: ["1/2", "2/4", "3/6"] },
+        { n: 4, d: 6, eq: "2/3", wrong: ["1/2", "3/4", "5/6"] },
+        { n: 2, d: 8, eq: "1/4", wrong: ["1/2", "2/6", "3/8"] },
+        { n: 6, d: 8, eq: "3/4", wrong: ["2/3", "4/6", "5/8"] },
+        { n: 4, d: 10, eq: "2/5", wrong: ["1/2", "3/5", "3/8"] }
+      ];
+      const item = pick(cases);
+      return {
+        q: `The dot on the number line shows ${item.n}/${item.d}. Which fraction is equivalent to this point?`,
+        svg: makeFractionNumberLineSvg(item.n, item.d),
+        options: shuffle([item.eq, ...item.wrong]),
+        answer: item.eq,
+        hint: `Divide both the numerator and denominator of ${item.n}/${item.d} by 2 to find its equivalent fraction.`
+      };
+    }
+
+    function generateUnit8CompareWordProblem() {
+      const pairs = [
+        { a: "2/3", b: "3/4", bigger: "b", reason: "2/3 = 8/12 and 3/4 = 9/12" },
+        { a: "3/5", b: "4/8", bigger: "a", reason: "3/5 > 1/2 and 4/8 = 1/2" },
+        { a: "3/8", b: "6/10", bigger: "b", reason: "3/8 < 1/2 and 6/10 > 1/2" },
+        { a: "5/8", b: "4/5", bigger: "b", reason: "5/8 = 25/40 and 4/5 = 32/40" },
+        { a: "4/6", b: "5/8", bigger: "a", reason: "4/6 = 16/24 and 5/8 = 15/24" },
+        { a: "5/6", b: "10/12", bigger: "same", reason: "5/6 × 2/2 = 10/12" },
+        { a: "3/4", b: "6/8", bigger: "same", reason: "3/4 × 2/2 = 6/8" }
+      ];
+      const p = pick(pairs);
+      const n1 = pick(["Josiah", "Kwame", "Maya", "Elena"]);
+      const n2 = pick(["Shane", "Marco", "Liam", "Nora"]);
+      const ans = p.bigger === "a" ? n1 : p.bigger === "b" ? n2 : "They read the same amount";
+      return {
+        q: `${n1} read ${p.a} of a book. ${n2} read ${p.b} of the same book. Who read more?`,
+        options: shuffle([n1, n2, "They read the same amount", "Not enough information"]),
+        answer: ans,
+        hint: `Compare ${p.a} and ${p.b}: ${p.reason}.`
+      };
+    }
+
 
 
 
@@ -5208,7 +5468,8 @@
         "Unit 4: Comparisons": [generateComparisonStatement, generateComparisonUnknownFactor, generateAdditiveVsMultiplicative, generateBarDiagramComparison],
         "Unit 5: Factors & Primes": [generatePrimeComposite, generateFactorPairs, generateFactorMultipleTrueFalse, generateMultiples, generateNumberPattern, generateShapePatternTerm],
         "Unit 6: Multiplication": [generateMultiplyEstimate, generateMultiplyByTensThousands, generatePartialProducts, generateDistributiveExpr, generateAreaModelUnknown, generateMultiplicativeComparison, generateMultiStepCost],
-        "Lesson 7.2 & Spiral": [generateCompatibleNumbers, generateDivisionFact, generateRightAngleMissing, generateAngleType, generatePerimeter, generateArea, generateFractionCompare, generateElapsedTime, generateUnitConversion]
+        "Lesson 7.2 & Spiral": [generateCompatibleNumbers, generateDivisionFact, generateRightAngleMissing, generateAngleType, generatePerimeter, generateArea, generateFractionCompare, generateElapsedTime, generateUnitConversion],
+        "Unit 8: Fractions & Benchmarks": [generateEquivalentFractionBar, generateEquivalentMultiplier, generateBenchmarkHalfCompare, generateFractionNumberLineEquiv, generateUnit8CompareWordProblem]
       };
 
       if (gensByCat[category]) {
