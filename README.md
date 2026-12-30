@@ -13,20 +13,21 @@
 
 ## 📚 What It Contains
 
-### 1. English Quest (9 Topics)
-Combines a curated question bank (164 built-in questions) with **procedural question generators** for unlimited fresh practice:
+### 1. English Quest (10 Topics)
+Combines a curated question bank (182 built-in questions) with **procedural question generators** for unlimited fresh practice:
 
 | Topic | Focus Areas |
 | :--- | :--- |
-| 🌱 **Roots & Vocabulary** | Units 1–5 Greek & Latin roots (`hydr`/`aqu`/`mar`, `vis`/`aud`/`phon`, `mem`/`ology`/`sci`, `dict`/`scrib`/`graph`) |
+| 🌱 **Roots & Vocabulary** | Units 1–5 & Unit 7 Greek & Latin roots (`hydr`/`aqu`/`mar`, `vis`/`aud`/`phon`, `mem`/`ology`/`sci`, `dict`/`scrib`/`graph`, `mob`/`mot`, `tract`, `tend`/`tens`/`tent`) |
 | 🏛️ **Capitalization** | Buildings, businesses, organizations, parks, landforms & book titles |
 | ✂️ **Subjects & Predicates** | Simple vs. compound subjects, fragments & sentence types |
 | ✉️ **Dates, Letters & Editing** | Commas in dates/cities, friendly letters & spacing |
-| 📖 **Reading Comprehension** | Passages including *All Summer in a Day*, Walt Disney, Edwin Binney, Helen Keller & Clara Barton |
+| 📖 **Reading Comprehension** | Passages including *All Summer in a Day*, Walt Disney, Edwin Binney, Helen Keller, Clara Barton & *The Circulatory Story* |
 | 💬 **Quotation Marks & Dialogue** | Speaker tags, commas, capitals & end marks inside quotes |
 | ⚡ **Verbs: Action, Linking & Helping** | Physical vs. mental action, linking verb test & verb phrases |
 | 🔢 **Plurals & Number Rules** | Nouns ending in `-y`/`-ch`/`-sh`, irregular plurals & writing numbers |
 | 🎨 **Mood, Writing Craft & Main Idea** | Mood words, snapshots/thought shots & key details |
+| 🧩 **Sentences, Tenses & Grammar Craft** | Progressive tenses, relative pronouns/adverbs, FANBOYS, fragments, run-ons, homophones & informative essay structure |
 
 ### 2. Math Quest (7 Units)
 Powered by **procedural math generators**, visual SVG diagrams (area models, bar diagrams, rectangles, angles, fraction bars, and number lines), hints, and a built-in **Show Work / Scratchpad** canvas:

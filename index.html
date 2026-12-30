@@ -1854,6 +1854,207 @@
 
     const ENGLISH_MODULE = (() => {
     const QUESTION_BANK = [
+      // --- GREEK & LATIN ROOTS: UNIT 7 (mob/mot, tract, tend/tens/tent) from Reading_12302026.pdf ---
+      {
+        id: "r7_1",
+        category: "Roots & Vocabulary",
+        prompt: "What does the Latin root 'mob/mot' mean in words like 'mobile', 'motive', and 'motivation'?",
+        options: ["move", "pull or draw", "stretch or give", "see or look"],
+        answer: 0,
+        explanation: "The Latin root 'mob/mot' means 'move' (like a mobile phone that moves from place to place)."
+      },
+      {
+        id: "r7_2",
+        category: "Roots & Vocabulary",
+        prompt: "Which word means 'to reduce the strength, value, or importance of something'?",
+        options: ["detract", "contract", "extend", "motive"],
+        answer: 0,
+        explanation: "'De-' (down/away) + 'tract' (pull) = detract, meaning to pull away from or reduce the value of something."
+      },
+      {
+        id: "r7_3",
+        category: "Roots & Vocabulary",
+        prompt: "When you flex your bicep, the muscle becomes shorter and smaller. Which Unit 7 word describes this?",
+        options: ["contract", "extend", "detract", "contentious"],
+        answer: 0,
+        explanation: "'Contract' comes from 'tract' (pull) and means to make something smaller or shorter."
+      },
+      {
+        id: "r7_4",
+        category: "Roots & Vocabulary",
+        prompt: "What does the word 'contentious' mean?",
+        options: [
+          "Likely to cause people to argue or disagree",
+          "The condition of being eager to act or work",
+          "Able to move from one place to another",
+          "To straighten out or stretch out an arm or leg"
+        ],
+        answer: 0,
+        explanation: "'Contentious' uses the root 'tent' (stretch/strain) and means likely to cause people to argue or disagree."
+      },
+      {
+        id: "r7_5",
+        category: "Roots & Vocabulary",
+        prompt: "Which word means 'to cause something, such as your arm or leg, to straighten out or stretch out'?",
+        options: ["extend", "tension", "attention", "tractor"],
+        answer: 0,
+        explanation: "'Extend' uses the Latin root 'tend' (stretch) and means to straighten or stretch out."
+      },
+      {
+        id: "r7_6",
+        category: "Roots & Vocabulary",
+        prompt: "After the friends argued, there was an uneasy feeling in the room that made it hard to relax. Which word fits best?",
+        options: ["tension", "motivation", "motive", "mobile"],
+        answer: 0,
+        explanation: "'Tension' (root 'tens' = stretch) means the amount something is stretched, or an uneasy feeling that makes it difficult to relax."
+      },
+      // --- READING COMPREHENSION: THE CIRCULATORY STORY (Reading_12302026.pdf) ---
+      {
+        id: "rc_circ_1",
+        category: "Reading Comprehension",
+        passage: "From 'Saddle Up That Cell' (The Circulatory Story by Mary Corcoran): An erythrocyte is also known as a red blood cell, and it's your ride. These cells carry oxygen. Instead of a suitcase, the oxygen attaches to a chemical called hemoglobin that's found in red blood cells. With hemoglobin's help, blood can transport oxygen to all parts of the body, including cells and tissues, which need a constant supply of oxygen (O2) in order to work.",
+        prompt: "In the sentence 'With hemoglobin's help, blood can transport oxygen to all parts of the body,' what does the word 'transport' mean?",
+        options: ["take", "remove", "change", "block"],
+        answer: 0,
+        explanation: "Transport means to take or carry from one place to another—the passage gives the clue 'cells carry oxygen'."
+      },
+      {
+        id: "rc_circ_2",
+        category: "Reading Comprehension",
+        passage: "From 'Saddle Up That Cell' (The Circulatory Story): See the red thing that looks like an inner tube without the hole? It's an erythrocyte, also known as a red blood cell. These cells carry oxygen. Oxygen attaches to hemoglobin inside red blood cells so blood can transport oxygen to all parts of the body.",
+        prompt: "Which piece of text evidence BEST shows the meaning of 'transport'?",
+        options: [
+          "\"cells carry oxygen\"",
+          "\"looks like an inner tube without the hole\"",
+          "\"It's an erythrocyte\"",
+          "\"attaches to a chemical called hemoglobin\""
+        ],
+        answer: 0,
+        explanation: "'Cells carry oxygen' directly explains that transporting oxygen means carrying or taking it to parts of the body."
+      },
+      {
+        id: "rc_circ_3",
+        category: "Reading Comprehension",
+        passage: "From 'Saddle Up That Cell' (The Circulatory Story): An erythrocyte is a red blood cell. With hemoglobin's help, blood can transport oxygen to all parts of the body, including cells and tissues, which need a constant supply of oxygen in order to work.",
+        prompt: "What is the MAIN IDEA of this passage from The Circulatory Story?",
+        options: [
+          "Erythrocytes supply oxygen to all parts of the body.",
+          "Erythrocytes look like inner tubes without the hole.",
+          "Erythrocytes are also known as red blood cells.",
+          "Erythrocytes have a chemical called hemoglobin."
+        ],
+        answer: 0,
+        explanation: "The other sentences are supporting details—the main idea is that erythrocytes (red blood cells) supply oxygen to all parts of the body."
+      },
+      {
+        id: "rc_circ_4",
+        category: "Reading Comprehension",
+        passage: "From The Circulatory Story (The Aorta): The aorta is the largest artery in the body, and all blood travels through it before heading off to other places. As you travel through the aorta, it forms an arch with three blood vessels that branch out to reach the rest of the body.",
+        prompt: "What is the MAIN IDEA of the aorta passage?",
+        options: [
+          "All blood travels through one artery, the aorta, to reach the rest of the body.",
+          "All arteries have thick, elastic walls.",
+          "The aorta forms an arch in the chest.",
+          "Three blood vessels are arteries."
+        ],
+        answer: 0,
+        explanation: "The passage's central point is that all blood travels through the aorta before branching out to reach the rest of the body."
+      },
+      // --- SENTENCES, TENSES & GRAMMAR CRAFT (Reading_12302026.pdf) ---
+      {
+        id: "gc_1",
+        category: "Sentences, Tenses & Grammar Craft",
+        prompt: "Which sentence uses the PAST PROGRESSIVE verb tense?",
+        options: [
+          "The students were studying for their reading quiz.",
+          "The students are studying for their reading quiz.",
+          "The students will be studying for their reading quiz.",
+          "The students studied for their reading quiz."
+        ],
+        answer: 0,
+        explanation: "Past progressive uses 'was' or 'were' + an -ing verb ('were studying')."
+      },
+      {
+        id: "gc_2",
+        category: "Sentences, Tenses & Grammar Craft",
+        prompt: "Which sentence uses the FUTURE PROGRESSIVE verb tense?",
+        options: [
+          "Tomorrow afternoon, we will be visiting the science museum.",
+          "Right now, we are visiting the science museum.",
+          "Yesterday, we were visiting the science museum.",
+          "We visited the science museum last week."
+        ],
+        answer: 0,
+        explanation: "Future progressive uses 'will be' + an -ing verb ('will be visiting')."
+      },
+      {
+        id: "gc_3",
+        category: "Sentences, Tenses & Grammar Craft",
+        prompt: "Choose the correct relative adverb to complete the sentence: 'This is the park ___ we played soccer last Saturday.'",
+        options: ["where", "when", "why", "who"],
+        answer: 0,
+        explanation: "Use 'where' for places, 'when' for times, and 'why' for reasons."
+      },
+      {
+        id: "gc_4",
+        category: "Sentences, Tenses & Grammar Craft",
+        prompt: "Identify this group of words: 'Running quickly down the grassy hill toward the pond.'",
+        options: ["Sentence fragment", "Complete sentence", "Run-on sentence", "Compound sentence"],
+        answer: 0,
+        explanation: "It is missing a subject (who is running?) and a main verb, so it is a sentence fragment."
+      },
+      {
+        id: "gc_5",
+        category: "Sentences, Tenses & Grammar Craft",
+        prompt: "Which sentence is a RUN-ON sentence that needs to be fixed?",
+        options: [
+          "I love reading mystery books my sister prefers funny comics.",
+          "I love reading mystery books, and my sister prefers funny comics.",
+          "I love reading mystery books. My sister prefers funny comics.",
+          "Although I love mystery books, my sister prefers funny comics."
+        ],
+        answer: 0,
+        explanation: "Two complete sentences are smashed together with no punctuation or FANBOYS conjunction—that's a run-on sentence!"
+      },
+      {
+        id: "gc_6",
+        category: "Sentences, Tenses & Grammar Craft",
+        prompt: "Which sentence uses a comma and a FANBOYS coordinating conjunction correctly to make a compound sentence?",
+        options: [
+          "We wanted to play outside, but it started raining.",
+          "We wanted to play outside but, it started raining.",
+          "We wanted to play, outside but it started raining.",
+          "We wanted to play outside, it started raining."
+        ],
+        answer: 0,
+        explanation: "Place the comma right BEFORE the FANBOYS conjunction ('but') joining two complete sentences."
+      },
+      {
+        id: "gc_7",
+        category: "Sentences, Tenses & Grammar Craft",
+        prompt: "In an informative essay, which three parts belong in the INTRODUCTION paragraph?",
+        options: [
+          "Hook, Introduce the topic, and Focus Statement",
+          "Topic Sentence, Evidence, and Elaboration",
+          "Restate Focus Statement, Ending Thoughts, and Bibliography",
+          "Dialogue, Plot Twist, and Setting"
+        ],
+        answer: 0,
+        explanation: "An informative essay introduction starts with a Hook, introduces the topic, and states the Focus Statement."
+      },
+      {
+        id: "gc_8",
+        category: "Sentences, Tenses & Grammar Craft",
+        prompt: "Choose the sentence that puts the adjectives in the natural order:",
+        options: [
+          "She adopted two adorable little brown puppies.",
+          "She adopted brown little adorable two puppies.",
+          "She adopted little brown two adorable puppies.",
+          "She adopted adorable two brown little puppies."
+        ],
+        answer: 0,
+        explanation: "Adjectives follow the natural order: Number (two) → Opinion (adorable) → Size (little) → Color (brown)."
+      },
       // --- GREEK & LATIN ROOTS: UNIT 1 (hydr, aqu, mar) ---
       {
         id: "r1_1",
@@ -3416,18 +3617,29 @@
     // PROCEDURAL QUESTION GENERATORS (UNLIMITED QUESTIONS ACROSS ALL TOPICS)
     // =========================================================================
     const TOPIC_META = {
-      "Roots & Vocabulary": { icon: "🌱", desc: "Units 1–5: hydr/aqu/mar, vis/aud/phon, mem/ology/sci, dict/scrib/graph" },
+      "Roots & Vocabulary": { icon: "🌱", desc: "Units 1–5 & Unit 7: hydr/aqu/mar, vis/aud/phon, mem/ology/sci, dict/scrib/graph, mob/mot, tract, tend" },
       "Capitalization": { icon: "🏛️", desc: "Buildings, businesses, organizations, parks, landforms & book titles" },
       "Subjects & Predicates": { icon: "✂️", desc: "Simple vs. compound subjects, fragments & sentence types" },
       "Dates, Letters & Editing": { icon: "✉️", desc: "Commas in dates/cities, friendly letters & spacing" },
-      "Reading Comprehension": { icon: "📖", desc: "All Summer in a Day, Walt Disney, Edwin Binney, Helen Keller & Clara Barton" },
+      "Reading Comprehension": { icon: "📖", desc: "All Summer in a Day, Walt Disney, Edwin Binney, Helen Keller, Clara Barton & The Circulatory Story" },
       "Quotation Marks & Dialogue": { icon: "💬", desc: "Speaker tags, commas, capitals & end marks inside quotes" },
       "Verbs: Action, Linking & Helping": { icon: "⚡", desc: "Physical vs. mental action, linking verb test & verb phrases" },
       "Plurals & Number Rules": { icon: "🔢", desc: "Nouns ending in -y/-ch/-sh, irregular plurals & writing numbers" },
-      "Mood, Writing Craft & Main Idea": { icon: "🎨", desc: "Mood words, snapshots/thought shots & key details" }
+      "Mood, Writing Craft & Main Idea": { icon: "🎨", desc: "Mood words, snapshots/thought shots & key details" },
+      "Sentences, Tenses & Grammar Craft": { icon: "🧩", desc: "Progressive tenses, relative adverbs/pronouns, FANBOYS, fragments, run-ons & essay structure" }
     };
 
     const ROOT_WORDS = [
+      { word: "mobile", root: "mob/mot (move)", def: "able to move from one place to another" },
+      { word: "motivation", root: "mob/mot (move)", def: "the condition of being eager to act or work" },
+      { word: "motive", root: "mob/mot (move)", def: "a reason for doing something" },
+      { word: "tractor", root: "tract (pull, draw)", def: "a large vehicle used to pull farm equipment" },
+      { word: "detract", root: "tract (pull, draw)", def: "to reduce the strength, value, or importance of something" },
+      { word: "contract", root: "tract (pull, draw)", def: "to make something smaller or shorter; to become smaller" },
+      { word: "attention", root: "tend/tens/tent (stretch, give)", def: "the act or power of carefully thinking about, listening to, or watching someone or something" },
+      { word: "extend", root: "tend/tens/tent (stretch, give)", def: "to cause something, such as your arm or leg, to straighten out or stretch out" },
+      { word: "tension", root: "tend/tens/tent (stretch, give)", def: "the amount that something is stretched; an uneasy feeling that makes it difficult to relax" },
+      { word: "contentious", root: "tend/tens/tent (stretch, give)", def: "likely to cause people to argue or disagree" },
       { word: "dehydrate", root: "hydr (water)", def: "to lose water or moisture; to become dry" },
       { word: "hydroelectric", root: "hydr (water)", def: "electricity made from the energy of falling water" },
       { word: "hydrant", root: "hydr (water)", def: "an upright street pipe with a nozzle for fighting fires" },
@@ -4021,6 +4233,108 @@
 
 
 
+    function generateProceduralGrammarCraft(rand) {
+      const mode = Math.floor(rand() * 5);
+      if (mode === 0) {
+        const subjects = ["The 4th graders", "My friends", "The soccer players", "The scientists"];
+        const verbs = ["practicing", "building", "reading", "exploring", "painting"];
+        const objs = ["for the big show", "a model volcano", "a mystery novel", "the nature trail", "a colorful mural"];
+        const subj = pickRandom(subjects, rand);
+        const v = pickRandom(verbs, rand);
+        const obj = pickRandom(objs, rand);
+        const tenses = [
+          { label: "PAST PROGRESSIVE", aux: "were", exp: "Past progressive uses 'was/were' + an -ing verb." },
+          { label: "PRESENT PROGRESSIVE", aux: "are", exp: "Present progressive uses 'am/is/are' + an -ing verb." },
+          { label: "FUTURE PROGRESSIVE", aux: "will be", exp: "Future progressive uses 'will be' + an -ing verb." }
+        ];
+        const chosen = pickRandom(tenses, rand);
+        const correct = `${subj} ${chosen.aux} ${v} ${obj}.`;
+        const distractors = tenses.filter((t) => t.label !== chosen.label).map((t) => `${subj} ${t.aux} ${v} ${obj}.`);
+        distractors.push(`${subj} ${v.replace(/ing$/, "ed")} ${obj}.`);
+        const opts = shuffleWithRand([correct, ...distractors], rand);
+        return {
+          id: "gen_gc_prog_" + Math.floor(rand() * 1e9),
+          category: "Sentences, Tenses & Grammar Craft",
+          prompt: `Which sentence is written in the ${chosen.label} verb tense?`,
+          options: opts,
+          answer: opts.indexOf(correct),
+          explanation: chosen.exp
+        };
+      }
+      if (mode === 1) {
+        const items = [
+          { s: "That is the library ___ I borrowed my favorite book.", ans: "where", exp: "'Where' refers to a place (the library)." },
+          { s: "Summer is the season ___ we go swimming every day.", ans: "when", exp: "'When' refers to a time or season." },
+          { s: "Do you know the reason ___ the sky looks blue?", ans: "why", exp: "'Why' refers to a reason." },
+          { s: "The coach ___ taught us soccer won an award.", ans: "who", exp: "Use the relative pronoun 'who' for people." },
+          { s: "The student ___ project won first place smiled proudly.", ans: "whose", exp: "Use 'whose' to show possession (the student's project)." }
+        ];
+        const it = pickRandom(items, rand);
+        const pool = ["where", "when", "why", "who", "whose", "which"].filter((w) => w !== it.ans);
+        const opts = shuffleWithRand([it.ans, ...shuffleWithRand(pool, rand).slice(0, 3)], rand);
+        return {
+          id: "gen_gc_rel_" + Math.floor(rand() * 1e9),
+          category: "Sentences, Tenses & Grammar Craft",
+          prompt: `Choose the best word to complete the sentence: "${it.s}"`,
+          options: opts,
+          answer: opts.indexOf(it.ans),
+          explanation: it.exp
+        };
+      }
+      if (mode === 2) {
+        const items = [
+          { text: "Walking slowly across the wooden bridge.", ans: "Sentence fragment", exp: "It is missing a subject and complete verb, so it is a fragment." },
+          { text: "Because the rain stopped before recess.", ans: "Sentence fragment", exp: "A dependent clause starting with 'Because' cannot stand alone—it is a fragment." },
+          { text: "The puppy chased the red ball it barked loudly.", ans: "Run-on sentence", exp: "Two complete sentences are joined with no punctuation or conjunction—that is a run-on." },
+          { text: "We packed our lunches we forgot the water bottles.", ans: "Run-on sentence", exp: "Two complete thoughts are fused together without a period or comma + FANBOYS." },
+          { text: "Maya finished her math quest, and she earned five bonus stars.", ans: "Complete compound sentence", exp: "Two complete thoughts properly joined with a comma and the FANBOYS word 'and'." }
+        ];
+        const it = pickRandom(items, rand);
+        const opts = shuffleWithRand(["Sentence fragment", "Run-on sentence", "Complete compound sentence", "Exclamatory question"], rand);
+        return {
+          id: "gen_gc_frag_" + Math.floor(rand() * 1e9),
+          category: "Sentences, Tenses & Grammar Craft",
+          prompt: `How would you classify this group of words?\n"${it.text}"`,
+          options: opts,
+          answer: opts.indexOf(it.ans),
+          explanation: it.exp
+        };
+      }
+      if (mode === 3) {
+        const items = [
+          { s: "___ going to visit the aquarium on Saturday!", ans: "They're", opts: ["They're", "Their", "There", "Theres"], exp: "'They're' is the contraction for 'they are'." },
+          { s: "Please put the science folders over ___ on the shelf.", ans: "there", opts: ["there", "their", "they're", "theirs"], exp: "'There' refers to a place." },
+          { s: "The campers forgot ___ flashlights in the tent.", ans: "their", opts: ["their", "there", "they're", "they"], exp: "'Their' shows ownership (belonging to the campers)." },
+          { s: "This backpack is ___ heavy to carry up the stairs.", ans: "too", opts: ["too", "to", "two", "tow"], exp: "'Too' means 'excessively' or 'also'." }
+        ];
+        const it = pickRandom(items, rand);
+        const opts = shuffleWithRand(it.opts, rand);
+        return {
+          id: "gen_gc_hom_" + Math.floor(rand() * 1e9),
+          category: "Sentences, Tenses & Grammar Craft",
+          prompt: `Choose the correct homophone: "${it.s}"`,
+          options: opts,
+          answer: opts.indexOf(it.ans),
+          explanation: it.exp
+        };
+      }
+      const essayItems = [
+        { q: "In an informative essay, what is the purpose of a HOOK in the introduction?", ans: "To grab the reader's attention right away", wrongs: ["To list every bibliography source", "To summarize the final paragraph", "To introduce a surprise plot twist"], exp: "A hook opens the introduction by grabbing the reader's interest." },
+        { q: "Which elements belong inside each BODY PARAGRAPH of an informative essay?", ans: "Topic Sentence, Evidence, Elaboration, and Concluding Sentence", wrongs: ["Only a Hook and a Title", "Only a list of random facts with no explanation", "Just a Focus Statement repeated three times"], exp: "Strong body paragraphs include a Topic Sentence, Evidence from the text, Elaboration explaining it, and a Concluding Sentence." },
+        { q: "What should the CONCLUSION paragraph of an informative essay do?", ans: "Restate the Focus Statement in fresh words and leave ending thoughts", wrongs: ["Introduce a brand-new unrelated topic", "Start a new story with dialogue", "Copy the introduction word for word"], exp: "A conclusion wraps up the essay by restating the focus statement and sharing final thoughts." }
+      ];
+      const it = pickRandom(essayItems, rand);
+      const opts = shuffleWithRand([it.ans, ...it.wrongs], rand);
+      return {
+        id: "gen_gc_essay_" + Math.floor(rand() * 1e9),
+        category: "Sentences, Tenses & Grammar Craft",
+        prompt: it.q,
+        options: opts,
+        answer: opts.indexOf(it.ans),
+        explanation: it.exp
+      };
+    }
+
     function generateQuestionForCategory(category, rand) {
       if (category === "Roots & Vocabulary") return generateProceduralRoots(rand);
       if (category === "Capitalization") return generateProceduralCapitalization(rand);
@@ -4031,6 +4345,7 @@
       if (category === "Verbs: Action, Linking & Helping") return generateProceduralVerbs(rand);
       if (category === "Plurals & Number Rules") return generateProceduralPluralsNumbers(rand);
       if (category === "Mood, Writing Craft & Main Idea") return generateProceduralMoodWriting(rand);
+      if (category === "Sentences, Tenses & Grammar Craft") return generateProceduralGrammarCraft(rand);
 
       const matchingCustom = (appState.customSources || []).find((s) => s.name === category);
       if (matchingCustom && matchingCustom.rawText && rand() < 0.5) {
