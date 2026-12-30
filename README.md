@@ -57,6 +57,8 @@ Powered by **procedural math generators**, visual SVG diagrams (area models, bar
 - **Topic Focus:** Click any topic card to drill that specific skill, or practice a balanced mix across all active topics.
 - **Adaptive Mistake Coach:** Missed questions are saved to a **Review Missed** queue and a **Tricky Questions History** log with kid-friendly explanations. Future quizzes automatically boost practice on recently missed topics.
 - **Interactive Tools:**
+  - **⏱️ Editable 30-Min Study Stopwatch:** Tracks daily study minutes across English & Math (auto-starts during quizzes, pauses when the tab is hidden, editable goal from `1`–`180` min, awards `+10⭐` + confetti upon hitting the daily goal).
+  - **🎮 Unlockable Reward Arcade:** Once both today's **English Quest** and **Math Quest** are completed, unlocks two educational brain games—**⚡ Math Dash (60s)** and **🔤 Word Scramble (Greek & Latin Roots)**—with high scores and bonus stars.
   - **🔊 Read Aloud:** Uses the browser's built-in Web Speech API to read questions and feedback aloud.
   - **💡 Hints:** Step-by-step hints on tricky problems.
   - **✏️ Scratchpad (Math):** Touch- and mouse-friendly drawing canvas with color pens, eraser, and clear controls.

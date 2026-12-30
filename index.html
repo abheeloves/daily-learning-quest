@@ -1348,7 +1348,187 @@
     }
 
     @media print {
-      .subject-switcher, #themeQuickBtn, #freezePill, #cloudSyncBtn { display: none !important; }
+      .subject-switcher, #themeQuickBtn, #freezePill, #cloudSyncBtn, .study-timer-bar, #gamesScreen { display: none !important; }
+    }
+
+    /* === STUDY STOPWATCH & REWARD ARCADE === */
+    .study-timer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .study-timer-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .study-timer-clock {
+      font-weight: 800;
+      font-size: 0.96rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    .study-progress-track {
+      flex: 1;
+      min-width: 70px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .study-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), #16a34a);
+      transition: width 0.3s ease;
+    }
+
+    .study-timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .study-goal-input {
+      width: 58px;
+      padding: 5px 6px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      background: var(--card);
+      color: var(--text);
+      text-align: center;
+    }
+
+    .arcade-btn-unlocked {
+      background: linear-gradient(135deg, #16a34a, #059669) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.32);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .game-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .game-arena {
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 20px;
+      background: linear-gradient(160deg, var(--primary-soft), var(--card));
+      margin-top: 14px;
+    }
+
+    .game-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .game-prompt-big {
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-align: center;
+      margin: 12px 0 16px;
+      color: var(--text);
+    }
+
+    .game-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .letter-tiles-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 12px 0;
+    }
+
+    .letter-tile {
+      min-width: 42px;
+      height: 44px;
+      padding: 0 10px;
+      border-radius: 12px;
+      border: 2px solid var(--primary);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      text-transform: uppercase;
+      touch-action: manipulation;
+    }
+
+    .letter-tile.used {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .scramble-answer-box {
+      min-height: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 2px dashed var(--primary);
+      background: var(--card);
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+      .games-grid { grid-template-columns: 1fr; }
     }
 
   </style>
@@ -1393,6 +1573,25 @@
         </span>
       </button>
     </nav>
+
+    <!-- DAILY STUDY STOPWATCH & REWARD ARCADE BAR -->
+    <div class="study-timer-bar" aria-label="Daily Study Stopwatch">
+      <div class="study-timer-left">
+        <span class="study-timer-clock" id="studyTimerClock">⏱️ 00:00 / 30:00</span>
+        <div class="study-progress-track" title="Daily study time progress">
+          <div class="study-progress-fill" id="studyProgressFill" style="width: 0%;"></div>
+        </div>
+      </div>
+      <div class="study-timer-controls">
+        <button id="studyTimerToggleBtn" class="btn btn-secondary btn-sm" type="button" title="Start or pause study stopwatch">▶ Start</button>
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:0.8rem;font-weight:700;color:var(--muted);" title="Edit daily study goal in minutes">
+          Goal:
+          <input id="studyGoalMinutesInput" class="study-goal-input" type="number" min="1" max="180" value="30" aria-label="Daily study goal minutes" />m
+        </label>
+        <button id="studyTimerResetBtn" class="btn btn-secondary btn-sm" type="button" title="Reset today's stopwatch">↺</button>
+        <button id="openGamesBtn" class="btn btn-secondary btn-sm" type="button" title="Finish both English & Math quests today to unlock Reward Games!">🔒 Games (0/2)</button>
+      </div>
+    </div>
 
     <!-- AVATAR COMPANION STRIP -->
     <div class="avatar-strip">
@@ -1699,6 +1898,51 @@
         <button id="copyResultsBtn" class="btn btn-secondary" type="button">📋 Copy Score Summary</button>
         <button id="printResultsBtn" class="btn btn-secondary" type="button">🖨️ Print Study Sheet</button>
         <button id="backHomeBtn" class="btn btn-secondary">Back to Home</button>
+      </div>
+    </section>
+
+    <!-- REWARD ARCADE (UNLOCKS AFTER BOTH ENGLISH & MATH QUESTS TODAY) -->
+    <section id="gamesScreen" class="card hidden">
+      <div class="sources-header">
+        <div>
+          <h2>🎮 Reward Arcade</h2>
+          <p class="hint-text" style="margin: 2px 0 0;">
+            You completed both today's English &amp; Math quests! Play fun brain games to earn bonus stars!
+          </p>
+        </div>
+        <button id="closeGamesBtn" class="btn btn-secondary btn-sm" type="button">← Back to Home</button>
+      </div>
+
+      <div id="gamesHub" class="games-grid">
+        <div class="game-card">
+          <div style="font-size: 2rem;">⚡</div>
+          <h3 style="margin: 0;">Math Dash (60s)</h3>
+          <p class="hint-text" style="margin: 0;">Race the 60-second clock solving multiplication, division, fractions &amp; quick mental math! Build combos for bonus points.</p>
+          <div class="hint-text" style="font-weight: 800; color: var(--primary);">🏆 Best Score: <span id="mathDashBest">0</span></div>
+          <button id="startMathDashBtn" class="btn btn-primary btn-sm" type="button" style="margin-top: auto;">Play Math Dash →</button>
+        </div>
+
+        <div class="game-card">
+          <div style="font-size: 2rem;">🔤</div>
+          <h3 style="margin: 0;">Word Scramble</h3>
+          <p class="hint-text" style="margin: 0;">Unscramble 4th-grade Greek &amp; Latin root words using the definition and root clue! Tap letter tiles to spell the word.</p>
+          <div class="hint-text" style="font-weight: 800; color: var(--primary);">🏆 Best Score: <span id="wordScrambleBest">0</span></div>
+          <button id="startWordScrambleBtn" class="btn btn-primary btn-sm" type="button" style="margin-top: auto;">Play Word Scramble →</button>
+        </div>
+      </div>
+
+      <div id="gameArena" class="game-arena hidden">
+        <div class="game-hud">
+          <span id="gameTitleHud">⚡ Math Dash</span>
+          <span id="gameTimerHud">⏱️ 60s</span>
+          <span id="gameScoreHud">Score: 0</span>
+          <span id="gameComboHud" style="color: var(--warn);"></span>
+        </div>
+        <div id="gameBody"></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+          <button id="quitGameBtn" class="btn btn-secondary btn-sm" type="button">← Back to Games</button>
+          <span id="gameFeedbackHud" style="font-weight: 800; font-size: 0.9rem;"></span>
+        </div>
       </div>
     </section>
   </div>
@@ -4547,6 +4791,7 @@
         TOPIC_META,
         TOPIC_ID_TO_NAME: {},
         QUESTION_BANK,
+        ROOT_WORDS,
         generateQuestionForCategory,
         generateQuestionsFromText
       };
@@ -6491,6 +6736,10 @@
         soundEnabled: true,
         onboardingDone: false,
         streakFreezes: 1,
+        studyGoalMinutes: 30,
+        studyLog: {},
+        studyGoalAwardedDate: null,
+        gameHighScores: { mathDash: 0, wordScramble: 0 },
         subjects: {
           english: {
             history: {}, roundLog: [], customSources: [], disabledTopics: [],
@@ -6641,6 +6890,13 @@
         soundEnabled: typeof parsed.soundEnabled === "boolean" ? parsed.soundEnabled : true,
         onboardingDone: Boolean(parsed.onboardingDone),
         streakFreezes: typeof parsed.streakFreezes === "number" && !Number.isNaN(parsed.streakFreezes) ? parsed.streakFreezes : 1,
+        studyGoalMinutes: typeof parsed.studyGoalMinutes === "number" && parsed.studyGoalMinutes >= 1 && parsed.studyGoalMinutes <= 180 ? Math.round(parsed.studyGoalMinutes) : 30,
+        studyLog: parsed.studyLog && typeof parsed.studyLog === "object" ? parsed.studyLog : {},
+        studyGoalAwardedDate: parsed.studyGoalAwardedDate || null,
+        gameHighScores: {
+          mathDash: (parsed.gameHighScores && typeof parsed.gameHighScores.mathDash === "number") ? parsed.gameHighScores.mathDash : 0,
+          wordScramble: (parsed.gameHighScores && typeof parsed.gameHighScores.wordScramble === "number") ? parsed.gameHighScores.wordScramble : 0
+        },
         avatar: {
           ...base.avatar,
           ...(parsed.avatar && typeof parsed.avatar === "object" ? parsed.avatar : {})
@@ -7473,6 +7729,8 @@
       renderAvatarUI();
       renderTopicGrid();
       updateStartButtonLabel();
+      if (typeof updateStudyTimerUI === "function") updateStudyTimerUI();
+      if (typeof updateGamesUnlockUI === "function") updateGamesUnlockUI();
     }
 
     // Set default active count button
@@ -7561,6 +7819,7 @@
     // QUIZ ENGINE
     // =========================================================================
     function startQuiz(questions, daily, unlimited = false, modeLabel = "Daily Quest") {
+      if (typeof startStudyTimer === "function") startStudyTimer();
       isDailyMode = daily;
       isUnlimitedMode = unlimited;
       sessionModeLabel = modeLabel;
@@ -8716,6 +8975,7 @@
       resultsScreen.classList.add("hidden");
       sourcesScreen.classList.add("hidden");
       historyScreen.classList.add("hidden");
+      document.getElementById("gamesScreen")?.classList.add("hidden");
       welcomeScreen.classList.remove("hidden");
       updateHeader();
       if (typeof syncOnStartup === "function") syncOnStartup();
@@ -8820,6 +9080,7 @@
       resultsScreen.classList.add("hidden");
       sourcesScreen.classList.add("hidden");
       historyScreen.classList.add("hidden");
+      document.getElementById("gamesScreen")?.classList.add("hidden");
       welcomeScreen.classList.remove("hidden");
 
       const badgeEl = document.querySelector(".brand-badge");
@@ -9074,6 +9335,407 @@
         connectSyncCode();
       }
     });
+
+    // =========================================================================
+    // DAILY STUDY STOPWATCH (EDITABLE 30-MIN GOAL) & REWARD ARCADE
+    // =========================================================================
+    const studyTimerClock = document.getElementById("studyTimerClock");
+    const studyProgressFill = document.getElementById("studyProgressFill");
+    const studyTimerToggleBtn = document.getElementById("studyTimerToggleBtn");
+    const studyGoalMinutesInput = document.getElementById("studyGoalMinutesInput");
+    const studyTimerResetBtn = document.getElementById("studyTimerResetBtn");
+    const openGamesBtn = document.getElementById("openGamesBtn");
+    const gamesScreen = document.getElementById("gamesScreen");
+    const gamesHub = document.getElementById("gamesHub");
+    const gameArena = document.getElementById("gameArena");
+    const gameBody = document.getElementById("gameBody");
+
+    let studyInterval = null;
+    let studyTickCount = 0;
+
+    function formatMMSS(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds || 0));
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function getTodayStudySeconds() {
+      const key = getTodayKey();
+      return (appState.studyLog && typeof appState.studyLog[key] === "number") ? appState.studyLog[key] : 0;
+    }
+
+    function updateStudyTimerUI() {
+      const goalMin = Math.max(1, Math.min(180, Number(appState.studyGoalMinutes) || 30));
+      const goalSecs = goalMin * 60;
+      const elapsed = getTodayStudySeconds();
+      const pct = Math.min(100, Math.round((elapsed / goalSecs) * 100));
+      const done = elapsed >= goalSecs;
+      if (studyTimerClock) {
+        studyTimerClock.textContent = `${done ? "✅" : "⏱️"} ${formatMMSS(elapsed)} / ${formatMMSS(goalSecs)}`;
+      }
+      if (studyProgressFill) studyProgressFill.style.width = `${pct}%`;
+      if (studyTimerToggleBtn) studyTimerToggleBtn.textContent = studyInterval ? "⏸ Pause" : "▶ Start";
+      if (studyGoalMinutesInput && document.activeElement !== studyGoalMinutesInput) {
+        studyGoalMinutesInput.value = String(goalMin);
+      }
+    }
+
+    function startStudyTimer() {
+      if (studyInterval) return;
+      studyInterval = setInterval(() => {
+        if (typeof document !== "undefined" && document.hidden) return;
+        const key = getTodayKey();
+        if (!appState.studyLog) appState.studyLog = {};
+        appState.studyLog[key] = (appState.studyLog[key] || 0) + 1;
+        studyTickCount++;
+        const goalSecs = (Number(appState.studyGoalMinutes) || 30) * 60;
+        if (appState.studyLog[key] >= goalSecs && appState.studyGoalAwardedDate !== key) {
+          appState.studyGoalAwardedDate = key;
+          awardStars(10);
+          launchConfetti();
+          setAvatarSpeech(`🎉 ${appState.studyGoalMinutes || 30}-minute study goal reached! +10 bonus stars!`, "bounce");
+        } else if (studyTickCount % 15 === 0) {
+          saveState();
+        }
+        updateStudyTimerUI();
+      }, 1000);
+      updateStudyTimerUI();
+    }
+
+    function pauseStudyTimer() {
+      if (!studyInterval) return;
+      clearInterval(studyInterval);
+      studyInterval = null;
+      saveState();
+      updateStudyTimerUI();
+    }
+
+    studyTimerToggleBtn?.addEventListener("click", () => {
+      if (studyInterval) pauseStudyTimer();
+      else startStudyTimer();
+    });
+
+    studyGoalMinutesInput?.addEventListener("change", (e) => {
+      const val = Math.max(1, Math.min(180, Math.round(Number(e.target.value) || 30)));
+      appState.studyGoalMinutes = val;
+      e.target.value = String(val);
+      saveState();
+      updateStudyTimerUI();
+    });
+
+    studyTimerResetBtn?.addEventListener("click", () => {
+      if (!confirm("Reset today's study stopwatch to 00:00?")) return;
+      pauseStudyTimer();
+      if (!appState.studyLog) appState.studyLog = {};
+      appState.studyLog[getTodayKey()] = 0;
+      saveState();
+      updateStudyTimerUI();
+    });
+
+    function getArcadeUnlockStatus() {
+      const key = getTodayKey();
+      const engDone = Boolean(appState.subjects && appState.subjects.english && appState.subjects.english.history && appState.subjects.english.history[key]);
+      const mathDone = Boolean(appState.subjects && appState.subjects.math && appState.subjects.math.history && appState.subjects.math.history[key]);
+      return { engDone, mathDone, unlocked: engDone && mathDone };
+    }
+
+    function updateGamesUnlockUI() {
+      if (!openGamesBtn) return;
+      const { engDone, mathDone, unlocked } = getArcadeUnlockStatus();
+      const doneCount = (engDone ? 1 : 0) + (mathDone ? 1 : 0);
+      if (unlocked) {
+        openGamesBtn.textContent = "🎮 Play Games!";
+        openGamesBtn.classList.add("arcade-btn-unlocked");
+        openGamesBtn.title = "Both English & Math quests complete today! Click to play Reward Games!";
+      } else {
+        openGamesBtn.textContent = `🔒 Games (${doneCount}/2)`;
+        openGamesBtn.classList.remove("arcade-btn-unlocked");
+        const missing = !engDone && !mathDone ? "English & Math quests" : (!engDone ? "English Quest" : "Math Quest");
+        openGamesBtn.title = `Complete today's ${missing} to unlock Reward Games!`;
+      }
+      const mdBest = document.getElementById("mathDashBest");
+      const wsBest = document.getElementById("wordScrambleBest");
+      if (mdBest) mdBest.textContent = (appState.gameHighScores && appState.gameHighScores.mathDash) || 0;
+      if (wsBest) wsBest.textContent = (appState.gameHighScores && appState.gameHighScores.wordScramble) || 0;
+    }
+
+    let activeGameTimer = null;
+    function stopActiveGame() {
+      if (activeGameTimer) {
+        clearInterval(activeGameTimer);
+        activeGameTimer = null;
+      }
+      gameArena?.classList.add("hidden");
+      gamesHub?.classList.remove("hidden");
+      updateGamesUnlockUI();
+    }
+
+    openGamesBtn?.addEventListener("click", () => {
+      const { engDone, mathDone, unlocked } = getArcadeUnlockStatus();
+      if (!unlocked) {
+        const msg = !engDone && !mathDone
+          ? "Finish today's English Quest AND Math Quest first to unlock the Reward Arcade!"
+          : !engDone
+            ? "Math Quest is done! Finish today's English Quest to unlock the Reward Arcade!"
+            : "English Quest is done! Finish today's Math Quest to unlock the Reward Arcade!";
+        setAvatarSpeech(`🔒 ${msg}`, "wiggle");
+        return;
+      }
+      stopActiveGame();
+      welcomeScreen.classList.add("hidden");
+      quizScreen.classList.add("hidden");
+      resultsScreen.classList.add("hidden");
+      sourcesScreen.classList.add("hidden");
+      historyScreen.classList.add("hidden");
+      gamesScreen?.classList.remove("hidden");
+      updateGamesUnlockUI();
+    });
+
+    document.getElementById("closeGamesBtn")?.addEventListener("click", () => {
+      stopActiveGame();
+      gamesScreen?.classList.add("hidden");
+      welcomeScreen.classList.remove("hidden");
+      updateHeader();
+    });
+
+    document.getElementById("quitGameBtn")?.addEventListener("click", stopActiveGame);
+
+    // --- MINI-GAME 1: MATH DASH (60-SECOND SPEED CHALLENGE) ---
+    function launchMathDash() {
+      stopActiveGame();
+      gamesHub?.classList.add("hidden");
+      gameArena?.classList.remove("hidden");
+      let timeLeft = 60;
+      let score = 0;
+      let comboCount = 0;
+      const titleHud = document.getElementById("gameTitleHud");
+      const timerHud = document.getElementById("gameTimerHud");
+      const scoreHud = document.getElementById("gameScoreHud");
+      const comboHud = document.getElementById("gameComboHud");
+      const fbHud = document.getElementById("gameFeedbackHud");
+      if (titleHud) titleHud.textContent = "⚡ Math Dash";
+      if (fbHud) fbHud.textContent = "";
+
+      function makeDashProblem() {
+        const type = Math.floor(Math.random() * 4);
+        if (type === 0) {
+          const a = 3 + Math.floor(Math.random() * 10);
+          const b = 3 + Math.floor(Math.random() * 10);
+          const ans = a * b;
+          const opts = new Set([ans]);
+          while (opts.size < 4) opts.add(Math.max(2, ans + [-10, -6, -3, -2, 2, 3, 6, 10][Math.floor(Math.random() * 8)]));
+          return { prompt: `${a} × ${b} = ?`, ans: String(ans), options: shuffleWithRand([...opts].map(String), Math.random) };
+        }
+        if (type === 1) {
+          const b = 3 + Math.floor(Math.random() * 8);
+          const ans = 4 + Math.floor(Math.random() * 11);
+          const a = b * ans;
+          const opts = new Set([ans]);
+          while (opts.size < 4) opts.add(Math.max(1, ans + [-3, -2, -1, 1, 2, 3][Math.floor(Math.random() * 6)]));
+          return { prompt: `${a} ÷ ${b} = ?`, ans: String(ans), options: shuffleWithRand([...opts].map(String), Math.random) };
+        }
+        if (type === 2) {
+          const a = 25 + Math.floor(Math.random() * 65);
+          const b = 15 + Math.floor(Math.random() * 55);
+          const ans = a + b;
+          const opts = new Set([ans]);
+          while (opts.size < 4) opts.add(Math.max(5, ans + [-20, -10, -5, 5, 10, 20][Math.floor(Math.random() * 6)]));
+          return { prompt: `${a} + ${b} = ?`, ans: String(ans), options: shuffleWithRand([...opts].map(String), Math.random) };
+        }
+        const pairs = [
+          { q: "Which equals 1/2?", a: "4/8", w: ["3/8", "2/5", "5/8"] },
+          { q: "Which equals 2/3?", a: "8/12", w: ["4/8", "3/6", "5/6"] },
+          { q: "Which equals 3/4?", a: "6/8", w: ["3/8", "5/6", "4/6"] },
+          { q: "Which is > 1/2?", a: "4/5", w: ["3/8", "2/6", "4/10"] }
+        ];
+        const p = pairs[Math.floor(Math.random() * pairs.length)];
+        return { prompt: p.q, ans: p.a, options: shuffleWithRand([p.a, ...p.w], Math.random) };
+      }
+
+      function renderNext() {
+        if (scoreHud) scoreHud.textContent = `Score: ${score}`;
+        if (comboHud) comboHud.textContent = comboCount >= 2 ? `🔥 ${comboCount}x Combo!` : "";
+        const prob = makeDashProblem();
+        if (!gameBody) return;
+        gameBody.innerHTML = `
+          <div class="game-prompt-big">${escapeHtml(prob.prompt)}</div>
+          <div class="game-options-grid">
+            ${prob.options.map((opt) => `<button class="btn btn-secondary dash-opt-btn" type="button" data-val="${escapeHtml(opt)}" style="font-size:1.1rem;padding:14px;">${escapeHtml(opt)}</button>`).join("")}
+          </div>
+        `;
+        gameBody.querySelectorAll(".dash-opt-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (btn.dataset.val === prob.ans) {
+              comboCount++;
+              const pts = 10 + Math.min(20, (comboCount - 1) * 5);
+              score += pts;
+              playTone("correct");
+              if (fbHud) { fbHud.style.color = "var(--success)"; fbHud.textContent = `✅ +${pts}!`; }
+            } else {
+              comboCount = 0;
+              playTone("wrong");
+              if (fbHud) { fbHud.style.color = "var(--error)"; fbHud.textContent = `Oops! Answer: ${prob.ans}`; }
+            }
+            renderNext();
+          });
+        });
+      }
+
+      function finishDash() {
+        clearInterval(activeGameTimer);
+        activeGameTimer = null;
+        if (!appState.gameHighScores) appState.gameHighScores = { mathDash: 0, wordScramble: 0 };
+        const isRecord = score > (appState.gameHighScores.mathDash || 0);
+        if (isRecord) appState.gameHighScores.mathDash = score;
+        const earnedStars = score >= 120 ? 3 : score >= 60 ? 2 : score > 0 ? 1 : 0;
+        if (earnedStars > 0) awardStars(earnedStars);
+        else saveState();
+        if (isRecord && score > 0) launchConfetti();
+        if (gameBody) {
+          gameBody.innerHTML = `
+            <div style="text-align:center;padding:12px 0;">
+              <div style="font-size:2.4rem;">${isRecord && score > 0 ? "🏆" : "⚡"}</div>
+              <h3 style="margin:6px 0;">Time's Up! Score: ${score}</h3>
+              <p class="hint-text">${isRecord && score > 0 ? "New High Score! " : ""}${earnedStars > 0 ? `+${earnedStars} ⭐ bonus stars earned!` : "Great warm-up!"}</p>
+              <button id="playDashAgainBtn" class="btn btn-primary" type="button">Play Again →</button>
+            </div>
+          `;
+          document.getElementById("playDashAgainBtn")?.addEventListener("click", launchMathDash);
+        }
+        updateGamesUnlockUI();
+      }
+
+      if (timerHud) timerHud.textContent = `⏱️ ${timeLeft}s`;
+      renderNext();
+      activeGameTimer = setInterval(() => {
+        timeLeft--;
+        if (timerHud) timerHud.textContent = `⏱️ ${timeLeft}s`;
+        if (timeLeft <= 0) finishDash();
+      }, 1000);
+    }
+
+    // --- MINI-GAME 2: WORD SCRAMBLE (READING & ROOTS) ---
+    function launchWordScramble() {
+      stopActiveGame();
+      gamesHub?.classList.add("hidden");
+      gameArena?.classList.remove("hidden");
+      let timeLeft = 90;
+      let score = 0;
+      let comboCount = 0;
+      const titleHud = document.getElementById("gameTitleHud");
+      const timerHud = document.getElementById("gameTimerHud");
+      const scoreHud = document.getElementById("gameScoreHud");
+      const comboHud = document.getElementById("gameComboHud");
+      const fbHud = document.getElementById("gameFeedbackHud");
+      if (titleHud) titleHud.textContent = "🔤 Word Scramble";
+      if (fbHud) fbHud.textContent = "";
+
+      const wordsPool = (ENGLISH_MODULE && Array.isArray(ENGLISH_MODULE.ROOT_WORDS) && ENGLISH_MODULE.ROOT_WORDS.length > 0)
+        ? ENGLISH_MODULE.ROOT_WORDS.filter((w) => w.word.length <= 11)
+        : [{ word: "mobile", root: "mob/mot (move)", def: "able to move from one place to another" }];
+
+      function renderNextWord() {
+        if (scoreHud) scoreHud.textContent = `Score: ${score}`;
+        if (comboHud) comboHud.textContent = comboCount >= 2 ? `🔥 ${comboCount}x Streak!` : "";
+        const item = wordsPool[Math.floor(Math.random() * wordsPool.length)];
+        const target = item.word.toLowerCase();
+        let letters = target.split("");
+        for (let t = 0; t < 5; t++) {
+          letters = shuffleWithRand(letters, Math.random);
+          if (letters.join("") !== target) break;
+        }
+        const pickedIndices = [];
+
+        function drawTiles() {
+          if (!gameBody) return;
+          const built = pickedIndices.map((idx) => letters[idx]).join("");
+          gameBody.innerHTML = `
+            <div style="text-align:center;margin-bottom:10px;">
+              <span class="tag-pill">Root Clue: ${escapeHtml(item.root)}</span>
+              <p style="font-weight:700;margin:8px 0 12px;font-size:1rem;">"${escapeHtml(item.def)}"</p>
+            </div>
+            <div class="scramble-answer-box">${escapeHtml(built || "Tap letters below...")}</div>
+            <div class="letter-tiles-row">
+              ${letters.map((ch, idx) => `<button class="letter-tile ${pickedIndices.includes(idx) ? "used" : ""}" type="button" data-idx="${idx}" ${pickedIndices.includes(idx) ? "disabled" : ""}>${escapeHtml(ch)}</button>`).join("")}
+            </div>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;">
+              <button id="scrambleBackBtn" class="btn btn-secondary btn-sm" type="button">⌫ Undo</button>
+              <button id="scrambleClearBtn" class="btn btn-secondary btn-sm" type="button">Clear</button>
+              <button id="scrambleSkipBtn" class="btn btn-secondary btn-sm" type="button">Skip →</button>
+            </div>
+          `;
+          gameBody.querySelectorAll(".letter-tile").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const idx = Number(btn.dataset.idx);
+              if (pickedIndices.includes(idx)) return;
+              pickedIndices.push(idx);
+              const attempt = pickedIndices.map((i) => letters[i]).join("");
+              if (attempt.length === target.length) {
+                if (attempt === target) {
+                  comboCount++;
+                  const pts = 20 + Math.min(20, (comboCount - 1) * 5);
+                  score += pts;
+                  playTone("correct");
+                  if (fbHud) { fbHud.style.color = "var(--success)"; fbHud.textContent = `✅ "${item.word}"! +${pts}!`; }
+                  renderNextWord();
+                  return;
+                } else {
+                  comboCount = 0;
+                  playTone("wrong");
+                  if (fbHud) { fbHud.style.color = "var(--error)"; fbHud.textContent = "Not quite—try rearranging!"; }
+                  pickedIndices.length = 0;
+                }
+              }
+              drawTiles();
+            });
+          });
+          document.getElementById("scrambleBackBtn")?.addEventListener("click", () => { pickedIndices.pop(); drawTiles(); });
+          document.getElementById("scrambleClearBtn")?.addEventListener("click", () => { pickedIndices.length = 0; drawTiles(); });
+          document.getElementById("scrambleSkipBtn")?.addEventListener("click", () => {
+            comboCount = 0;
+            if (fbHud) { fbHud.style.color = "var(--muted)"; fbHud.textContent = `Skipped! Word was "${item.word}".`; }
+            renderNextWord();
+          });
+        }
+        drawTiles();
+      }
+
+      function finishScramble() {
+        clearInterval(activeGameTimer);
+        activeGameTimer = null;
+        if (!appState.gameHighScores) appState.gameHighScores = { mathDash: 0, wordScramble: 0 };
+        const isRecord = score > (appState.gameHighScores.wordScramble || 0);
+        if (isRecord) appState.gameHighScores.wordScramble = score;
+        const earnedStars = score >= 100 ? 3 : score >= 40 ? 2 : score > 0 ? 1 : 0;
+        if (earnedStars > 0) awardStars(earnedStars);
+        else saveState();
+        if (isRecord && score > 0) launchConfetti();
+        if (gameBody) {
+          gameBody.innerHTML = `
+            <div style="text-align:center;padding:12px 0;">
+              <div style="font-size:2.4rem;">${isRecord && score > 0 ? "🏆" : "🔤"}</div>
+              <h3 style="margin:6px 0;">Great Spelling! Score: ${score}</h3>
+              <p class="hint-text">${isRecord && score > 0 ? "New High Score! " : ""}${earnedStars > 0 ? `+${earnedStars} ⭐ bonus stars earned!` : "Keep practicing your roots!"}</p>
+              <button id="playScrambleAgainBtn" class="btn btn-primary" type="button">Play Again →</button>
+            </div>
+          `;
+          document.getElementById("playScrambleAgainBtn")?.addEventListener("click", launchWordScramble);
+        }
+        updateGamesUnlockUI();
+      }
+
+      if (timerHud) timerHud.textContent = `⏱️ ${timeLeft}s`;
+      renderNextWord();
+      activeGameTimer = setInterval(() => {
+        timeLeft--;
+        if (timerHud) timerHud.textContent = `⏱️ ${timeLeft}s`;
+        if (timeLeft <= 0) finishScramble();
+      }, 1000);
+    }
+
+    document.getElementById("startMathDashBtn")?.addEventListener("click", launchMathDash);
+    document.getElementById("startWordScrambleBtn")?.addEventListener("click", launchWordScramble);
 
     updateHeader();
     loadExternalQuestions();
