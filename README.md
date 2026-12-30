@@ -63,11 +63,11 @@ Powered by **procedural math generators**, visual SVG diagrams (area models, bar
 ### Gamification & Rewards
 - **Stars & Levels:** Earn stars for answering questions and bonus stars for completing rounds (`+5⭐` for scoring over 90%, plus confetti!). Every 20 stars increases the player's Level.
 - **Daily Streaks & Streak Freezes (`🧊`):** Completing a Daily Quest extends the streak. Every player starts with `1` Streak Freeze and earns `+1` freeze for every `50` stars—automatically protecting their streak if they miss a day.
-- **16 Anime Avatars & Studio (`🎨 Avatars`):**
-  - **8 Free Starters:** Sora, Hana, Ren, Yuna, Akari, Mei, Zara, Leo (across 8 hairstyles: spiky, long, twintails, bob, wavy, ponytail, buns, curly).
-  - **8 Unlockable Characters:** Kuro (`10⭐`), Kai (`15⭐`), Sakura (`20⭐`), Hinata (`30⭐`), Tara (`40⭐`), Mina (`50⭐`), Nova (`60⭐`), Riku (`75⭐`).
-  - **6 Accessories:** None, Star (`10⭐`), Cool Shades (`25⭐`), Scholar (`45⭐`), Royal Crown (`70⭐`), Jetpack (`100⭐`).
-  - **5 App Themes:** Classic Light (`0⭐`), Night Owl Dark Mode (`0⭐`), Galaxy (`15⭐`), Ocean (`30⭐`), Sunset (`50⭐`), plus **14 accent colors**.
+- **Avatar Studio 2.0 (`🎨 Avatars`):** Live preview card, **Next Unlock** progress bar, **🎲 Surprise Me!** randomizer, and tabbed customization:
+  - **28 Anime Characters (12 hairstyles including Cat Ears, Ninja, Royal Tiara & Cyber):** 8 free starters + 20 unlockable characters from `10⭐` up to `450⭐`.
+  - **14 Gear & Pets:** From Star (`10⭐`), Cool Shades (`25⭐`), Royal Crown (`70⭐`) up to Magic Wand (`180⭐`), Unicorn Pet (`250⭐`), Dragon Pet (`300⭐`), Diamond (`350⭐`), and Grand Champ Trophy (`420⭐`).
+  - **7 Aura Frames:** Classic (`0⭐`), Sparkle Gold (`35⭐`), Rainbow (`90⭐`), Neon Cyber (`150⭐`), Cosmic (`220⭐`), Phoenix (`300⭐`), and Diamond (`400⭐`).
+  - **7 App Themes:** Classic Light (`0⭐`), Night Owl Dark Mode (`0⭐`), Galaxy (`15⭐`), Ocean (`30⭐`), Sunset (`50⭐`), Sakura (`120⭐`), and Forest (`200⭐`), plus **14 accent colors**.
 
 ### Multi-Profile, Cloud Sync & First-Visit Onboarding
 - **First-Visit Welcome:** New visitors are greeted with a friendly setup modal to enter their first name and pick a starter buddy.

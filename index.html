@@ -237,18 +237,131 @@
     }
 
     .avatar-studio {
-      background: #ffffff;
+      background: var(--card);
       border: 1.5px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 18px;
       margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
 
     .avatar-studio h3 {
-      margin: 0 0 12px 0;
-      font-size: 1.05rem;
-      color: #1e293b;
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    .studio-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .studio-preview-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary-soft), var(--card));
+      border: 1.5px solid var(--border);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .studio-preview-badge {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+    }
+
+    .studio-preview-meta {
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .studio-preview-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .studio-unlock-text {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .studio-unlock-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .studio-unlock-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), #f59e0b);
+      transition: width 0.25s ease;
+    }
+
+    .studio-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .studio-tab-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s;
+    }
+
+    .studio-tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .studio-panel.hidden { display: none; }
+
+    /* Aura Frames for avatar-badge */
+    .avatar-badge.frame-gold {
+      box-shadow: 0 0 0 3px #fbbf24, 0 0 14px rgba(245, 158, 11, 0.55);
+    }
+    .avatar-badge.frame-rainbow {
+      border-color: transparent !important;
+      background: linear-gradient(135deg, #f43f5e, #f59e0b, #10b981, #3b82f6, #a855f7);
+      padding: 3px;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.45);
+    }
+    .avatar-badge.frame-cyber {
+      box-shadow: 0 0 0 3px #06b6d4, 0 0 16px rgba(6, 182, 212, 0.65);
+    }
+    .avatar-badge.frame-nebula {
+      box-shadow: 0 0 0 3px #a855f7, 0 0 18px rgba(139, 92, 246, 0.7);
+    }
+    .avatar-badge.frame-phoenix {
+      box-shadow: 0 0 0 3px #f97316, 0 0 18px rgba(239, 68, 68, 0.65);
+    }
+    .avatar-badge.frame-diamond {
+      box-shadow: 0 0 0 3px #e0f2fe, 0 0 0 5px #38bdf8, 0 0 20px rgba(56, 189, 248, 0.75);
     }
 
     .studio-section { margin-bottom: 14px; }
@@ -256,7 +369,7 @@
     .studio-label {
       font-size: 0.82rem;
       font-weight: 700;
-      color: #475569;
+      color: var(--muted);
       margin-bottom: 6px;
       display: block;
     }
@@ -269,6 +382,8 @@
       border-radius: 10px;
       font-size: 0.92rem;
       font-family: inherit;
+      background: var(--card);
+      color: var(--text);
     }
 
     .avatar-grid {
@@ -283,12 +398,12 @@
       align-items: center;
       gap: 4px;
       padding: 8px 4px;
-      border: 2px solid #e2e8f0;
+      border: 2px solid var(--border);
       border-radius: 12px;
-      background: #ffffff;
+      background: var(--card);
       cursor: pointer;
       font-size: 0.75rem;
-      color: #334155;
+      color: var(--text);
       transition: 0.15s;
     }
 
@@ -311,14 +426,13 @@
 
     .avatar-choice.selected {
       border-color: var(--primary);
-      background: #eff6ff;
+      background: var(--primary-soft);
       font-weight: 700;
     }
 
     .avatar-choice.locked {
-      opacity: 0.5;
+      opacity: 0.55;
       cursor: not-allowed;
-      background: #f1f5f9;
     }
 
     .color-dots {
@@ -1209,6 +1323,14 @@
       background: linear-gradient(160deg, #fff1f2 0%, #ffedd5 50%, #fef3c7 100%);
     }
 
+    body[data-theme="sakura"] {
+      background: linear-gradient(160deg, #fdf2f8 0%, #fce7f3 50%, #ffe4e6 100%);
+    }
+
+    body[data-theme="forest"] {
+      background: linear-gradient(160deg, #ecfdf5 0%, #d1fae5 50%, #dcfce7 100%);
+    }
+
     /* === TABLET & TOUCH POLISH === */
     button, .pill, .subject-tab, .topic-card, .option-btn, .count-btn, .avatar-choice {
       touch-action: manipulation;
@@ -1293,28 +1415,70 @@
 
     <!-- AVATAR STUDIO DRAWER -->
     <div class="avatar-studio hidden" id="avatarStudio">
-      <h3>✨ Avatar Studio</h3>
-      <div class="studio-section">
-        <label class="studio-label" for="playerNameInput">Player Name</label>
-        <input type="text" id="playerNameInput" class="name-input" maxlength="20" placeholder="Enter your name" />
+      <div class="studio-header-bar">
+        <h3>✨ Avatar Studio</h3>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="randomAvatarBtn" class="btn btn-secondary btn-sm" type="button" title="Pick a random unlocked look">🎲 Surprise Me!</button>
+          <button id="closeAvatarStudioBtn" class="btn btn-secondary btn-sm" type="button">Done</button>
+        </div>
       </div>
-      <div class="studio-section">
-        <span class="studio-label">Choose Your Character</span>
-        <div class="avatar-grid" id="avatarGrid"></div>
+
+      <div class="studio-preview-card">
+        <div class="avatar-badge studio-preview-badge" id="studioPreviewBadge">
+          <span class="avatar-face" id="studioPreviewFace"></span>
+          <span class="avatar-accessory" id="studioPreviewAcc"></span>
+        </div>
+        <div class="studio-preview-meta">
+          <div class="studio-preview-title" id="studioPreviewTitle">Explorer • Hana</div>
+          <div class="studio-unlock-text" id="studioNextUnlockText">Keep earning stars to unlock new characters &amp; gear!</div>
+          <div class="studio-unlock-track">
+            <div class="studio-unlock-fill" id="studioUnlockFill" style="width: 0%;"></div>
+          </div>
+        </div>
       </div>
-      <div class="studio-section">
-        <span class="studio-label">Unlockable Gear (Earn Stars by Answering Questions!)</span>
-        <div class="avatar-grid" id="accessoryGrid"></div>
+
+      <div class="studio-tabs" role="tablist" aria-label="Avatar Studio sections">
+        <button class="studio-tab-btn active" type="button" data-studio-tab="characters">🧑‍🎨 Characters</button>
+        <button class="studio-tab-btn" type="button" data-studio-tab="gear">🎒 Gear &amp; Pets</button>
+        <button class="studio-tab-btn" type="button" data-studio-tab="frames">✨ Aura Frames</button>
+        <button class="studio-tab-btn" type="button" data-studio-tab="themes">🎨 Themes &amp; Name</button>
       </div>
-      <div class="studio-section">
-        <span class="studio-label">Unlockable App Theme</span>
-        <div class="avatar-grid" id="themeGrid"></div>
+
+      <div class="studio-panel" data-studio-panel="characters">
+        <div class="studio-section">
+          <span class="studio-label" id="avatarCountLabel">Choose Your Character</span>
+          <div class="avatar-grid" id="avatarGrid"></div>
+        </div>
       </div>
-      <div class="studio-section">
-        <span class="studio-label">Badge &amp; Accent Color</span>
-        <div class="color-dots" id="colorDots"></div>
+
+      <div class="studio-panel hidden" data-studio-panel="gear">
+        <div class="studio-section">
+          <span class="studio-label" id="accCountLabel">Unlockable Gear &amp; Pets</span>
+          <div class="avatar-grid" id="accessoryGrid"></div>
+        </div>
       </div>
-      <button id="closeAvatarStudioBtn" class="btn btn-secondary btn-sm" type="button">Done</button>
+
+      <div class="studio-panel hidden" data-studio-panel="frames">
+        <div class="studio-section">
+          <span class="studio-label" id="frameCountLabel">Unlockable Aura Frames</span>
+          <div class="avatar-grid" id="frameGrid"></div>
+        </div>
+      </div>
+
+      <div class="studio-panel hidden" data-studio-panel="themes">
+        <div class="studio-section">
+          <label class="studio-label" for="playerNameInput">Player Name</label>
+          <input type="text" id="playerNameInput" class="name-input" maxlength="20" placeholder="Enter your name" />
+        </div>
+        <div class="studio-section">
+          <span class="studio-label">Unlockable App Theme</span>
+          <div class="avatar-grid" id="themeGrid"></div>
+        </div>
+        <div class="studio-section">
+          <span class="studio-label">Badge &amp; Accent Color</span>
+          <div class="color-dots" id="colorDots"></div>
+        </div>
+      </div>
     </div>
 
     <!-- WELCOME SCREEN -->
@@ -5596,7 +5760,11 @@
         wavy: `<path d="M14 50 Q16 14 50 14 Q84 14 86 50 Q88 78 78 90 L22 90 Q12 78 14 50 Z" fill="${hairShade}"/>`,
         ponytail: `<path d="M70 22 Q94 26 90 64 Q83 74 76 62 Q78 40 66 32 Z" fill="${hairShade}"/><path d="M18 46 Q20 14 50 14 Q80 14 82 46 Z" fill="${hairShade}"/>`,
         buns: `<circle cx="24" cy="22" r="12" fill="${hairShade}"/><circle cx="76" cy="22" r="12" fill="${hairShade}"/><path d="M18 46 Q20 14 50 14 Q80 14 82 46 Z" fill="${hairShade}"/>`,
-        curly: `<circle cx="22" cy="36" r="13" fill="${hairShade}"/><circle cx="78" cy="36" r="13" fill="${hairShade}"/><circle cx="20" cy="54" r="12" fill="${hairShade}"/><circle cx="80" cy="54" r="12" fill="${hairShade}"/><circle cx="50" cy="22" r="18" fill="${hairShade}"/>`
+        curly: `<circle cx="22" cy="36" r="13" fill="${hairShade}"/><circle cx="78" cy="36" r="13" fill="${hairShade}"/><circle cx="20" cy="54" r="12" fill="${hairShade}"/><circle cx="80" cy="54" r="12" fill="${hairShade}"/><circle cx="50" cy="22" r="18" fill="${hairShade}"/>`,
+        catEars: `<polygon points="18,32 24,8 40,22" fill="${hairShade}"/><polygon points="82,32 76,8 60,22" fill="${hairShade}"/><polygon points="22,28 26,13 36,22" fill="${accent}"/><polygon points="78,28 74,13 64,22" fill="${accent}"/><path d="M16 48 Q18 15 50 15 Q82 15 84 48 L86 88 Q68 94 50 92 Q32 94 14 88 Z" fill="${hairShade}"/>`,
+        ninja: `<path d="M18 46 Q18 14 50 14 Q82 14 82 46 L80 60 L20 60 Z" fill="${hairShade}"/><path d="M78 30 L96 22 L92 34 L98 40 L78 38 Z" fill="${accent}"/>`,
+        royal: `<path d="M14 50 Q16 14 50 14 Q84 14 86 50 L90 94 Q70 99 50 97 Q30 99 10 94 Z" fill="${hairShade}"/>`,
+        cyber: `<path d="M16 48 Q18 14 50 14 Q82 14 84 48 L86 82 L14 82 Z" fill="${hairShade}"/>`
       }[style] || "";
 
       const hairFront = {
@@ -5613,7 +5781,18 @@
                    <circle cx="72" cy="26" r="4.5" fill="${accent}"/>`,
         buns: `<path d="M20 46 Q22 14 50 14 Q78 14 80 46 Q67 28 54 36 Q50 26 46 36 Q33 28 20 46 Z" fill="${hair}"/>
                <circle cx="27" cy="27" r="3.5" fill="${accent}"/><circle cx="73" cy="27" r="3.5" fill="${accent}"/>`,
-        curly: `<circle cx="32" cy="26" r="10" fill="${hair}"/><circle cx="50" cy="22" r="11" fill="${hair}"/><circle cx="68" cy="26" r="10" fill="${hair}"/><path d="M22 42 Q32 30 44 36 Q50 29 56 36 Q68 30 78 42 Q68 25 50 25 Q32 25 22 42 Z" fill="${hair}"/>`
+        curly: `<circle cx="32" cy="26" r="10" fill="${hair}"/><circle cx="50" cy="22" r="11" fill="${hair}"/><circle cx="68" cy="26" r="10" fill="${hair}"/><path d="M22 42 Q32 30 44 36 Q50 29 56 36 Q68 30 78 42 Q68 25 50 25 Q32 25 22 42 Z" fill="${hair}"/>`,
+        catEars: `<path d="M20 46 Q22 16 50 16 Q78 16 80 46 Q68 28 56 37 Q50 26 44 37 Q32 28 20 46 Z" fill="${hair}"/>`,
+        ninja: `<path d="M21 44 Q24 14 50 14 Q76 14 79 44 Q71 30 63 39 Q56 27 50 37 Q44 27 37 39 Q29 30 21 44 Z" fill="${hair}"/>
+                <path d="M23 33 Q50 26 77 33 L77 39 Q50 33 23 39 Z" fill="${accent}"/>
+                <rect x="40" y="29" width="20" height="7" rx="2.5" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>`,
+        royal: `<path d="M19 48 Q22 15 50 15 Q78 15 81 48 Q69 28 56 38 Q50 27 44 38 Q31 28 19 48 Z" fill="${hair}"/>
+                <polygon points="34,25 40,14 50,21 60,14 66,25" fill="#fbbf24" stroke="#b45309" stroke-width="1.2"/>
+                <circle cx="50" cy="21" r="2.6" fill="${accent}"/>`,
+        cyber: `<path d="M20 46 Q22 14 50 14 Q78 14 80 46 Q68 28 56 38 Q50 26 44 38 Q32 28 20 46 Z" fill="${hair}"/>
+                <rect x="26" y="27" width="14" height="4" rx="2" fill="${accent}" transform="rotate(14 33 29)"/>
+                <rect x="60" y="27" width="14" height="4" rx="2" fill="${accent}" transform="rotate(-14 67 29)"/>
+                <circle cx="50" cy="23" r="3" fill="${accent}"/>`
       }[style] || "";
 
       return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -5654,7 +5833,19 @@
       { id: "tara", label: "Tara", color: "#0891b2", minStars: 40, svg: makeAnimeSvg({ bg: "#cffafe", accent: "#22d3ee", hair: "#06b6d4", hairShade: "#0e7490", skin: "#d2996c", eyes: "#0891b2", outfit: "#0891b2", style: "buns" }) },
       { id: "mina", label: "Mina", color: "#0d9488", minStars: 50, svg: makeAnimeSvg({ bg: "#ccfbf1", accent: "#2dd4bf", hair: "#14b8a6", hairShade: "#0f766e", skin: "#fde2d2", eyes: "#0d9488", outfit: "#0d9488", style: "wavy" }) },
       { id: "nova", label: "Nova", color: "#9333ea", minStars: 60, svg: makeAnimeSvg({ bg: "#f3e8ff", accent: "#f472b6", hair: "#9333ea", hairShade: "#581c87", skin: "#fde2d2", eyes: "#c026d3", outfit: "#7e22ce", style: "ponytail" }) },
-      { id: "riku", label: "Riku", color: "#4338ca", minStars: 75, svg: makeAnimeSvg({ bg: "#e0e7ff", accent: "#818cf8", hair: "#4f46e5", hairShade: "#312e81", skin: "#f9d6c1", eyes: "#4338ca", outfit: "#3730a3", style: "long" }) }
+      { id: "riku", label: "Riku", color: "#4338ca", minStars: 75, svg: makeAnimeSvg({ bg: "#e0e7ff", accent: "#818cf8", hair: "#4f46e5", hairShade: "#312e81", skin: "#f9d6c1", eyes: "#4338ca", outfit: "#3730a3", style: "long" }) },
+      { id: "kitsune", label: "Kitsune", color: "#ea580c", minStars: 100, svg: makeAnimeSvg({ bg: "#fff7ed", accent: "#fed7aa", hair: "#f97316", hairShade: "#c2410c", skin: "#fde2d2", eyes: "#d97706", outfit: "#ea580c", style: "catEars" }) },
+      { id: "shadow", label: "Shadow", color: "#1e293b", minStars: 120, svg: makeAnimeSvg({ bg: "#e2e8f0", accent: "#dc2626", hair: "#1e293b", hairShade: "#020617", skin: "#f5cba7", eyes: "#dc2626", outfit: "#0f172a", style: "ninja" }) },
+      { id: "aurora", label: "Aurora", color: "#0284c7", minStars: 140, svg: makeAnimeSvg({ bg: "#e0f2fe", accent: "#38bdf8", hair: "#7dd3fc", hairShade: "#0284c7", skin: "#fde2d2", eyes: "#0369a1", outfit: "#0284c7", style: "royal" }) },
+      { id: "mochi", label: "Mochi", color: "#10b981", minStars: 165, svg: makeAnimeSvg({ bg: "#ecfdf5", accent: "#fb7185", hair: "#6ee7b7", hairShade: "#059669", skin: "#fde2d2", eyes: "#059669", outfit: "#10b981", style: "buns" }) },
+      { id: "blaze", label: "Blaze", color: "#dc2626", minStars: 190, svg: makeAnimeSvg({ bg: "#fef2f2", accent: "#fbbf24", hair: "#ef4444", hairShade: "#991b1b", skin: "#e0ac69", eyes: "#f59e0b", outfit: "#b91c1c", style: "spiky" }) },
+      { id: "celeste", label: "Celeste", color: "#7c3aed", minStars: 220, svg: makeAnimeSvg({ bg: "#f5f3ff", accent: "#38bdf8", hair: "#8b5cf6", hairShade: "#4c1d95", skin: "#fde2d2", eyes: "#6d28d9", outfit: "#5b21b6", style: "cyber" }) },
+      { id: "yuki", label: "Yuki", color: "#0891b2", minStars: 250, svg: makeAnimeSvg({ bg: "#ecfeff", accent: "#67e8f9", hair: "#cbd5e1", hairShade: "#64748b", skin: "#fde2d2", eyes: "#06b6d4", outfit: "#0e7490", style: "catEars" }) },
+      { id: "zephyr", label: "Zephyr", color: "#059669", minStars: 285, svg: makeAnimeSvg({ bg: "#d1fae5", accent: "#f59e0b", hair: "#059669", hairShade: "#064e3b", skin: "#c68642", eyes: "#10b981", outfit: "#065f46", style: "ninja" }) },
+      { id: "luna", label: "Luna", color: "#4338ca", minStars: 320, svg: makeAnimeSvg({ bg: "#eef2ff", accent: "#c084fc", hair: "#312e81", hairShade: "#1e1b4b", skin: "#f9d6c1", eyes: "#6366f1", outfit: "#3730a3", style: "royal" }) },
+      { id: "pixel", label: "Pixel", color: "#db2777", minStars: 360, svg: makeAnimeSvg({ bg: "#fdf2f8", accent: "#22d3ee", hair: "#ec4899", hairShade: "#9d174d", skin: "#fde2d2", eyes: "#06b6d4", outfit: "#be185d", style: "cyber" }) },
+      { id: "sol", label: "Sol", color: "#d97706", minStars: 400, svg: makeAnimeSvg({ bg: "#fffbeb", accent: "#f97316", hair: "#fbbf24", hairShade: "#b45309", skin: "#d2996c", eyes: "#d97706", outfit: "#b45309", style: "spiky" }) },
+      { id: "empress", label: "Empress", color: "#9333ea", minStars: 450, svg: makeAnimeSvg({ bg: "#fae8ff", accent: "#f43f5e", hair: "#c026d3", hairShade: "#701a75", skin: "#fde2d2", eyes: "#9333ea", outfit: "#7e22ce", style: "royal" }) }
     ];
 
     const ACCESSORIES = [
@@ -5663,7 +5854,25 @@
       { id: "glasses", emoji: "🕶️", label: "Cool Shades", minStars: 25 },
       { id: "grad", emoji: "🎓", label: "Scholar", minStars: 45 },
       { id: "crown", emoji: "👑", label: "Royal Crown", minStars: 70 },
-      { id: "rocket", emoji: "🚀", label: "Jetpack", minStars: 100 }
+      { id: "rocket", emoji: "🚀", label: "Jetpack", minStars: 100 },
+      { id: "butterfly", emoji: "🦋", label: "Butterfly", minStars: 125 },
+      { id: "headphones", emoji: "🎧", label: "Headphones", minStars: 150 },
+      { id: "wand", emoji: "🪄", label: "Magic Wand", minStars: 180 },
+      { id: "lightning", emoji: "⚡", label: "Lightning", minStars: 210 },
+      { id: "unicorn", emoji: "🦄", label: "Unicorn Pet", minStars: 250 },
+      { id: "dragon", emoji: "🐉", label: "Dragon Pet", minStars: 300 },
+      { id: "diamond", emoji: "💎", label: "Diamond", minStars: 350 },
+      { id: "trophy", emoji: "🏆", label: "Grand Champ", minStars: 420 }
+    ];
+
+    const AVATAR_FRAMES = [
+      { id: "classic", label: "Classic", emoji: "⭕", className: "", minStars: 0 },
+      { id: "gold", label: "Sparkle Gold", emoji: "✨", className: "frame-gold", minStars: 35 },
+      { id: "rainbow", label: "Rainbow", emoji: "🌈", className: "frame-rainbow", minStars: 90 },
+      { id: "cyber", label: "Neon Cyber", emoji: "💠", className: "frame-cyber", minStars: 150 },
+      { id: "nebula", label: "Cosmic", emoji: "🌌", className: "frame-nebula", minStars: 220 },
+      { id: "phoenix", label: "Phoenix", emoji: "🔥", className: "frame-phoenix", minStars: 300 },
+      { id: "diamond", label: "Diamond", emoji: "💎", className: "frame-diamond", minStars: 400 }
     ];
 
     const THEME_COLORS = [
@@ -5713,6 +5922,7 @@
           playerName: "",
           avatarId: "hana",
           accessoryId: "none",
+          frameId: "classic",
           colorHex: SUBJECT_CONFIG.defaultColor,
           themeId: "light"
         }
@@ -5724,7 +5934,9 @@
       { id: "dark", label: "Night Owl", emoji: "🌙", minStars: 0 },
       { id: "galaxy", label: "Galaxy", emoji: "🌌", minStars: 15 },
       { id: "ocean", label: "Ocean", emoji: "🌊", minStars: 30 },
-      { id: "sunset", label: "Sunset", emoji: "🌅", minStars: 50 }
+      { id: "sunset", label: "Sunset", emoji: "🌅", minStars: 50 },
+      { id: "sakura", label: "Sakura", emoji: "🌸", minStars: 120 },
+      { id: "forest", label: "Forest", emoji: "🌲", minStars: 200 }
     ];
 
     const UNIFIED_STORAGE_KEY = "daily_learning_quest_v1";
@@ -6029,6 +6241,7 @@
       const av = appState.avatar || defaultState().avatar;
       const avatar = AVATARS.find((a) => a.id === av.avatarId) || AVATARS[0];
       const acc = ACCESSORIES.find((a) => a.id === av.accessoryId) || ACCESSORIES[0];
+      const frame = AVATAR_FRAMES.find((f) => f.id === (av.frameId || "classic")) || AVATAR_FRAMES[0];
       const stars = appState.stars || 0;
       const level = getLevelFromStars(stars);
       const colorHex = av.colorHex || SUBJECT_CONFIG.defaultColor;
@@ -6048,7 +6261,57 @@
       document.documentElement.style.setProperty("--primary", colorHex);
       document.getElementById("avatarFace").innerHTML = avatar.svg;
       document.getElementById("avatarAccessory").textContent = acc.emoji;
-      document.getElementById("avatarBadge").style.borderColor = colorHex;
+      const mainBadge = document.getElementById("avatarBadge");
+      mainBadge.style.borderColor = colorHex;
+      AVATAR_FRAMES.forEach((f) => { if (f.className) mainBadge.classList.remove(f.className); });
+      if (frame.className) mainBadge.classList.add(frame.className);
+
+      // Live Studio Preview & Next Unlock Progress
+      const previewFace = document.getElementById("studioPreviewFace");
+      const previewAcc = document.getElementById("studioPreviewAcc");
+      const previewBadge = document.getElementById("studioPreviewBadge");
+      const previewTitle = document.getElementById("studioPreviewTitle");
+      if (previewFace) previewFace.innerHTML = avatar.svg;
+      if (previewAcc) previewAcc.textContent = acc.emoji;
+      if (previewBadge) {
+        previewBadge.style.borderColor = colorHex;
+        AVATAR_FRAMES.forEach((f) => { if (f.className) previewBadge.classList.remove(f.className); });
+        if (frame.className) previewBadge.classList.add(frame.className);
+      }
+      if (previewTitle) previewTitle.textContent = `${displayName} • ${avatar.label} (Level ${level})`;
+
+      const allUnlockables = [
+        ...AVATARS.map((x) => ({ label: x.label, kind: "Character", minStars: x.minStars })),
+        ...ACCESSORIES.map((x) => ({ label: x.label, kind: "Gear", minStars: x.minStars })),
+        ...AVATAR_FRAMES.map((x) => ({ label: `${x.label} Frame`, kind: "Frame", minStars: x.minStars })),
+        ...THEMES.map((x) => ({ label: `${x.label} Theme`, kind: "Theme", minStars: x.minStars }))
+      ].sort((a, b) => a.minStars - b.minStars);
+      const nextUnlock = allUnlockables.find((item) => item.minStars > stars);
+      const nextTextEl = document.getElementById("studioNextUnlockText");
+      const fillEl = document.getElementById("studioUnlockFill");
+      if (nextTextEl && fillEl) {
+        if (nextUnlock) {
+          const prevMilestone = [...allUnlockables].reverse().find((i) => i.minStars <= stars)?.minStars || 0;
+          const span = Math.max(1, nextUnlock.minStars - prevMilestone);
+          const pct = Math.min(100, Math.max(4, Math.round(((stars - prevMilestone) / span) * 100)));
+          nextTextEl.textContent = `⭐ ${nextUnlock.minStars - stars} more stars to unlock ${nextUnlock.label} (${nextUnlock.minStars}⭐)`;
+          fillEl.style.width = `${pct}%`;
+        } else {
+          nextTextEl.textContent = "🏆 Master Collector! Every character, gear, frame & theme unlocked!";
+          fillEl.style.width = "100%";
+        }
+      }
+
+      const unlockedAvCount = AVATARS.filter((a) => stars >= a.minStars).length;
+      const unlockedAccCount = ACCESSORIES.filter((a) => stars >= a.minStars).length;
+      const unlockedFrameCount = AVATAR_FRAMES.filter((f) => stars >= f.minStars).length;
+      const avLabel = document.getElementById("avatarCountLabel");
+      if (avLabel) avLabel.textContent = `Choose Your Character (${unlockedAvCount} / ${AVATARS.length} Unlocked)`;
+      const accLabel = document.getElementById("accCountLabel");
+      if (accLabel) accLabel.textContent = `Unlockable Gear & Pets (${unlockedAccCount} / ${ACCESSORIES.length} Unlocked)`;
+      const frameLabel = document.getElementById("frameCountLabel");
+      if (frameLabel) frameLabel.textContent = `Unlockable Aura Frames (${unlockedFrameCount} / ${AVATAR_FRAMES.length} Unlocked)`;
+
       document.getElementById("avatarName").textContent = `${displayName} • ${avatar.label}`;
       document.getElementById("heroPlayerName").textContent = displayName;
       document.getElementById("levelPill").textContent = `⭐ Level ${level} • ${stars} Stars`;
@@ -6085,6 +6348,31 @@
           </button>
         `;
       }).join("");
+
+      const frameGridEl = document.getElementById("frameGrid");
+      if (frameGridEl) {
+        frameGridEl.innerHTML = AVATAR_FRAMES.map((fr) => {
+          const unlocked = stars >= fr.minStars;
+          const selected = (av.frameId || "classic") === fr.id;
+          return `
+            <button class="avatar-choice ${selected ? "selected" : ""} ${unlocked ? "" : "locked"}"
+                    type="button"
+                    ${unlocked ? `data-frame-id="${fr.id}"` : "disabled"}
+                    title="${unlocked ? fr.label : `Unlock at ${fr.minStars} stars`}">
+              <span class="emoji">${unlocked ? fr.emoji : "🔒"}</span>
+              <span>${unlocked ? fr.label : `${fr.minStars}⭐`}</span>
+            </button>
+          `;
+        }).join("");
+        frameGridEl.querySelectorAll("[data-frame-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            appState.avatar.frameId = btn.dataset.frameId;
+            saveState();
+            renderAvatarUI();
+            setAvatarSpeech("Whoa, awesome glowing aura frame!", "bounce");
+          });
+        });
+      }
 
       const themeGridEl = document.getElementById("themeGrid");
       if (themeGridEl) {
@@ -6650,6 +6938,35 @@
     });
     document.getElementById("closeAvatarStudioBtn").addEventListener("click", () => {
       document.getElementById("avatarStudio").classList.add("hidden");
+    });
+    document.querySelectorAll("[data-studio-tab]").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        const target = tabBtn.dataset.studioTab;
+        document.querySelectorAll("[data-studio-tab]").forEach((b) => b.classList.toggle("active", b === tabBtn));
+        document.querySelectorAll("[data-studio-panel]").forEach((p) => {
+          p.classList.toggle("hidden", p.dataset.studioPanel !== target);
+        });
+      });
+    });
+    document.getElementById("randomAvatarBtn")?.addEventListener("click", () => {
+      const stars = appState.stars || 0;
+      const unlockedAvs = AVATARS.filter((a) => stars >= a.minStars);
+      const unlockedAccs = ACCESSORIES.filter((a) => stars >= a.minStars);
+      const unlockedFrames = AVATAR_FRAMES.filter((f) => stars >= f.minStars);
+      if (unlockedAvs.length) {
+        const chosen = unlockedAvs[Math.floor(Math.random() * unlockedAvs.length)];
+        appState.avatar.avatarId = chosen.id;
+        appState.avatar.colorHex = chosen.color;
+      }
+      if (unlockedAccs.length) {
+        appState.avatar.accessoryId = unlockedAccs[Math.floor(Math.random() * unlockedAccs.length)].id;
+      }
+      if (unlockedFrames.length) {
+        appState.avatar.frameId = unlockedFrames[Math.floor(Math.random() * unlockedFrames.length)].id;
+      }
+      saveState();
+      renderAvatarUI();
+      setAvatarSpeech("Ta-da! Fresh surprise look ready for action!", "bounce");
     });
     document.getElementById("playerNameInput").addEventListener("input", (e) => {
       appState.avatar.playerName = e.target.value.trimStart().slice(0, 20);
