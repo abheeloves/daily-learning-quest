@@ -29,8 +29,8 @@ Combines a curated question bank (182 built-in questions) with **procedural ques
 | 🎨 **Mood, Writing Craft & Main Idea** | Mood words, snapshots/thought shots & key details |
 | 🧩 **Sentences, Tenses & Grammar Craft** | Progressive tenses, relative pronouns/adverbs, FANBOYS, fragments, run-ons, homophones & informative essay structure |
 
-### 2. Math Quest (7 Units)
-Powered by **procedural math generators**, visual SVG diagrams (area models, bar diagrams, rectangles, angles, fraction bars, and number lines), hints, and a built-in **Show Work / Scratchpad** canvas:
+### 2. Math Quest (8 Units)
+Powered by **procedural math generators**, visual SVG diagrams (area models, bar diagrams, rectangles, angles, division group models, fraction bars, and number lines), hints, and a built-in **Show Work / Scratchpad** canvas:
 
 | Unit | Focus Areas |
 | :--- | :--- |
@@ -39,6 +39,7 @@ Powered by **procedural math generators**, visual SVG diagrams (area models, bar
 | ⚖️ **Unit 4: Comparisons** | Multiplicative vs. additive comparisons, bar diagrams & unknown factors |
 | 🧩 **Unit 5: Factors & Primes** | Prime & composite numbers, factor pairs, multiples & patterns |
 | ✖️ **Unit 6: Multiplication** | Area models, partial products, distributive property & multi-step cost |
+| ➗ **Unit 7: Division & Remainders** | Dividend/divisor/quotient, multi-digit division, checking & interpreting remainders |
 | 🌀 **Lesson 7.2 & Spiral** | Compatible numbers, division facts, angles, area, perimeter, fractions & time |
 | 🍕 **Unit 8: Fractions & Benchmarks** | Equivalent fractions, number lines, benchmark 1/2 & fraction comparisons |
 

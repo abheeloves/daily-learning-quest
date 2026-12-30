@@ -4559,6 +4559,7 @@
       "Unit 4: Comparisons": { icon: "⚖️", desc: "Multiplicative vs. additive comparisons, bar diagrams & unknown factors" },
       "Unit 5: Factors & Primes": { icon: "🧩", desc: "Prime & composite numbers, factor pairs, multiples & patterns" },
       "Unit 6: Multiplication": { icon: "✖️", desc: "Area models, partial products, distributive property & multi-step cost" },
+      "Unit 7: Division & Remainders": { icon: "➗", desc: "Dividend/divisor/quotient, multi-digit division, checking & interpreting remainders" },
       "Lesson 7.2 & Spiral": { icon: "🌀", desc: "Compatible numbers, division facts, angles, area, perimeter, fractions & time" },
       "Unit 8: Fractions & Benchmarks": { icon: "🍕", desc: "Equivalent fractions, number lines, benchmark 1/2 & fraction comparisons" }
     };
@@ -4569,6 +4570,7 @@
       unit4: "Unit 4: Comparisons",
       unit5: "Unit 5: Factors & Primes",
       unit6: "Unit 6: Multiplication",
+      unit7: "Unit 7: Division & Remainders",
       spiral: "Lesson 7.2 & Spiral",
       unit8: "Unit 8: Fractions & Benchmarks"
     };
@@ -4771,8 +4773,173 @@
       return `<svg width="300" height="76" viewBox="0 0 300 76" xmlns="http://www.w3.org/2000/svg">${ticks}</svg>`;
     }
 
-    // --- Curated Study Guide & Worksheet Bank (from Math1 & Math2 PDFs & Unit 8 Study Guide, rotated by day) ---
+    function makeDivisionGroupsSvg(groups, perGroup, rem) {
+      const r = 21;
+      const gap = 46;
+      const totalW = groups * gap + (rem > 0 ? 34 : 12);
+      let out = "";
+      for (let g = 0; g < groups; g++) {
+        const cx = 24 + g * gap;
+        const cy = 32;
+        out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>`;
+        const cols = perGroup <= 4 ? 2 : 3;
+        const rows = Math.ceil(perGroup / cols);
+        for (let d = 0; d < perGroup; d++) {
+          const row = Math.floor(d / cols);
+          const col = d % cols;
+          const dx = cx + (col - (cols - 1) / 2) * 10;
+          const dy = cy + (row - (rows - 1) / 2) * 10;
+          out += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="3.2" fill="#2563eb"/>`;
+        }
+      }
+      for (let k = 0; k < rem; k++) {
+        const rx = 20 + groups * gap + Math.floor(k / 3) * 12;
+        const ry = 20 + (k % 3) * 12;
+        out += `<circle cx="${rx}" cy="${ry}" r="3.6" fill="#dc2626"/>`;
+      }
+      return `<svg width="${Math.min(340, totalW)}" height="64" viewBox="0 0 ${totalW} 64" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+    }
+
+    // --- Curated Study Guide & Worksheet Bank (from Math1 & Math2 PDFs, Unit 7 & Unit 8 Study Guides, rotated by day) ---
     const fixedQuestions = [
+      // Unit 7: Division & Interpreting Remainders (from Math_12302026.pdf)
+      {
+        topic: "unit7",
+        q: "In the division problem 125 ÷ 5 = 25, which word names the number 125?",
+        options: ["Dividend", "Divisor", "Quotient", "Remainder"],
+        answer: "Dividend",
+        hint: "The dividend is the total number being divided (inside the division house). The divisor is 5, and the quotient is 25."
+      },
+      {
+        topic: "unit7",
+        q: "In the division problem 125 ÷ 5 = 25, which word names the answer 25?",
+        options: ["Quotient", "Dividend", "Divisor", "Product"],
+        answer: "Quotient",
+        hint: "The quotient is the answer to a division problem (on top of the division house)."
+      },
+      {
+        topic: "unit7",
+        q: "Look at the model showing 6 equal groups of 6 dots with 2 leftover dots outside. What division equation does it show?",
+        svg: makeDivisionGroupsSvg(6, 6, 2),
+        options: ["38 ÷ 6 = 6 r 2", "36 ÷ 6 = 6 r 2", "38 ÷ 2 = 6 r 6", "34 ÷ 6 = 6 r 2"],
+        answer: "38 ÷ 6 = 6 r 2",
+        hint: "Count all dots: (6 × 6) + 2 = 38 total dots divided into 6 groups gives 6 in each group with 2 left over."
+      },
+      {
+        topic: "unit7",
+        q: "Which expression can be used to solve 4,600 ÷ 5 = ?",
+        options: [
+          "(4,000 ÷ 5) + (600 ÷ 5)",
+          "(46 ÷ 5) + (100 ÷ 5)",
+          "(400 ÷ 5) - (600 ÷ 5)",
+          "(4,000 ÷ 5) - (60 ÷ 5)"
+        ],
+        answer: "(4,000 ÷ 5) + (600 ÷ 5)",
+        hint: "Break 4,600 into friendly parts: 4,000 + 600, then divide each part by 5 and add the quotients."
+      },
+      {
+        topic: "unit7",
+        q: "When dividing 85 ÷ 3, Lucy got an answer of 28 r 1. Which equation can she use to check her work?",
+        options: ["(28 × 3) + 1", "(28 + 1) × 3", "(3 + 1) × 28", "(28 - 1) × 3"],
+        answer: "(28 × 3) + 1",
+        hint: "To check division, multiply (quotient × divisor) and then add the remainder: (28 × 3) + 1 = 84 + 1 = 85."
+      },
+      {
+        topic: "unit7",
+        q: "Mrs. Hullett needs to carry 37 bags of science kit supplies from her car to her classroom. She can only carry 8 bags at a time. How many trips does she need to make?",
+        options: ["5 trips (bump it up)", "4 trips (drop remainder)", "4 r 5 trips", "6 trips"],
+        answer: "5 trips (bump it up)",
+        hint: "37 ÷ 8 = 4 r 5. Since 5 bags are still left in the car, bump the quotient up to 5 trips!"
+      },
+      {
+        topic: "unit7",
+        q: "There are 132 students and 6 teachers going on a field trip. Each van holds up to 10 people. How many vans are needed to fit ALL teachers and students?",
+        options: ["14 vans", "13 vans", "15 vans", "12 vans"],
+        answer: "14 vans",
+        hint: "Total people = 132 + 6 = 138. Divide 138 ÷ 10 = 13 r 8. Those 8 extra people need one more van → 14 vans!"
+      },
+      {
+        topic: "unit7",
+        q: "Noah divided his 887 Pokémon cards evenly between 4 friends and told his sister she could have any leftover cards. How many cards did Noah's sister get?",
+        options: ["3 cards", "221 cards", "4 cards", "1 card"],
+        answer: "3 cards",
+        hint: "887 ÷ 4 = 221 r 3. Here we USE the remainder—Noah's sister gets the 3 leftover cards!"
+      },
+      {
+        topic: "unit7",
+        q: "Michael has 111 axles to make 9 model cars. Each car uses the same number of axles. How many axles does each car use?",
+        options: ["12 axles", "13 axles", "11 axles", "3 axles"],
+        answer: "12 axles",
+        hint: "111 ÷ 9 = 12 r 3. Each car gets 12 axles (drop the 3 leftover axles)."
+      },
+      {
+        topic: "unit7",
+        q: "Solve: 644 ÷ 4 = ?",
+        options: ["161", "151", "164", "141"],
+        answer: "161",
+        hint: "Use partial quotients: 400 ÷ 4 = 100, 200 ÷ 4 = 50, 44 ÷ 4 = 11 → 100 + 50 + 11 = 161."
+      },
+      {
+        topic: "unit7",
+        q: "Solve: 1,636 ÷ 6 = ?",
+        options: ["272 r 4", "272 r 2", "262 r 4", "274"],
+        answer: "272 r 4",
+        hint: "6 × 200 = 1,200 (436 left); 6 × 70 = 420 (16 left); 6 × 2 = 12 (4 left) → 272 r 4."
+      },
+      {
+        topic: "unit7",
+        q: "Marshall's Bakery has 3,504 cups of flour. Each loaf of bread requires 6 cups of flour. How many loaves of bread can the bakery make?",
+        options: ["584 loaves", "524 loaves", "564 loaves", "594 loaves"],
+        answer: "584 loaves",
+        hint: "3,000 ÷ 6 = 500 (504 left); 480 ÷ 6 = 80 (24 left); 24 ÷ 6 = 4 → 584 loaves!"
+      },
+      {
+        topic: "unit7",
+        q: "The PTA bought 8 dozen brownies and 6 dozen cookies. If they put an equal amount of treats on each of 9 tables, how many treats are on each table?",
+        options: ["18 treats (with 6 left over)", "14 treats", "16 treats (with 4 left over)", "19 treats"],
+        answer: "18 treats (with 6 left over)",
+        hint: "8 dozen = 96, 6 dozen = 72; total = 96 + 72 = 168 treats. Divide 168 ÷ 9 = 18 r 6."
+      },
+      {
+        topic: "unit7",
+        q: "A store organizes treat bags for 9 events with 139 bubble jars, 253 stickers, and 192 toy cars (sending the same amount of each to every event). Which statement is TRUE?",
+        options: [
+          "There will be more bubble jars left over than toy cars",
+          "Each event will receive 18 bubble jars",
+          "There will be 5 stickers left over",
+          "There will be 0 items left over"
+        ],
+        answer: "There will be more bubble jars left over than toy cars",
+        hint: "139 ÷ 9 = 15 r 4 bubble jars; 253 ÷ 9 = 28 r 1 sticker; 192 ÷ 9 = 21 r 3 toy cars. 4 leftover bubble jars > 3 leftover toy cars!"
+      },
+      {
+        topic: "spiral",
+        q: "The Preds scored 7 goals in round one of a hockey tournament. They scored 4 times as many goals in the second round. How many goals did they score in the first AND second round combined?",
+        options: ["35 goals", "28 goals", "11 goals", "32 goals"],
+        answer: "35 goals",
+        hint: "Round 2 = 7 × 4 = 28 goals. Don't forget to add Round 1! 7 + 28 = 35 total goals."
+      },
+      {
+        topic: "spiral",
+        q: "What is the answer to a subtraction problem called?",
+        options: ["Difference", "Product", "Sum", "Quotient"],
+        answer: "Difference",
+        hint: "Sum = addition, Difference = subtraction, Product = multiplication, Quotient = division."
+      },
+      {
+        topic: "spiral",
+        q: "If there are 12 inches in a foot and 3 feet in a yard, how many inches are in 2 yards?",
+        options: ["72 inches", "36 inches", "24 inches", "48 inches"],
+        answer: "72 inches",
+        hint: "1 yard = 3 × 12 = 36 inches, so 2 yards = 36 × 2 = 72 inches."
+      },
+      {
+        topic: "spiral",
+        q: "Blake saved $42.50 toward an outfit that costs $123.00. She received $57.00 in birthday money. How much more money does she need?",
+        options: ["$23.50", "$99.50", "$24.50", "$33.50"],
+        answer: "$23.50",
+        hint: "Total saved = $42.50 + $57.00 = $99.50. Subtract $123.00 - $99.50 = $23.50."
+      },
       // Unit 8: Fractions & Benchmarks (from Unit 8 Study Guide / Assessment Form B)
       {
         topic: "unit8",
@@ -5907,6 +6074,106 @@
       };
     }
 
+    function generateDivisionVocab() {
+      const divisor = randInt(3, 9);
+      const quotient = randInt(12, 48);
+      const dividend = divisor * quotient;
+      const ask = pick(["dividend", "divisor", "quotient"]);
+      const map = { dividend: fmt(dividend), divisor: fmt(divisor), quotient: fmt(quotient) };
+      const correct = map[ask];
+      const distractors = [fmt(dividend), fmt(divisor), fmt(quotient), fmt(dividend + divisor)].filter((v) => v !== correct);
+      return {
+        q: `In the division equation ${fmt(dividend)} ÷ ${divisor} = ${quotient}, which number is the ${ask.toUpperCase()}?`,
+        options: shuffle([correct, ...distractors.slice(0, 3)]),
+        answer: correct,
+        hint: `Dividend (${fmt(dividend)}) ÷ Divisor (${divisor}) = Quotient (${quotient}).`
+      };
+    }
+
+    function generateDivisionWithRemainder() {
+      const divisor = randInt(3, 9);
+      const quotient = randInt(14, 95);
+      const rem = randInt(1, divisor - 1);
+      const dividend = divisor * quotient + rem;
+      const correct = `${quotient} r ${rem}`;
+      const w1 = `${quotient} r ${rem === 1 ? 2 : rem - 1}`;
+      const w2 = `${quotient + 1} r ${rem}`;
+      const w3 = `${quotient - 1} r ${rem}`;
+      return {
+        q: `Divide: ${fmt(dividend)} ÷ ${divisor} = ?`,
+        options: shuffle([correct, w1, w2, w3]),
+        answer: correct,
+        hint: `Check with multiplication: (${quotient} × ${divisor}) + ${rem} = ${fmt(dividend)}.`
+      };
+    }
+
+    function generateCheckDivisionEquation() {
+      const divisor = randInt(3, 9);
+      const quotient = randInt(15, 65);
+      const rem = randInt(1, divisor - 1);
+      const dividend = divisor * quotient + rem;
+      const correct = `(${quotient} × ${divisor}) + ${rem}`;
+      const w1 = `(${quotient} + ${rem}) × ${divisor}`;
+      const w2 = `(${divisor} + ${rem}) × ${quotient}`;
+      const w3 = `(${quotient} - ${rem}) × ${divisor}`;
+      return {
+        q: `When dividing ${dividend} ÷ ${divisor}, a student got ${quotient} r ${rem}. Which equation checks their work?`,
+        options: shuffle([correct, w1, w2, w3]),
+        answer: correct,
+        hint: `To check division, multiply (quotient × divisor) and add the remainder.`
+      };
+    }
+
+    function generateInterpretRemainder() {
+      const mode = pick(["bump", "use", "drop"]);
+      const divisor = randInt(4, 9);
+      const q = randInt(6, 18);
+      const rem = randInt(1, divisor - 1);
+      const total = divisor * q + rem;
+      if (mode === "bump") {
+        const ans = `${q + 1} vans`;
+        return {
+          q: `${total} students are going on a field trip. Each van holds ${divisor} students. How many vans are needed so EVERYONE gets a ride?`,
+          options: shuffle([ans, `${q} vans`, `${rem} vans`, `${q + 2} vans`]),
+          answer: ans,
+          hint: `${total} ÷ ${divisor} = ${q} r ${rem}. Bump it up by 1 so the extra ${rem} students also have a van!`
+        };
+      }
+      if (mode === "use") {
+        const ans = `${rem} cards`;
+        return {
+          q: `Noah divides ${total} trading cards evenly among ${divisor} friends and gives the leftover cards to his sister. How many cards does his sister get?`,
+          options: shuffle([ans, `${q} cards`, `${q + 1} cards`, `${divisor} cards`]),
+          answer: ans,
+          hint: `${total} ÷ ${divisor} = ${q} r ${rem}. Use the remainder—the sister gets the ${rem} leftover cards!`
+        };
+      }
+      const ans = `${q} full packs`;
+      return {
+        q: `A teacher has ${total} pencils and puts exactly ${divisor} pencils into each pack. How many FULL packs can she make?`,
+        options: shuffle([ans, `${q + 1} full packs`, `${rem} full packs`, `${q - 1} full packs`]),
+        answer: ans,
+        hint: `${total} ÷ ${divisor} = ${q} r ${rem}. Drop the remainder because ${rem} pencils aren't enough for another full pack.`
+      };
+    }
+
+    function generateDistributiveDivision() {
+      const divisor = pick([2, 4, 5, 8]);
+      const thousands = divisor * randInt(1, 2) * 1000;
+      const hundreds = divisor * randInt(1, 2) * 100;
+      const total = thousands + hundreds;
+      const correct = `(${fmt(thousands)} ÷ ${divisor}) + (${fmt(hundreds)} ÷ ${divisor})`;
+      const w1 = `(${fmt(thousands)} ÷ ${divisor}) - (${fmt(hundreds)} ÷ ${divisor})`;
+      const w2 = `(${fmt(thousands / 10)} ÷ ${divisor}) + (${fmt(hundreds)} ÷ ${divisor})`;
+      const w3 = `(${fmt(thousands)} × ${divisor}) + (${fmt(hundreds)} ÷ ${divisor})`;
+      return {
+        q: `Which expression can be used to solve ${fmt(total)} ÷ ${divisor}?`,
+        options: shuffle([correct, w1, w2, w3]),
+        answer: correct,
+        hint: `Break ${fmt(total)} into ${fmt(thousands)} + ${fmt(hundreds)}, divide each part by ${divisor}, and add.`
+      };
+    }
+
     function generateUnit8CompareWordProblem() {
       const pairs = [
         { a: "2/3", b: "3/4", bigger: "b", reason: "2/3 = 8/12 and 3/4 = 9/12" },
@@ -5947,6 +6214,7 @@
         "Unit 4: Comparisons": [generateComparisonStatement, generateComparisonUnknownFactor, generateAdditiveVsMultiplicative, generateBarDiagramComparison],
         "Unit 5: Factors & Primes": [generatePrimeComposite, generateFactorPairs, generateFactorMultipleTrueFalse, generateMultiples, generateNumberPattern, generateShapePatternTerm],
         "Unit 6: Multiplication": [generateMultiplyEstimate, generateMultiplyByTensThousands, generatePartialProducts, generateDistributiveExpr, generateAreaModelUnknown, generateMultiplicativeComparison, generateMultiStepCost],
+        "Unit 7: Division & Remainders": [generateDivisionVocab, generateDivisionWithRemainder, generateCheckDivisionEquation, generateInterpretRemainder, generateDistributiveDivision],
         "Lesson 7.2 & Spiral": [generateCompatibleNumbers, generateDivisionFact, generateRightAngleMissing, generateAngleType, generatePerimeter, generateArea, generateFractionCompare, generateElapsedTime, generateUnitConversion],
         "Unit 8: Fractions & Benchmarks": [generateEquivalentFractionBar, generateEquivalentMultiplier, generateBenchmarkHalfCompare, generateFractionNumberLineEquiv, generateUnit8CompareWordProblem]
       };
